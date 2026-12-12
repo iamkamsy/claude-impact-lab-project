@@ -145,6 +145,7 @@ Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-dec
 - _[name] (@createnexxusvision):_ Claude call with the no-names guard, audit log, Claude Code hook
 - _[name] (@iamkamsy):_ _[role]_
 - _[name] (@RamRiv):_ _[role]_
+- _[name] (@qiqisell22):_ presenter and communications: demo video and script, plain-language flag wording, submission copy (see `docs/presenter-comms.md`)
 - _[add anyone else]_
 
 ## For developers
