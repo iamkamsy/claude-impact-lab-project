@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, EyeIcon, EyeOffIcon, FlaskConicalIcon, ListChecksIcon } from 'lucide-react'
+import { ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, EyeIcon, EyeOffIcon, FlaskConicalIcon, InfoIcon, ListChecksIcon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { CheckDetail } from '@/components/checks/CheckDetail'
 import { CheckList } from '@/components/checks/CheckList'
@@ -9,7 +9,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Toaster } from '@/components/ui/sonner'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { approvedCsv, download, money, newDonorCsv, useChecks, useDecisions } from '@/lib/data'
+import { approvedCsv, download, isFinal, money, newDonorCsv, plural, useChecks, useDecisions } from '@/lib/data'
 import { isTypingTarget, useSettings } from '@/lib/settings'
 import { checkSummary, useSpeech } from '@/lib/speech'
 import type { Check, ChecksReview, DecisionKind } from '@/lib/types'
@@ -51,7 +51,11 @@ export default function App() {
 }
 
 function Review({ data }: { data: ChecksReview }) {
-  const { decisions, decide, undo } = useDecisions()
+  const { decisions, decide, undo, clearAll } = useDecisions()
+  const [confirmReset, setConfirmReset] = useState(false)
+  // A short "how it works" for first-time visitors; dismissed for good once closed.
+  const [showIntro, setShowIntro] = useState(() => localStorage.getItem('mcfb-intro-dismissed') !== '1')
+  const closeIntro = () => { setShowIntro(false); localStorage.setItem('mcfb-intro-dismissed', '1') }
   const [batch, setBatch] = useState<string>(data.batches[0]?.id ?? 'all')
   const [tab, setTab] = useState<Tab>('ready')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -73,7 +77,11 @@ function Review({ data }: { data: ChecksReview }) {
   const inBatch = useMemo(() => data.checks.filter((c) => batch === 'all' || c.batch === batch), [data, batch])
   const lanes = useMemo(() => {
     const out: Record<Tab, Check[]> = { ready: [], check: [], person: [], done: [] }
-    for (const c of inBatch) out[decisions[c.scan_id] ? 'done' : c.lane].push(c)
+    // Skipped checks stay in their tab (at the end) until someone decides.
+    for (const c of inBatch) out[isFinal(decisions[c.scan_id]) ? 'done' : c.lane].push(c)
+    for (const t of ['ready', 'check', 'person'] as const) {
+      out[t].sort((a, b) => Number(!!decisions[a.scan_id]) - Number(!!decisions[b.scan_id]))
+    }
     return out
   }, [inBatch, decisions])
 
@@ -120,7 +128,7 @@ function Review({ data }: { data: ChecksReview }) {
       const next = tab === 'done' ? selected : (list[i + 1] ?? list[i - 1])
       decide([selected.scan_id], { kind, constituent_id: constituentId, note })
       const id = selected.scan_id
-      const what = `${id}: ${kind === 'approved' ? `approved as ${constituentId}` : kind === 'new_donor' ? 'marked new donor' : 'skipped'}`
+      const what = `${id}: ${kind === 'approved' ? `approved as ${constituentId}` : kind === 'new_donor' ? 'marked new donor' : 'skipped for now, still in this tab'}`
       toast.success(what, { action: { label: 'Undo', onClick: () => undo(id) } })
       setAnnouncement(`${what}.` + (next && next !== selected ? ` Now showing ${next.scan_id}.` : ' No more checks in this tab.'))
       focusDetailRef.current = true
@@ -133,11 +141,15 @@ function Review({ data }: { data: ChecksReview }) {
     if (selected) undo(selected.scan_id)
   }, [selected, undo])
 
-  // Batch totals so Accounting can reconcile against the deposit.
-  const batchTotal = inBatch.reduce((s, c) => s + (c.amount_to_record ?? 0), 0)
+  // Batch totals so Accounting can reconcile: approved + new donors + left = the deposit.
+  const sum = (cs: Check[]) => cs.reduce((s, c) => s + (c.amount_to_record ?? 0), 0)
+  const batchTotal = sum(inBatch)
   const approved = inBatch.filter((c) => decisions[c.scan_id]?.kind === 'approved')
-  const approvedTotal = approved.reduce((s, c) => s + (c.amount_to_record ?? 0), 0)
-  const bulk = lanes.ready.filter((c) => c.match)
+  const approvedTotal = sum(approved)
+  const newDonors = inBatch.filter((c) => decisions[c.scan_id]?.kind === 'new_donor')
+  const left = inBatch.filter((c) => !isFinal(decisions[c.scan_id]))
+  const decidedCount = Object.keys(decisions).length
+  const bulk = lanes.ready.filter((c) => c.match && !decisions[c.scan_id])
   const bulkTotal = bulk.reduce((s, c) => s + (c.amount_to_record ?? 0), 0)
   const batchInfo = data.batches.find((b) => b.id === batch)
   const scope = batch === 'all' ? 'all-batches' : `batch-${batch}`
@@ -146,13 +158,13 @@ function Review({ data }: { data: ChecksReview }) {
     const { csv, count } = approvedCsv(inBatch, decisions)
     if (!count) return toast.info('Nothing approved yet in this batch.')
     download(`checks-approved-${scope}.csv`, csv)
-    toast.success(`Downloaded ${count} approved checks. Donor IDs only, no names.`)
+    toast.success(`Downloaded ${plural(count, 'approved check')}. Donor IDs only, no names.`)
   }
   const exportNew = () => {
     const { csv, count } = newDonorCsv(inBatch, decisions)
     if (!count) return toast.info('No checks marked as new donors in this batch.')
     download(`checks-new-donors-${scope}.csv`, csv)
-    toast.success(`Downloaded ${count} checks that need a new donor record.`)
+    toast.success(`Downloaded ${plural(count, 'check')} that ${count === 1 ? 'needs' : 'need'} a new donor record.`)
   }
 
   return (
@@ -201,18 +213,54 @@ function Review({ data }: { data: ChecksReview }) {
       </header>
 
       <main className="flex min-h-0 flex-1 flex-col">
+      {showIntro && (
+        <section aria-label="How it works" className={cn('relative border-b bg-violet-50/70 px-3 py-2 pr-11 text-xs sm:px-4 sm:py-3 sm:text-sm dark:bg-violet-950/30', mobileDetail && 'hidden lg:block')}>
+          <ol className="grid gap-0.5 sm:grid-cols-3 sm:gap-4">
+            <li><span className="font-semibold">1. Matched on this computer.</span> <span className="hidden text-muted-foreground sm:inline">Reply-slip barcode, printed donor ID, or name and ZIP against the donor file.</span></li>
+            <li><span className="font-semibold">2. Claude double-checks, with no names.</span> <span className="hidden text-muted-foreground sm:inline">It sees donor IDs and yes/no facts only, and can only make a check more cautious.</span></li>
+            <li><span className="font-semibold">3. You decide.</span> <span className="hidden text-muted-foreground sm:inline">Approve, pick another donor or mark a new donor. Exports carry donor IDs, never names.</span></li>
+          </ol>
+          <Button variant="ghost" size="icon" className="absolute top-1 right-1 size-9 sm:top-2 sm:right-2" aria-label="Close how it works" onClick={closeIntro}><XIcon /></Button>
+        </section>
+      )}
 
       <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-1 border-b bg-muted/40 px-3 py-1.5 text-xs sm:gap-x-6 sm:px-4 sm:py-2 sm:text-sm', mobileDetail && 'hidden lg:flex')}>
         <span className="hidden sm:inline">
           <span className="font-medium">{batch === 'all' ? 'All batches' : `Batch ${batch}`}</span>
           {batchInfo && <span className="text-muted-foreground"> · deposited {batchInfo.deposit_date}</span>}
         </span>
-        <span>{inBatch.length} checks · <span className="tabular-nums">{money(batchTotal)}</span></span>
+        <span>{plural(inBatch.length, 'check')} · <span className="tabular-nums">{money(batchTotal)}</span></span>
         <span className="text-emerald-700 dark:text-emerald-400">Approved {approved.length} · <span className="tabular-nums">{money(approvedTotal)}</span></span>
-        <span className="text-muted-foreground">{inBatch.length - lanes.done.length} left</span>
-        {settings.shortcuts && (
-          <span className="hide-on-touch ml-auto hidden text-xs text-muted-foreground lg:inline">Keys: J/K move · A approve · N new donor · S skip · R read aloud · U undo</span>
+        {newDonors.length > 0 && (
+          <span className="text-sky-700 dark:text-sky-400">New donors {newDonors.length} · <span className="tabular-nums">{money(sum(newDonors))}</span></span>
         )}
+        <span className="text-muted-foreground" title="Approved + new donors + left adds up to the batch total">
+          Left {left.length} · <span className="tabular-nums">{money(sum(left))}</span>
+        </span>
+        <span className="ml-auto flex items-center gap-3">
+          {settings.shortcuts && (
+            <span className="hide-on-touch hidden text-xs text-muted-foreground 2xl:inline">Keys: J/K move · A approve · N new donor · S skip · R read aloud · U undo</span>
+          )}
+          {!showIntro && (
+            <button type="button" className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setShowIntro(true)}>
+              <InfoIcon className="size-3.5" /> How it works
+            </button>
+          )}
+          {decidedCount > 0 && (confirmReset ? (
+            <span className="flex items-center gap-1.5 text-xs">
+              Clear all {plural(decidedCount, 'decision')}?
+              <Button size="sm" variant="destructive" className="h-7" onClick={() => {
+                clearAll(); setConfirmReset(false); setSelectedId(null)
+                toast.success('Started over. Every check is back in its tab.')
+              }}>Clear</Button>
+              <Button size="sm" variant="ghost" className="h-7" onClick={() => setConfirmReset(false)}>Cancel</Button>
+            </span>
+          ) : (
+            <button type="button" className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setConfirmReset(true)}>
+              <RotateCcwIcon className="size-3.5" /> Start over
+            </button>
+          ))}
+        </span>
       </div>
 
       <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-1.5 sm:px-4 sm:py-2', mobileDetail && 'hidden lg:flex')}>
@@ -233,11 +281,11 @@ function Review({ data }: { data: ChecksReview }) {
           <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:ml-auto sm:w-auto">
             {confirmBulk ? (
               <>
-                <span className="text-sm">Approve {bulk.length} checks totalling {money(bulkTotal)}?</span>
+                <span className="text-sm">Approve {plural(bulk.length, 'check')} totalling {money(bulkTotal)}?</span>
                 <Button size="sm" className="h-9 sm:h-7" onClick={() => {
                   // A person confirmed this; each check keeps its own proposed donor ID.
-                  for (const c of bulk) decide([c.scan_id], { kind: 'approved', constituent_id: c.match!.constituent_id, note: 'Approved in bulk (ready lane)' })
-                  toast.success(`Approved ${bulk.length} checks, ${money(bulkTotal)}.`)
+                  for (const c of bulk) decide([c.scan_id], { kind: 'approved', constituent_id: c.match!.constituent_id, note: 'Bulk approval' })
+                  toast.success(`Approved ${plural(bulk.length, 'check')}, ${money(bulkTotal)}.`)
                   setConfirmBulk(false)
                 }}>Yes, approve</Button>
                 <Button size="sm" variant="ghost" className="h-9 sm:h-7" onClick={() => setConfirmBulk(false)}>Cancel</Button>

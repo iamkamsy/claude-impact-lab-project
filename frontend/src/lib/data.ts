@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { Check, ChecksReview, Decision } from './types'
+import type { Check, ChecksReview, Confidence, Decision, Lane } from './types'
 
 type Loaded = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: ChecksReview }
 
@@ -57,6 +57,20 @@ export function useDecisions() {
 export const money = (n: number | null | undefined) =>
   n == null ? '—' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 
+/** "1 check", "2 checks". */
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
+
+/**
+ * How sure the match is, read from the lane the check ended up in.
+ * The lane already includes Claude's review (Claude can only make it stricter), so this never
+ * contradicts the tab. Claude's own confidence is shown separately, in "Claude's read".
+ */
+const LANE_CONFIDENCE: Record<Lane, Confidence> = { ready: 'high', check: 'medium', person: 'low' }
+export const matchConfidence = (c: Check): Confidence => LANE_CONFIDENCE[c.lane]
+
+/** A decision that takes a check off the to-do list. "Skipped for now" doesn't. */
+export const isFinal = (d: Decision | undefined) => !!d && d.kind !== 'skipped'
+
 // ---- CSV export: IDs only, never names ----
 
 function csvCell(v: unknown) {
@@ -71,7 +85,7 @@ function toCsv(header: string[], rows: unknown[][]) {
 export function approvedCsv(checks: Check[], decisions: Record<string, Decision>) {
   const header = [
     'scan_id', 'deposit_batch', 'deposit_date', 'check_number', 'check_date', 'amount', 'payment_method', 'appeal_code',
-    'constituent_id', 'match_method', 'confidence', 'changed_from_proposed', 'follow_ups', 'reviewer_note', 'approved_at',
+    'constituent_id', 'match_method', 'confidence', 'claude_confidence', 'changed_from_proposed', 'follow_ups', 'reviewer_note', 'approved_at',
   ]
   const rows = checks
     .filter((c) => decisions[c.scan_id]?.kind === 'approved')
@@ -79,7 +93,7 @@ export function approvedCsv(checks: Check[], decisions: Record<string, Decision>
       const d = decisions[c.scan_id]
       return [
         c.scan_id, c.batch, c.deposit_date, c.check_number, c.check_date, c.amount_to_record?.toFixed(2), 'Check', c.appeal_code,
-        d.constituent_id, c.method, c.claude?.confidence ?? c.confidence, d.constituent_id !== c.match?.constituent_id ? 'yes' : 'no',
+        d.constituent_id, c.method, matchConfidence(c), c.claude?.confidence ?? '', d.constituent_id !== c.match?.constituent_id ? 'yes' : 'no',
         c.notes.map((n) => n.label).join('; '), d.note, d.decided_at,
       ]
     })
