@@ -1,0 +1,2318 @@
+{
+  "generated_at": "2026-12-12",
+  "is_mock": true,
+  "month": "November 2026",
+  "due_date": "2026-12-03",
+  "deadlines": [
+    {
+      "label": "Totals to leadership",
+      "date": "2026-12-08"
+    },
+    {
+      "label": "Houston Food Bank survey",
+      "date": "2026-12-10"
+    },
+    {
+      "label": "ZIP file to Houston",
+      "date": "2026-12-15"
+    }
+  ],
+  "summary": {
+    "owed": 92,
+    "received": 90,
+    "missing": 3,
+    "late": 36,
+    "flagged": 11
+  },
+  "reports": [
+    {
+      "report_id": "R30101",
+      "partner_id": "P-001",
+      "partner_label": "Partner 001",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 191,
+        "individuals": 672,
+        "veterans": 9
+      }
+    },
+    {
+      "report_id": "R30102",
+      "partner_id": "P-002",
+      "partner_label": "Partner 002",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 189,
+        "individuals": 431,
+        "veterans": 18
+      }
+    },
+    {
+      "report_id": "R30103",
+      "partner_id": "P-003",
+      "partner_label": "Partner 003",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 447,
+        "individuals": 1207,
+        "veterans": 25
+      }
+    },
+    {
+      "report_id": "R30104",
+      "partner_id": "P-004",
+      "partner_label": "Partner 004",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 123,
+        "individuals": 264,
+        "veterans": 11
+      }
+    },
+    {
+      "report_id": "R30105",
+      "partner_id": "P-005",
+      "partner_label": "Partner 005",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 498,
+        "individuals": 1146,
+        "veterans": 31
+      }
+    },
+    {
+      "report_id": "R30106",
+      "partner_id": "P-006",
+      "partner_label": "Partner 006",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 146,
+        "individuals": 445,
+        "veterans": 17
+      }
+    },
+    {
+      "report_id": "R30107",
+      "partner_id": "P-007",
+      "partner_label": "Partner 007",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-06",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 192,
+        "individuals": 671,
+        "veterans": 31
+      }
+    },
+    {
+      "report_id": "R30108",
+      "partner_id": "P-008",
+      "partner_label": "Partner 008",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 220,
+        "individuals": 718,
+        "veterans": 22
+      }
+    },
+    {
+      "report_id": "R30109",
+      "partner_id": "P-009",
+      "partner_label": "Partner 009",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 343,
+        "individuals": 1111,
+        "veterans": 39
+      }
+    },
+    {
+      "report_id": "R30110",
+      "partner_id": "P-011",
+      "partner_label": "Partner 011",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 269,
+        "individuals": 695,
+        "veterans": 17
+      }
+    },
+    {
+      "report_id": "R30111",
+      "partner_id": "P-012",
+      "partner_label": "Partner 012",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 563,
+        "individuals": 1845,
+        "veterans": 72
+      }
+    },
+    {
+      "report_id": "R30112",
+      "partner_id": "P-013",
+      "partner_label": "Partner 013",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 847,
+        "individuals": 2157,
+        "veterans": 77
+      }
+    },
+    {
+      "report_id": "R30113",
+      "partner_id": "P-014",
+      "partner_label": "Partner 014",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": "high",
+      "flags": [
+        {
+          "rule": "too_large",
+          "severity": "high",
+          "title": "Far larger than any partner serves in a month",
+          "explanation": "This looks like extra zeros typed by mistake. The age groups add up to 1,894.",
+          "fields": [
+            {
+              "label": "People served",
+              "value": "189,400",
+              "highlight": true
+            },
+            {
+              "label": "Households",
+              "value": "540",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "1,894",
+              "highlight": false
+            }
+          ],
+          "suggestion": "Probably 1,894"
+        },
+        {
+          "rule": "household_size",
+          "severity": "medium",
+          "title": "About 351 people per household",
+          "explanation": "That is much larger than a typical household. One of the two totals may be wrong.",
+          "fields": [
+            {
+              "label": "Households",
+              "value": "540",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "189,400",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ages_dont_add_up",
+          "severity": "medium",
+          "title": "Age groups don't add up to people served",
+          "explanation": "The three age groups add up to 1,894, which is 187,506 fewer than the total.",
+          "fields": [
+            {
+              "label": "0 to 17",
+              "value": "648",
+              "highlight": false
+            },
+            {
+              "label": "18 to 64",
+              "value": "860",
+              "highlight": false
+            },
+            {
+              "label": "65 and over",
+              "value": "386",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "1,894",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "189,400",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "zips_dont_add_up",
+          "severity": "medium",
+          "title": "People by ZIP code don't add up to the total",
+          "explanation": "The ZIP code rows add up to 1,894, against 189,400 people served. The ZIP file to Houston is due by the 15th.",
+          "fields": [
+            {
+              "label": "ZIP rows added up",
+              "value": "1,894",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "189,400",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ethnicity_doesnt_add_up",
+          "severity": "low",
+          "title": "Ethnicity counts don't add up to people served",
+          "explanation": "The five groups add up to 1,894, against 189,400 people served.",
+          "fields": [
+            {
+              "label": "Ethnicity added up",
+              "value": "1,894",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "189,400",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 540,
+        "individuals": 189400,
+        "veterans": 21
+      }
+    },
+    {
+      "report_id": "R30114",
+      "partner_id": "P-015",
+      "partner_label": "Partner 015",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 138,
+        "individuals": 391,
+        "veterans": 4
+      }
+    },
+    {
+      "report_id": "R30115",
+      "partner_id": "P-016",
+      "partner_label": "Partner 016",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 134,
+        "individuals": 408,
+        "veterans": 8
+      }
+    },
+    {
+      "report_id": "R30116",
+      "partner_id": "P-017",
+      "partner_label": "Partner 017",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 108,
+        "individuals": 232,
+        "veterans": 7
+      }
+    },
+    {
+      "report_id": "R30117",
+      "partner_id": "P-018",
+      "partner_label": "Partner 018",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 295,
+        "individuals": 622,
+        "veterans": 17
+      }
+    },
+    {
+      "report_id": "R30118",
+      "partner_id": "P-019",
+      "partner_label": "Partner 019",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-06",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 548,
+        "individuals": 1849,
+        "veterans": 19
+      }
+    },
+    {
+      "report_id": "R30119",
+      "partner_id": "P-020",
+      "partner_label": "Partner 020",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 1474,
+        "individuals": 4774,
+        "veterans": 141
+      }
+    },
+    {
+      "report_id": "R30120",
+      "partner_id": "P-021",
+      "partner_label": "Partner 021",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 194,
+        "individuals": 684,
+        "veterans": 12
+      }
+    },
+    {
+      "report_id": "R30121",
+      "partner_id": "P-022",
+      "partner_label": "Partner 022",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-07",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 549,
+        "individuals": 1653,
+        "veterans": 65
+      }
+    },
+    {
+      "report_id": "R30122",
+      "partner_id": "P-023",
+      "partner_label": "Partner 023",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 251,
+        "individuals": 663,
+        "veterans": 11
+      }
+    },
+    {
+      "report_id": "R30123",
+      "partner_id": "P-024",
+      "partner_label": "Partner 024",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 465,
+        "individuals": 1393,
+        "veterans": 31
+      }
+    },
+    {
+      "report_id": "R30124",
+      "partner_id": "P-025",
+      "partner_label": "Partner 025",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 483,
+        "individuals": 1538,
+        "veterans": 54
+      }
+    },
+    {
+      "report_id": "R30125",
+      "partner_id": "P-026",
+      "partner_label": "Partner 026",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 581,
+        "individuals": 2025,
+        "veterans": 32
+      }
+    },
+    {
+      "report_id": "R30126",
+      "partner_id": "P-027",
+      "partner_label": "Partner 027",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 279,
+        "individuals": 884,
+        "veterans": 9
+      }
+    },
+    {
+      "report_id": "R30127",
+      "partner_id": "P-028",
+      "partner_label": "Partner 028",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-05",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 616,
+        "individuals": 1783,
+        "veterans": 42
+      }
+    },
+    {
+      "report_id": "R30128",
+      "partner_id": "P-029",
+      "partner_label": "Partner 029",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 187,
+        "individuals": 602,
+        "veterans": 11
+      }
+    },
+    {
+      "report_id": "R30129",
+      "partner_id": "P-030",
+      "partner_label": "Partner 030",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": "high",
+      "flags": [
+        {
+          "rule": "households_gt_people",
+          "severity": "high",
+          "title": "More households than people",
+          "explanation": "Every household has at least one person, so households can't be more than people served. The two numbers may be swapped.",
+          "fields": [
+            {
+              "label": "Households",
+              "value": "1,488",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "536",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ages_dont_add_up",
+          "severity": "medium",
+          "title": "Age groups don't add up to people served",
+          "explanation": "The three age groups add up to 1,488, which is 952 more than the total.",
+          "fields": [
+            {
+              "label": "0 to 17",
+              "value": "448",
+              "highlight": false
+            },
+            {
+              "label": "18 to 64",
+              "value": "845",
+              "highlight": false
+            },
+            {
+              "label": "65 and over",
+              "value": "195",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "1,488",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "536",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "zips_dont_add_up",
+          "severity": "medium",
+          "title": "People by ZIP code don't add up to the total",
+          "explanation": "The ZIP code rows add up to 1,488, against 536 people served. The ZIP file to Houston is due by the 15th.",
+          "fields": [
+            {
+              "label": "ZIP rows added up",
+              "value": "1,488",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "536",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ethnicity_doesnt_add_up",
+          "severity": "low",
+          "title": "Ethnicity counts don't add up to people served",
+          "explanation": "The five groups add up to 1,488, against 536 people served.",
+          "fields": [
+            {
+              "label": "Ethnicity added up",
+              "value": "1,488",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "536",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 1488,
+        "individuals": 536,
+        "veterans": 39
+      }
+    },
+    {
+      "report_id": "R30130",
+      "partner_id": "P-031",
+      "partner_label": "Partner 031",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 456,
+        "individuals": 998,
+        "veterans": 38
+      }
+    },
+    {
+      "report_id": "R30131",
+      "partner_id": "P-032",
+      "partner_label": "Partner 032",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 470,
+        "individuals": 1467,
+        "veterans": 48
+      }
+    },
+    {
+      "report_id": "R30132",
+      "partner_id": "P-033",
+      "partner_label": "Partner 033",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 355,
+        "individuals": 747,
+        "veterans": 28
+      }
+    },
+    {
+      "report_id": "R30133",
+      "partner_id": "P-034",
+      "partner_label": "Partner 034",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 795,
+        "individuals": 2823,
+        "veterans": 109
+      }
+    },
+    {
+      "report_id": "R30134",
+      "partner_id": "P-035",
+      "partner_label": "Partner 035",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-08",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 365,
+        "individuals": 1212,
+        "veterans": 24
+      }
+    },
+    {
+      "report_id": "R30135",
+      "partner_id": "P-036",
+      "partner_label": "Partner 036",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 286,
+        "individuals": 601,
+        "veterans": 27
+      }
+    },
+    {
+      "report_id": "R30136",
+      "partner_id": "P-037",
+      "partner_label": "Partner 037",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 499,
+        "individuals": 1195,
+        "veterans": 58
+      }
+    },
+    {
+      "report_id": "R30137",
+      "partner_id": "P-038",
+      "partner_label": "Partner 038",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-08",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 850,
+        "individuals": 2814,
+        "veterans": 56
+      }
+    },
+    {
+      "report_id": "R30138",
+      "partner_id": "P-039",
+      "partner_label": "Partner 039",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 120,
+        "individuals": 257,
+        "veterans": 4
+      }
+    },
+    {
+      "report_id": "R30139",
+      "partner_id": "P-040",
+      "partner_label": "Partner 040",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 318,
+        "individuals": 964,
+        "veterans": 15
+      }
+    },
+    {
+      "report_id": "R30140",
+      "partner_id": "P-041",
+      "partner_label": "Partner 041",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 718,
+        "individuals": 1855,
+        "veterans": 77
+      }
+    },
+    {
+      "report_id": "R30141",
+      "partner_id": "P-042",
+      "partner_label": "Partner 042",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 113,
+        "individuals": 312,
+        "veterans": 10
+      }
+    },
+    {
+      "report_id": "R30142",
+      "partner_id": "P-043",
+      "partner_label": "Partner 043",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 116,
+        "individuals": 302,
+        "veterans": 8
+      }
+    },
+    {
+      "report_id": "R30143",
+      "partner_id": "P-044",
+      "partner_label": "Partner 044",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-06",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 374,
+        "individuals": 1047,
+        "veterans": 43
+      }
+    },
+    {
+      "report_id": "R30144",
+      "partner_id": "P-045",
+      "partner_label": "Partner 045",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 81,
+        "individuals": 219,
+        "veterans": 10
+      }
+    },
+    {
+      "report_id": "R30145",
+      "partner_id": "P-046",
+      "partner_label": "Partner 046",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": "medium",
+      "flags": [
+        {
+          "rule": "zips_dont_add_up",
+          "severity": "medium",
+          "title": "People by ZIP code don't add up to the total",
+          "explanation": "The ZIP code rows add up to 516, against 320 people served. The ZIP file to Houston is due by the 15th.",
+          "fields": [
+            {
+              "label": "ZIP rows added up",
+              "value": "516",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "320",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 100,
+        "individuals": 320,
+        "veterans": 12
+      }
+    },
+    {
+      "report_id": "R30146",
+      "partner_id": "P-047",
+      "partner_label": "Partner 047",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-09",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 137,
+        "individuals": 302,
+        "veterans": 6
+      }
+    },
+    {
+      "report_id": "R30147",
+      "partner_id": "P-048",
+      "partner_label": "Partner 048",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 277,
+        "individuals": 675,
+        "veterans": 30
+      }
+    },
+    {
+      "report_id": "R30148",
+      "partner_id": "P-049",
+      "partner_label": "Partner 049",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": "medium",
+      "flags": [
+        {
+          "rule": "ages_dont_add_up",
+          "severity": "medium",
+          "title": "Age groups don't add up to people served",
+          "explanation": "The three age groups add up to 1,706, which is 487 more than the total.",
+          "fields": [
+            {
+              "label": "0 to 17",
+              "value": "447",
+              "highlight": false
+            },
+            {
+              "label": "18 to 64",
+              "value": "1,123",
+              "highlight": false
+            },
+            {
+              "label": "65 and over",
+              "value": "136",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "1,706",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "1,219",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 407,
+        "individuals": 1219,
+        "veterans": 27
+      }
+    },
+    {
+      "report_id": "R30149",
+      "partner_id": "P-050",
+      "partner_label": "Partner 050",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 517,
+        "individuals": 1693,
+        "veterans": 66
+      }
+    },
+    {
+      "report_id": "R30150",
+      "partner_id": "P-051",
+      "partner_label": "Partner 051",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": "medium",
+      "flags": [
+        {
+          "rule": "duplicate",
+          "severity": "medium",
+          "title": "Possible duplicate report",
+          "explanation": "This partner sent more than one report of this kind for November. Counting both would double its numbers.",
+          "fields": [
+            {
+              "label": "Report kind",
+              "value": "Pantry",
+              "highlight": false
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 262,
+        "individuals": 682,
+        "veterans": 16
+      }
+    },
+    {
+      "report_id": "R30151",
+      "partner_id": "P-051",
+      "partner_label": "Partner 051",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": "medium",
+      "flags": [
+        {
+          "rule": "duplicate",
+          "severity": "medium",
+          "title": "Possible duplicate report",
+          "explanation": "This partner sent more than one report of this kind for November. Counting both would double its numbers.",
+          "fields": [
+            {
+              "label": "Report kind",
+              "value": "Pantry",
+              "highlight": false
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 262,
+        "individuals": 682,
+        "veterans": 16
+      }
+    },
+    {
+      "report_id": "R30152",
+      "partner_id": "P-052",
+      "partner_label": "Partner 052",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Link2Feed export (pasted)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 134,
+        "individuals": 451,
+        "veterans": 15
+      }
+    },
+    {
+      "report_id": "R30153",
+      "partner_id": "P-053",
+      "partner_label": "Partner 053",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-07",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 123,
+        "individuals": 398,
+        "veterans": 9
+      }
+    },
+    {
+      "report_id": "R30154",
+      "partner_id": "P-054",
+      "partner_label": "Partner 054",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-09",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 72,
+        "individuals": 160,
+        "veterans": 3
+      }
+    },
+    {
+      "report_id": "R30155",
+      "partner_id": "P-055",
+      "partner_label": "Partner 055",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-07",
+      "late": true,
+      "severity": "low",
+      "flags": [
+        {
+          "rule": "zip_outside_area",
+          "severity": "low",
+          "title": "ZIP code outside the service area",
+          "explanation": "77339 is not one of the 21 ZIP codes MCFB serves. It may be a typo, or a neighbor from outside the area.",
+          "fields": [
+            {
+              "label": "ZIP code",
+              "value": "77339",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 115,
+        "individuals": 263,
+        "veterans": 5
+      }
+    },
+    {
+      "report_id": "R30156",
+      "partner_id": "P-056",
+      "partner_label": "Partner 056",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 74,
+        "individuals": 238,
+        "veterans": 8
+      }
+    },
+    {
+      "report_id": "R30157",
+      "partner_id": "P-057",
+      "partner_label": "Partner 057",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 234,
+        "individuals": 524,
+        "veterans": 7
+      }
+    },
+    {
+      "report_id": "R30158",
+      "partner_id": "P-058",
+      "partner_label": "Partner 058",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 91,
+        "individuals": 219,
+        "veterans": null
+      }
+    },
+    {
+      "report_id": "R30159",
+      "partner_id": "P-059",
+      "partner_label": "Partner 059",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-05",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 246,
+        "individuals": 839,
+        "veterans": 27
+      }
+    },
+    {
+      "report_id": "R30160",
+      "partner_id": "P-060",
+      "partner_label": "Partner 060",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": "high",
+      "flags": [
+        {
+          "rule": "too_large",
+          "severity": "high",
+          "title": "Far larger than any partner serves in a month",
+          "explanation": "This looks like extra zeros typed by mistake. The age groups add up to 311.",
+          "fields": [
+            {
+              "label": "People served",
+              "value": "31,100",
+              "highlight": true
+            },
+            {
+              "label": "Households",
+              "value": "89",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "311",
+              "highlight": false
+            }
+          ],
+          "suggestion": "Probably 311"
+        },
+        {
+          "rule": "household_size",
+          "severity": "medium",
+          "title": "About 349 people per household",
+          "explanation": "That is much larger than a typical household. One of the two totals may be wrong.",
+          "fields": [
+            {
+              "label": "Households",
+              "value": "89",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "31,100",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ages_dont_add_up",
+          "severity": "medium",
+          "title": "Age groups don't add up to people served",
+          "explanation": "The three age groups add up to 311, which is 30,789 fewer than the total.",
+          "fields": [
+            {
+              "label": "0 to 17",
+              "value": "95",
+              "highlight": false
+            },
+            {
+              "label": "18 to 64",
+              "value": "161",
+              "highlight": false
+            },
+            {
+              "label": "65 and over",
+              "value": "55",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "311",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "31,100",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "zips_dont_add_up",
+          "severity": "medium",
+          "title": "People by ZIP code don't add up to the total",
+          "explanation": "The ZIP code rows add up to 311, against 31,100 people served. The ZIP file to Houston is due by the 15th.",
+          "fields": [
+            {
+              "label": "ZIP rows added up",
+              "value": "311",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "31,100",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ethnicity_doesnt_add_up",
+          "severity": "low",
+          "title": "Ethnicity counts don't add up to people served",
+          "explanation": "The five groups add up to 311, against 31,100 people served.",
+          "fields": [
+            {
+              "label": "Ethnicity added up",
+              "value": "311",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "31,100",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 89,
+        "individuals": 31100,
+        "veterans": 7
+      }
+    },
+    {
+      "report_id": "R30161",
+      "partner_id": "P-062",
+      "partner_label": "Partner 062",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 314,
+        "individuals": 941,
+        "veterans": 9
+      }
+    },
+    {
+      "report_id": "R30162",
+      "partner_id": "P-063",
+      "partner_label": "Partner 063",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": "high",
+      "flags": [
+        {
+          "rule": "households_gt_people",
+          "severity": "high",
+          "title": "More households than people",
+          "explanation": "Every household has at least one person, so households can't be more than people served. The two numbers may be swapped.",
+          "fields": [
+            {
+              "label": "Households",
+              "value": "722",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "247",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ages_dont_add_up",
+          "severity": "medium",
+          "title": "Age groups don't add up to people served",
+          "explanation": "The three age groups add up to 722, which is 475 more than the total.",
+          "fields": [
+            {
+              "label": "0 to 17",
+              "value": "237",
+              "highlight": false
+            },
+            {
+              "label": "18 to 64",
+              "value": "355",
+              "highlight": false
+            },
+            {
+              "label": "65 and over",
+              "value": "130",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "722",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "247",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "zips_dont_add_up",
+          "severity": "medium",
+          "title": "People by ZIP code don't add up to the total",
+          "explanation": "The ZIP code rows add up to 722, against 247 people served. The ZIP file to Houston is due by the 15th.",
+          "fields": [
+            {
+              "label": "ZIP rows added up",
+              "value": "722",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "247",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "rule": "ethnicity_doesnt_add_up",
+          "severity": "low",
+          "title": "Ethnicity counts don't add up to people served",
+          "explanation": "The five groups add up to 722, against 247 people served.",
+          "fields": [
+            {
+              "label": "Ethnicity added up",
+              "value": "722",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "247",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 722,
+        "individuals": 247,
+        "veterans": 35
+      }
+    },
+    {
+      "report_id": "R30163",
+      "partner_id": "P-064",
+      "partner_label": "Partner 064",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 240,
+        "individuals": 539,
+        "veterans": 22
+      }
+    },
+    {
+      "report_id": "R30164",
+      "partner_id": "P-065",
+      "partner_label": "Partner 065",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-07",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 107,
+        "individuals": 283,
+        "veterans": 5
+      }
+    },
+    {
+      "report_id": "R30165",
+      "partner_id": "P-066",
+      "partner_label": "Partner 066",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 105,
+        "individuals": 376,
+        "veterans": 15
+      }
+    },
+    {
+      "report_id": "R30166",
+      "partner_id": "P-067",
+      "partner_label": "Partner 067",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-09",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 187,
+        "individuals": 548,
+        "veterans": 26
+      }
+    },
+    {
+      "report_id": "R30167",
+      "partner_id": "P-068",
+      "partner_label": "Partner 068",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 78,
+        "individuals": 188,
+        "veterans": 3
+      }
+    },
+    {
+      "report_id": "R30168",
+      "partner_id": "P-069",
+      "partner_label": "Partner 069",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 203,
+        "individuals": 702,
+        "veterans": 31
+      }
+    },
+    {
+      "report_id": "R30169",
+      "partner_id": "P-070",
+      "partner_label": "Partner 070",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-05",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 98,
+        "individuals": 332,
+        "veterans": 9
+      }
+    },
+    {
+      "report_id": "R30170",
+      "partner_id": "P-071",
+      "partner_label": "Partner 071",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-07",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 74,
+        "individuals": 213,
+        "veterans": 8
+      }
+    },
+    {
+      "report_id": "R30171",
+      "partner_id": "P-072",
+      "partner_label": "Partner 072",
+      "report_kind": "School",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 286,
+        "individuals": 773,
+        "veterans": 19
+      }
+    },
+    {
+      "report_id": "R30172",
+      "partner_id": "P-073",
+      "partner_label": "Partner 073",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form (MCFB staff)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 84,
+        "individuals": 84,
+        "veterans": 1
+      }
+    },
+    {
+      "report_id": "R30173",
+      "partner_id": "P-074",
+      "partner_label": "Partner 074",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form (MCFB staff)",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 326,
+        "individuals": 326,
+        "veterans": 13
+      }
+    },
+    {
+      "report_id": "R30174",
+      "partner_id": "P-075",
+      "partner_label": "Partner 075",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form (MCFB staff)",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 269,
+        "individuals": 269,
+        "veterans": 13
+      }
+    },
+    {
+      "report_id": "R30175",
+      "partner_id": "P-076",
+      "partner_label": "Partner 076",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form (MCFB staff)",
+      "submitted_on": "2026-12-06",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 355,
+        "individuals": 355,
+        "veterans": 16
+      }
+    },
+    {
+      "report_id": "R30176",
+      "partner_id": "P-077",
+      "partner_label": "Partner 077",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form (MCFB staff)",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 164,
+        "individuals": 164,
+        "veterans": 3
+      }
+    },
+    {
+      "report_id": "R30177",
+      "partner_id": "P-079",
+      "partner_label": "Partner 079",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-06",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 585,
+        "individuals": 585,
+        "veterans": 20
+      }
+    },
+    {
+      "report_id": "R30178",
+      "partner_id": "P-080",
+      "partner_label": "Partner 080",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 358,
+        "individuals": 358,
+        "veterans": 4
+      }
+    },
+    {
+      "report_id": "R30179",
+      "partner_id": "P-084",
+      "partner_label": "Partner 084",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-06",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 274,
+        "individuals": 664,
+        "veterans": 10
+      }
+    },
+    {
+      "report_id": "R30180",
+      "partner_id": "P-085",
+      "partner_label": "Partner 085",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 254,
+        "individuals": 590,
+        "veterans": 27
+      }
+    },
+    {
+      "report_id": "R30181",
+      "partner_id": "P-086",
+      "partner_label": "Partner 086",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": "medium",
+      "flags": [
+        {
+          "rule": "zips_dont_add_up",
+          "severity": "medium",
+          "title": "People by ZIP code don't add up to the total",
+          "explanation": "The ZIP code rows add up to 4,299, against 2,388 people served. The ZIP file to Houston is due by the 15th.",
+          "fields": [
+            {
+              "label": "ZIP rows added up",
+              "value": "4,299",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "2,388",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 785,
+        "individuals": 2388,
+        "veterans": 89
+      }
+    },
+    {
+      "report_id": "R30182",
+      "partner_id": "P-087",
+      "partner_label": "Partner 087",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 232,
+        "individuals": 491,
+        "veterans": 22
+      }
+    },
+    {
+      "report_id": "R30183",
+      "partner_id": "P-088",
+      "partner_label": "Partner 088",
+      "report_kind": "Pantry",
+      "date_of_distribution": null,
+      "source": "Airtable form",
+      "submitted_on": "2026-12-04",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 98,
+        "individuals": 296,
+        "veterans": 3
+      }
+    },
+    {
+      "report_id": "R30184",
+      "partner_id": "P-089",
+      "partner_label": "Partner 089",
+      "report_kind": "Mobile market",
+      "date_of_distribution": "2026-11-26",
+      "source": "Airtable form",
+      "submitted_on": "2026-12-09",
+      "late": true,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 177,
+        "individuals": 428,
+        "veterans": 17
+      }
+    },
+    {
+      "report_id": "R30185",
+      "partner_id": "P-090",
+      "partner_label": "Partner 090",
+      "report_kind": "Mobile market",
+      "date_of_distribution": "2026-11-17",
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 348,
+        "individuals": 857,
+        "veterans": 18
+      }
+    },
+    {
+      "report_id": "R30186",
+      "partner_id": "P-091",
+      "partner_label": "Partner 091",
+      "report_kind": "Mobile market",
+      "date_of_distribution": "2026-11-12",
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": "medium",
+      "flags": [
+        {
+          "rule": "ages_dont_add_up",
+          "severity": "medium",
+          "title": "Age groups don't add up to people served",
+          "explanation": "The three age groups add up to 1,258, which is 359 more than the total.",
+          "fields": [
+            {
+              "label": "0 to 17",
+              "value": "282",
+              "highlight": false
+            },
+            {
+              "label": "18 to 64",
+              "value": "810",
+              "highlight": false
+            },
+            {
+              "label": "65 and over",
+              "value": "166",
+              "highlight": false
+            },
+            {
+              "label": "Ages added up",
+              "value": "1,258",
+              "highlight": true
+            },
+            {
+              "label": "People served",
+              "value": "899",
+              "highlight": true
+            }
+          ]
+        }
+      ],
+      "totals": {
+        "households": 253,
+        "individuals": 899,
+        "veterans": 25
+      }
+    },
+    {
+      "report_id": "R30187",
+      "partner_id": "P-092",
+      "partner_label": "Partner 092",
+      "report_kind": "Mobile market",
+      "date_of_distribution": "2026-11-23",
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 191,
+        "individuals": 522,
+        "veterans": 6
+      }
+    },
+    {
+      "report_id": "R30188",
+      "partner_id": "P-093",
+      "partner_label": "Partner 093",
+      "report_kind": "Mobile market",
+      "date_of_distribution": "2026-11-25",
+      "source": "Airtable form",
+      "submitted_on": "2026-12-03",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 202,
+        "individuals": 591,
+        "veterans": 14
+      }
+    },
+    {
+      "report_id": "R30189",
+      "partner_id": "P-094",
+      "partner_label": "Partner 094",
+      "report_kind": "Mobile market",
+      "date_of_distribution": "2026-11-18",
+      "source": "Airtable form",
+      "submitted_on": "2026-12-02",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 242,
+        "individuals": 649,
+        "veterans": 18
+      }
+    },
+    {
+      "report_id": "R30190",
+      "partner_id": "P-095",
+      "partner_label": "Partner 095",
+      "report_kind": "Mobile market",
+      "date_of_distribution": "2026-11-15",
+      "source": "Airtable form",
+      "submitted_on": "2026-12-01",
+      "late": false,
+      "severity": null,
+      "flags": [],
+      "totals": {
+        "households": 289,
+        "individuals": 704,
+        "veterans": 7
+      }
+    }
+  ],
+  "missing": [
+    {
+      "partner_id": "P-010",
+      "partner_label": "Partner 010",
+      "report_kind": "Pantry",
+      "reports_due": 1,
+      "on_link2feed": false,
+      "reports_by": "Airtable form",
+      "reminder_draft": "Hi, this is a reminder that your November pantry report for P-010 hasn't reached us yet. It was due on Thursday, December 3. Could you send it in this week? Reply here if anything is getting in the way and we'll help. Thank you for everything you do for your neighbors."
+    },
+    {
+      "partner_id": "P-061",
+      "partner_label": "Partner 061",
+      "report_kind": "School",
+      "reports_due": 1,
+      "on_link2feed": false,
+      "reports_by": "Airtable form",
+      "reminder_draft": "Hi, this is a reminder that your November school report for P-061 hasn't reached us yet. It was due on Thursday, December 3. Could you send it in this week? Reply here if anything is getting in the way and we'll help. Thank you for everything you do for your neighbors."
+    },
+    {
+      "partner_id": "P-081",
+      "partner_label": "Partner 081",
+      "report_kind": "Pantry",
+      "reports_due": 1,
+      "on_link2feed": false,
+      "reports_by": "Airtable form",
+      "reminder_draft": "Hi, this is a reminder that your November pantry report for P-081 hasn't reached us yet. It was due on Thursday, December 3. Could you send it in this week? Reply here if anything is getting in the way and we'll help. Thank you for everything you do for your neighbors."
+    }
+  ],
+  "zip_reach": {
+    "period": "September to November 2026",
+    "partners_covered": 19,
+    "rows": [
+      {
+        "zip": "77301",
+        "town": "Conroe",
+        "in_service_area": true,
+        "unique_people": 237,
+        "visits": 1145,
+        "anonymous_visits": 29
+      },
+      {
+        "zip": "77365",
+        "town": "Porter",
+        "in_service_area": true,
+        "unique_people": 214,
+        "visits": 1001,
+        "anonymous_visits": 22
+      },
+      {
+        "zip": "77386",
+        "town": "Spring",
+        "in_service_area": true,
+        "unique_people": 198,
+        "visits": 867,
+        "anonymous_visits": 21
+      },
+      {
+        "zip": "77357",
+        "town": "New Caney",
+        "in_service_area": true,
+        "unique_people": 185,
+        "visits": 814,
+        "anonymous_visits": 21
+      },
+      {
+        "zip": "77303",
+        "town": "Conroe",
+        "in_service_area": true,
+        "unique_people": 167,
+        "visits": 766,
+        "anonymous_visits": 15
+      },
+      {
+        "zip": "77355",
+        "town": "Magnolia",
+        "in_service_area": true,
+        "unique_people": 157,
+        "visits": 691,
+        "anonymous_visits": 22
+      },
+      {
+        "zip": "77304",
+        "town": "Conroe",
+        "in_service_area": true,
+        "unique_people": 133,
+        "visits": 597,
+        "anonymous_visits": 16
+      },
+      {
+        "zip": "77380",
+        "town": "The Woodlands",
+        "in_service_area": true,
+        "unique_people": 126,
+        "visits": 508,
+        "anonymous_visits": 15
+      },
+      {
+        "zip": "77354",
+        "town": "Magnolia",
+        "in_service_area": true,
+        "unique_people": 122,
+        "visits": 508,
+        "anonymous_visits": 17
+      },
+      {
+        "zip": "77302",
+        "town": "Conroe",
+        "in_service_area": true,
+        "unique_people": 113,
+        "visits": 552,
+        "anonymous_visits": 17
+      },
+      {
+        "zip": "77381",
+        "town": "The Woodlands",
+        "in_service_area": true,
+        "unique_people": 112,
+        "visits": 496,
+        "anonymous_visits": 16
+      },
+      {
+        "zip": "77378",
+        "town": "Willis",
+        "in_service_area": true,
+        "unique_people": 108,
+        "visits": 455,
+        "anonymous_visits": 11
+      },
+      {
+        "zip": "77385",
+        "town": "Conroe",
+        "in_service_area": true,
+        "unique_people": 108,
+        "visits": 508,
+        "anonymous_visits": 17
+      },
+      {
+        "zip": "77306",
+        "town": "Conroe",
+        "in_service_area": true,
+        "unique_people": 105,
+        "visits": 541,
+        "anonymous_visits": 14
+      },
+      {
+        "zip": "unknown",
+        "town": "ZIP not recorded",
+        "in_service_area": false,
+        "unique_people": 104,
+        "visits": 397,
+        "anonymous_visits": 290
+      },
+      {
+        "zip": "77356",
+        "town": "Montgomery",
+        "in_service_area": true,
+        "unique_people": 99,
+        "visits": 405,
+        "anonymous_visits": 14
+      },
+      {
+        "zip": "77316",
+        "town": "Montgomery",
+        "in_service_area": true,
+        "unique_people": 89,
+        "visits": 321,
+        "anonymous_visits": 6
+      },
+      {
+        "zip": "77384",
+        "town": "Conroe",
+        "in_service_area": true,
+        "unique_people": 83,
+        "visits": 375,
+        "anonymous_visits": 9
+      },
+      {
+        "zip": "77382",
+        "town": "The Woodlands",
+        "in_service_area": true,
+        "unique_people": 83,
+        "visits": 372,
+        "anonymous_visits": 14
+      },
+      {
+        "zip": "77318",
+        "town": "Willis",
+        "in_service_area": true,
+        "unique_people": 73,
+        "visits": 261,
+        "anonymous_visits": 7
+      },
+      {
+        "zip": "77362",
+        "town": "Pinehurst",
+        "in_service_area": true,
+        "unique_people": 53,
+        "visits": 208,
+        "anonymous_visits": 6
+      },
+      {
+        "zip": "77873",
+        "town": "Richards",
+        "in_service_area": true,
+        "unique_people": 29,
+        "visits": 86,
+        "anonymous_visits": 1
+      }
+    ]
+  }
+}

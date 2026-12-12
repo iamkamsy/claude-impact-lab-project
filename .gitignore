@@ -1,0 +1,18 @@
+# Dependencies and builds
+node_modules/
+dist/
+__pycache__/
+*.pyc
+
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+*.local
+
+# Local tool output
+graphify-out/
+.DS_Store
+
+# Answer keys are for checking only, never part of the project
+*ANSWER_KEY*

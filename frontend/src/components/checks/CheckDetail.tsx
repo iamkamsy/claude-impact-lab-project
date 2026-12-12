@@ -1,0 +1,197 @@
+import { useEffect, useState, type ReactNode } from 'react'
+import { AlertTriangleIcon, CheckIcon, CircleCheckIcon, CircleXIcon, ListTodoIcon, SkipForwardIcon, Undo2Icon, UserPlusIcon } from 'lucide-react'
+import { ClaudePacket } from './ClaudePacket'
+import { ConfidenceBadge } from './ConfidenceBadge'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
+import { Textarea } from '@/components/ui/textarea'
+import { money } from '@/lib/data'
+import type { Check, Decision, DecisionKind, MatchMethod } from '@/lib/types'
+import { cn } from '@/lib/utils'
+
+const METHOD_LABEL: Record<MatchMethod, string> = {
+  barcode: 'Barcode on the reply slip',
+  printed_id: 'Donor ID printed on the reply slip',
+  name: 'Payer name and ZIP code',
+  none: 'No match found',
+}
+
+const DECISION_LABEL: Record<DecisionKind, string> = {
+  approved: 'Approved',
+  new_donor: 'Marked as a new donor',
+  skipped: 'Skipped for now',
+}
+
+function Hidden() {
+  return <span className="text-muted-foreground italic">hidden</span>
+}
+
+function Field({ label, children, warn }: { label: string; children: ReactNode; warn?: boolean }) {
+  return (
+    <div>
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className={cn('text-sm', warn && 'font-semibold text-rose-700 dark:text-rose-400')}>{children}</dd>
+    </div>
+  )
+}
+
+export function CheckDetail({
+  check: c,
+  decision,
+  showNames,
+  onDecide,
+  onUndo,
+}: {
+  check: Check
+  decision?: Decision
+  showNames: boolean
+  onDecide: (kind: DecisionKind, constituentId: string | null, note: string) => void
+  onUndo: () => void
+}) {
+  const [note, setNote] = useState(decision?.note ?? '')
+  // Keyboard: A approve, N new donor, S skip, U undo. Ignored while typing.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement
+      if (e.ctrlKey || e.metaKey || e.altKey || t.closest('input, textarea, select, [contenteditable]')) return
+      const k = e.key.toLowerCase()
+      if (decision) {
+        if (k === 'u') onUndo()
+        return
+      }
+      if (k === 'a' && c.match) onDecide('approved', c.match.constituent_id, note)
+      else if (k === 'n') onDecide('new_donor', null, note)
+      else if (k === 's') onDecide('skipped', null, note)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [c, decision, note, onDecide, onUndo])
+
+  const amountsDisagree = c.amount_numeric != null && c.amount_written != null && c.amount_numeric !== c.amount_written
+
+  return (
+    <div className="space-y-4 p-4">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h2 className="font-mono text-lg font-semibold">{c.scan_id}</h2>
+        <span className="text-2xl font-semibold tabular-nums">{money(c.amount_to_record)}</span>
+        <ConfidenceBadge value={c.claude?.confidence ?? c.confidence} />
+        <span className="text-sm text-muted-foreground">
+          Batch {c.batch} · check #{c.check_number} dated {c.check_date}
+        </span>
+      </div>
+
+      <dl className="grid grid-cols-2 gap-3 rounded-lg border p-3 sm:grid-cols-3">
+        <Field label="Amount in numbers" warn={amountsDisagree}>{money(c.amount_numeric)}</Field>
+        <Field label="Amount in words" warn={amountsDisagree}>{money(c.amount_written)}</Field>
+        <Field label="Appeal">{c.appeal_code ? `${c.appeal_code} · ${c.appeal_name ?? ''}` : 'No reply slip code'}</Field>
+        <Field label="Name printed on check">{showNames ? c.payer_name_printed : <Hidden />}</Field>
+        <Field label="Payer ZIP">{c.payer_zip}</Field>
+        <Field label="Reply slip">{c.reply_slip_present ? 'Came back' : 'Missing'}</Field>
+        {c.memo_line && <Field label="Memo line">“{c.memo_line}”</Field>}
+        {c.slip_note && <Field label="Note on slip">“{c.slip_note}”</Field>}
+      </dl>
+
+      {c.match ? (
+        <section className="space-y-2">
+          <h3 className="text-sm font-medium">
+            Proposed donor <span className="font-normal text-muted-foreground">· matched by {METHOD_LABEL[c.method].toLowerCase()}</span>
+          </h3>
+          <div className="rounded-lg border p-3">
+            <div className="flex flex-wrap items-baseline gap-x-3">
+              <span className="font-mono font-semibold">{c.match.constituent_id}</span>
+              <span>{showNames ? c.match.display_name : <Hidden />}</span>
+              <span className="text-sm text-muted-foreground">{c.match.constituent_type} · ZIP {c.match.zip}</span>
+            </div>
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {c.match.evidence.map((e) => (
+                <li key={e.label}>
+                  <Badge
+                    variant="outline"
+                    className={cn('h-auto py-1', e.ok ? 'border-emerald-300 text-emerald-900 dark:text-emerald-200' : 'border-rose-300 text-rose-900 dark:text-rose-200')}
+                  >
+                    {e.ok ? <CircleCheckIcon /> : <CircleXIcon />}
+                    <span className="font-semibold">{e.label}:</span> <span className="font-normal whitespace-normal">{e.detail}</span>
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : (
+        <p className="rounded-lg border border-dashed p-3 text-sm">No donor in the file looks like this payer.</p>
+      )}
+
+      {c.reasons.length > 0 && (
+        <section className="rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-900 dark:bg-amber-950/40">
+          <h3 className="mb-1 flex items-center gap-1.5 text-sm font-medium"><AlertTriangleIcon className="size-4 text-amber-600" /> Why a person should look</h3>
+          <ul className="list-disc space-y-0.5 pl-5 text-sm">
+            {c.reasons.map((r) => <li key={r}>{r}</li>)}
+          </ul>
+        </section>
+      )}
+
+      {c.alternatives.length > 0 && (
+        <section className="space-y-1.5">
+          <h3 className="text-sm font-medium">Other donors who look similar</h3>
+          {c.alternatives.map((a) => (
+            <div key={a.constituent_id} className="flex items-center gap-3 rounded-lg border px-3 py-1.5 text-sm">
+              <span className="font-mono">{a.constituent_id}</span>
+              <span>{showNames ? a.display_name : <Hidden />}</span>
+              <span className="text-muted-foreground">ZIP {a.zip}</span>
+              <Button size="xs" variant="outline" className="ml-auto" disabled={!!decision} onClick={() => onDecide('approved', a.constituent_id, note)}>
+                Use this donor
+              </Button>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {c.notes.length > 0 && (
+        <section className="rounded-lg border p-3">
+          <h3 className="mb-1 flex items-center gap-1.5 text-sm font-medium"><ListTodoIcon className="size-4" /> Follow-ups for the team</h3>
+          <ul className="space-y-0.5 text-sm">
+            {c.notes.map((n) => (
+              <li key={n.kind}>
+                <span className="font-medium">{n.label}</span> <span className="text-muted-foreground">({n.where}: “{n.text}”)</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <ClaudePacket check={c} />
+
+      <Separator />
+
+      {decision ? (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg bg-muted p-3 text-sm">
+          <CheckIcon className="size-4" />
+          <span>
+            <span className="font-medium">{DECISION_LABEL[decision.kind]}</span>
+            {decision.constituent_id && <> as <span className="font-mono">{decision.constituent_id}</span></>}
+            {decision.note && <> · “{decision.note}”</>}
+          </span>
+          <Button size="sm" variant="ghost" className="ml-auto" onClick={onUndo}>
+            <Undo2Icon /> Undo <kbd className="text-xs text-muted-foreground">U</kbd>
+          </Button>
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <Textarea placeholder="Note for the record (optional)" value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
+          <div className="flex flex-wrap gap-2">
+            <Button disabled={!c.match} onClick={() => onDecide('approved', c.match?.constituent_id ?? null, note)}>
+              <CheckIcon /> Approve {c.match?.constituent_id} <kbd className="text-xs opacity-60">A</kbd>
+            </Button>
+            <Button variant="outline" onClick={() => onDecide('new_donor', null, note)}>
+              <UserPlusIcon /> New donor <kbd className="text-xs text-muted-foreground">N</kbd>
+            </Button>
+            <Button variant="ghost" onClick={() => onDecide('skipped', null, note)}>
+              <SkipForwardIcon /> Skip <kbd className="text-xs text-muted-foreground">S</kbd>
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
