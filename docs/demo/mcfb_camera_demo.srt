@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:04,560
+Problem 4, Track B: mailed checks for the
+Montgomery County Food Bank.
+
+2
+00:00:05,160 --> 00:00:09,580
+In December, the Development Coordinator
+matches dozens of mailed checks a day
+
+3
+00:00:09,580 --> 00:00:12,810
+to donors by hand, and types each one into
+Raiser's Edge.
+
+4
+00:00:13,410 --> 00:00:17,880
+Now they pick up a phone, and photograph the
+front of the check, the back, and
+
+5
+00:00:17,880 --> 00:00:18,740
+the reply slip.
+
+6
+00:00:19,340 --> 00:00:23,330
+Claude reads the fields from the photos: the
+check number, the date,
+
+7
+00:00:23,330 --> 00:00:26,850
+both amounts, the appeal code, and the donor
+ID on the slip.
+
+8
+00:00:27,450 --> 00:00:29,447
+A person confirms what Claude read,
+
+9
+00:00:29,447 --> 00:00:33,668
+ticks that the amount matches the paper check,
+and saves it to the deposit
+
+10
+00:00:33,668 --> 00:00:34,010
+batch.
+
+11
+00:00:34,610 --> 00:00:38,429
+Back on the review screen, the check is
+matched to a donor ID on the
+
+12
+00:00:38,429 --> 00:00:41,237
+coordinator's own computer, and lands in its
+lane,
+
+13
+00:00:41,237 --> 00:00:43,090
+with the evidence in plain words.
+
+14
+00:00:43,690 --> 00:00:47,718
+These are invented sample checks. In the
+double-check that follows,
+
+15
+00:00:47,718 --> 00:00:50,243
+Claude sees donor IDs and yes or no facts,
+
+16
+00:00:50,243 --> 00:00:53,610
+never the donor file, and a person approves
+every match.
+
+17
+00:00:54,210 --> 00:00:57,814
+Next: a pilot on one real deposit. For the
+coordinator,
+
+18
+00:00:57,814 --> 00:01:02,400
+December goes from typing every check by hand,
+to a photo and a click.
