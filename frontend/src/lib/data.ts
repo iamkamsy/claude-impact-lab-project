@@ -11,6 +11,8 @@ export function useChecks(): [Loaded, () => void] {
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data/checks_review.json`, { cache: 'no-store' })
       .then((r) => {
+        // No review file yet (a hosted copy before any scan): open the dashboard empty, not an error.
+        if (r.status === 404) return { generated_at: '', is_mock: true, batches: [], checks: [] } as ChecksReview
         if (!r.ok) throw new Error(`Couldn't load checks_review.json (${r.status}). Start the app with npm run dev: scanning and matching run on this computer.`)
         return r.json() as Promise<ChecksReview>
       })

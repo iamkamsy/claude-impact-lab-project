@@ -57,21 +57,10 @@ export default function App() {
       {scanning && <ScanPage batches={loaded.status === 'ready' ? loaded.data.batches : []} onSaved={reload} />}
       {!scanning && loaded.status === 'loading' && <p className="p-8 text-muted-foreground">Loading checks…</p>}
       {!scanning && loaded.status === 'error' && <p className="p-8 text-destructive">{loaded.message}</p>}
-      {!scanning && loaded.status === 'ready' && (loaded.data.checks.length ? <Review data={loaded.data} /> : <NoChecks />)}
+      {/* The dashboard is the home screen, even before anything is scanned; Scan checks is a button on it. */}
+      {!scanning && loaded.status === 'ready' && <Review data={loaded.data} />}
       <Toaster position={wide ? 'bottom-right' : 'top-center'} theme={isDark ? 'dark' : 'light'} />
     </>
-  )
-}
-
-function NoChecks() {
-  return (
-    <main className="mx-auto flex h-svh max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
-      <h1 className="text-lg font-semibold">No checks yet</h1>
-      <p className="text-sm text-muted-foreground">Scan a check and its reply slip. Claude reads it, you confirm it, and it lands here ready to review.</p>
-      <Button asChild>
-        <a href="#scan"><CameraIcon /> Scan checks</a>
-      </Button>
-    </main>
   )
 }
 
@@ -195,8 +184,8 @@ function Review({ data }: { data: ChecksReview }) {
 
   return (
     <div className="flex h-svh flex-col">
-      <a href="#check-detail" className="sr-only z-50 rounded bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2">
-        Skip to check details
+      <a href={data.checks.length ? '#check-detail' : '#lane-panel'} className="sr-only z-50 rounded bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2">
+        {data.checks.length ? 'Skip to check details' : 'Skip to scanning'}
       </a>
       <div aria-live="polite" role="status" className="sr-only">{announcement}</div>
       <header>
@@ -327,52 +316,64 @@ function Review({ data }: { data: ChecksReview }) {
         )}
       </div>
 
-      <div id="lane-panel" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.label} className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] border-t lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <ScrollArea className={cn('min-h-0 lg:border-r', mobileDetail && 'hidden lg:block')} aria-label="Checks in this tab">
-          <CheckList checks={list} decisions={decisions} selectedId={selected?.scan_id ?? null} onSelect={select} />
-        </ScrollArea>
-        <div className={cn('flex min-h-0 flex-col', !mobileDetail && 'hidden lg:flex')}>
-          {/* Phone-only bar: back to the list, and previous / next without a keyboard. */}
-          <div className="flex items-center gap-1 border-b px-2 py-1.5 lg:hidden">
-            <Button variant="ghost" className="h-10" onClick={() => setMobileDetail(false)}>
-              <ChevronLeftIcon /> {TABS.find((t) => t.id === tab)?.short}
+      {data.checks.length === 0 ? (
+        <div id="lane-panel" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.label} tabIndex={-1} className="flex min-h-0 flex-1 items-center justify-center border-t p-6 outline-none">
+          <div className="max-w-md space-y-3 text-center">
+            <h2 className="text-lg font-semibold">No checks yet</h2>
+            <p className="text-sm text-muted-foreground">Scan a check and its reply slip. Claude reads it, you confirm it, and it lands here ready to review.</p>
+            <Button asChild>
+              <a href="#scan"><CameraIcon /> Scan checks</a>
             </Button>
-            {selected && (
-              <>
-                <span className="ml-auto px-2 text-sm text-muted-foreground tabular-nums">{list.indexOf(selected) + 1} of {list.length}</span>
-                <Button variant="outline" size="icon" className="size-10" aria-label="Previous check" disabled={list.indexOf(selected) <= 0}
-                  onClick={() => select(list[list.indexOf(selected) - 1].scan_id)}><ChevronUpIcon /></Button>
-                <Button variant="outline" size="icon" className="size-10" aria-label="Next check" disabled={list.indexOf(selected) >= list.length - 1}
-                  onClick={() => select(list[list.indexOf(selected) + 1].scan_id)}><ChevronDownIcon /></Button>
-              </>
-            )}
           </div>
-          {/* A plain scroller, not ScrollArea: its table wrapper breaks the pinned action bar. */}
-          <section className="min-h-0 flex-1 overflow-y-auto overscroll-contain" aria-label="Check details">
-            <div id="check-detail" tabIndex={-1} className="outline-none">
-            {selected ? (
-              <CheckDetail
-                key={selected.scan_id}
-                check={selected}
-                decision={decisions[selected.scan_id]}
-                onDecide={onDecide}
-                onUndo={onUndo}
-                shortcuts={settings.shortcuts}
-                canRead={speech.supported}
-                speaking={speech.speaking}
-                onRead={readAloud}
-                onStopReading={speech.stop}
-                takeFocusRef={focusDetailRef}
-              />
-            ) : (
-              <p className="p-8 text-center text-muted-foreground">
-                {tab === 'done' ? 'No decisions yet.' : 'All clear in this tab.'}
-              </p>
-            )}
-            </div>
-          </section>
         </div>
-      </div>
+      ) : (
+        <div id="lane-panel" role="tabpanel" aria-label={TABS.find((t) => t.id === tab)?.label} className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] border-t lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <ScrollArea className={cn('min-h-0 lg:border-r', mobileDetail && 'hidden lg:block')} aria-label="Checks in this tab">
+            <CheckList checks={list} decisions={decisions} selectedId={selected?.scan_id ?? null} onSelect={select} />
+          </ScrollArea>
+          <div className={cn('flex min-h-0 flex-col', !mobileDetail && 'hidden lg:flex')}>
+            {/* Phone-only bar: back to the list, and previous / next without a keyboard. */}
+            <div className="flex items-center gap-1 border-b px-2 py-1.5 lg:hidden">
+              <Button variant="ghost" className="h-10" onClick={() => setMobileDetail(false)}>
+                <ChevronLeftIcon /> {TABS.find((t) => t.id === tab)?.short}
+              </Button>
+              {selected && (
+                <>
+                  <span className="ml-auto px-2 text-sm text-muted-foreground tabular-nums">{list.indexOf(selected) + 1} of {list.length}</span>
+                  <Button variant="outline" size="icon" className="size-10" aria-label="Previous check" disabled={list.indexOf(selected) <= 0}
+                    onClick={() => select(list[list.indexOf(selected) - 1].scan_id)}><ChevronUpIcon /></Button>
+                  <Button variant="outline" size="icon" className="size-10" aria-label="Next check" disabled={list.indexOf(selected) >= list.length - 1}
+                    onClick={() => select(list[list.indexOf(selected) + 1].scan_id)}><ChevronDownIcon /></Button>
+                </>
+              )}
+            </div>
+            {/* A plain scroller, not ScrollArea: its table wrapper breaks the pinned action bar. */}
+            <section className="min-h-0 flex-1 overflow-y-auto overscroll-contain" aria-label="Check details">
+              <div id="check-detail" tabIndex={-1} className="outline-none">
+              {selected ? (
+                <CheckDetail
+                  key={selected.scan_id}
+                  check={selected}
+                  decision={decisions[selected.scan_id]}
+                  onDecide={onDecide}
+                  onUndo={onUndo}
+                  shortcuts={settings.shortcuts}
+                  canRead={speech.supported}
+                  speaking={speech.speaking}
+                  onRead={readAloud}
+                  onStopReading={speech.stop}
+                  takeFocusRef={focusDetailRef}
+                />
+              ) : (
+                <p className="p-8 text-center text-muted-foreground">
+                  {tab === 'done' ? 'No decisions yet.' : 'All clear in this tab.'}
+                </p>
+              )}
+              </div>
+            </section>
+          </div>
+        </div>
+      )}
       </main>
     </div>
   )
