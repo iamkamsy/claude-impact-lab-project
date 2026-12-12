@@ -134,7 +134,7 @@ Re-run: `python3 tools/score.py ../impact-labs-december-2026/data`. The answer k
 ## Rules we built inside
 
 - A person approves every match. Bulk approval asks for confirmation first.
-- Exports carry donor IDs, never names. Names appear only on the staff member's screen, behind a "Show names" toggle.
+- Exports carry donor IDs, never names. Names appear only on the staff member's screen (shown by default, with a "Hide names" toggle), never in exports or anything sent to Claude.
 - No check images and no bank numbers anywhere.
 - No API keys in the repo. Use an environment variable or a git-ignored `.env`.
 - The Impact Lab answer keys are not in this repo.

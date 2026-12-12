@@ -55,7 +55,9 @@ function Review({ data }: { data: ChecksReview }) {
   const [batch, setBatch] = useState<string>(data.batches[0]?.id ?? 'all')
   const [tab, setTab] = useState<Tab>('ready')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [showNames, setShowNames] = useState(() => localStorage.getItem('mcfb-show-names') === '1')
+  // Names show by default on the staff screen; they never leave this computer or reach Claude.
+  // New key (v2) so browsers that saved the old hidden-by-default value start with names shown.
+  const [showNames, setShowNames] = useState(() => localStorage.getItem('mcfb-show-names-v2') !== '0')
   const [confirmBulk, setConfirmBulk] = useState(false)
   // Phones and small tablets show the list or one check, not both (lg and up shows both).
   const [mobileDetail, setMobileDetail] = useState(false)
@@ -66,7 +68,7 @@ function Review({ data }: { data: ChecksReview }) {
   // After a decision the action buttons disappear; move focus to the next check's heading.
   const focusDetailRef = useRef(false)
 
-  useEffect(() => localStorage.setItem('mcfb-show-names', showNames ? '1' : '0'), [showNames])
+  useEffect(() => localStorage.setItem('mcfb-show-names-v2', showNames ? '1' : '0'), [showNames])
 
   const inBatch = useMemo(() => data.checks.filter((c) => batch === 'all' || c.batch === batch), [data, batch])
   const lanes = useMemo(() => {
