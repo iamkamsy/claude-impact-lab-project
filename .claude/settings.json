@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/hooks/guard_raw_files.py\""
+            "command": "for p in python3 python py; do if \"$p\" -c 'import sys' >/dev/null 2>&1; then exec \"$p\" \"$CLAUDE_PROJECT_DIR/tools/hooks/guard_raw_files.py\"; fi; done; echo 'Privacy guard could not find Python 3, so this tool call is blocked. Install Python 3 to continue.' >&2; exit 2"
           }
         ]
       }
