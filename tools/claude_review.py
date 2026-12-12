@@ -1,6 +1,6 @@
 """Ask Claude to review each check, using only the no-names packet.
 
-Reads frontend/public/data/checks_review.json (written by make_mock_data.py),
+Reads scans/review/checks_review.json (written by make_mock_data.py),
 sends each check's `claude_packet` to Claude in batches, and writes Claude's
 answer into the `claude` field the review screen already shows.
 
@@ -12,7 +12,7 @@ with tools/ask_claude.py):
    file's names and the checks' payer lines. One hit stops the run.
 3. Audit: every packet sent is fingerprinted into the tamper-evident log
    tools/out/claude_sent_log.jsonl (check it with ask_claude.py --verify-log),
-   and the readable packets are saved to output/sent_to_claude.json.
+   and the readable packets are saved to scans/sent_to_claude.json.
 
 Caution only: Claude can move a check to a stricter lane (ready -> check ->
 person), never to a looser one. A person still approves every match.
@@ -36,8 +36,8 @@ from ask_claude import CANDIDATE_KEYS, PACKET_KEYS, log_sent
 
 MODEL = "claude-opus-5-5"
 ROOT = Path(__file__).resolve().parent.parent
-REVIEW = ROOT / "frontend" / "public" / "data" / "checks_review.json"
-LOG = ROOT / "output" / "sent_to_claude.json"
+REVIEW = ROOT / "scans" / "review" / "checks_review.json"
+LOG = ROOT / "scans" / "sent_to_claude.json"
 BATCH = 20
 
 SYSTEM = """You help a food bank's Development Coordinator enter mailed donation checks.

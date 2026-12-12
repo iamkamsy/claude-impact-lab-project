@@ -37,6 +37,26 @@ function Field({ label, children, warn }: { label: string; children: ReactNode; 
   )
 }
 
+/** The scanned check and reply slip, from /check-images. A photo that isn't there is left out. */
+function CheckPhotos({ id, slip }: { id: string; slip: boolean }) {
+  const [missing, setMissing] = useState<string[]>([])
+  const shots = [{ kind: 'check', label: 'Check' }, ...(slip ? [{ kind: 'slip', label: 'Reply slip' }] : [])].filter((s) => !missing.includes(s.kind))
+  if (!shots.length) return null
+  return (
+    <div className={cn('grid gap-2', shots.length > 1 && 'sm:grid-cols-2')}>
+      {shots.map((s) => {
+        const src = `/check-images/${id}-${s.kind}.jpg`
+        return (
+          <a key={s.kind} href={src} target="_blank" rel="noreferrer" className="block rounded-lg border bg-muted p-1 hover:border-ring" title="Open full size">
+            <img src={src} alt={`${s.label} for ${id}`} className="max-h-64 w-full object-contain" loading="lazy"
+              onError={() => setMissing((m) => [...m, s.kind])} />
+          </a>
+        )
+      })}
+    </div>
+  )
+}
+
 export function CheckDetail({
   check: c,
   decision,
@@ -108,6 +128,8 @@ export function CheckDetail({
           </Button>
         )}
       </div>
+
+      <CheckPhotos key={c.scan_id} id={c.scan_id} slip={c.reply_slip_present} />
 
       <dl className="grid grid-cols-2 gap-3 rounded-lg border p-3 sm:grid-cols-3">
         <Field label="Amount in numbers" warn={amountsDisagree}>{money(c.amount_numeric)}{amountsDisagree && ' (doesn’t match)'}</Field>

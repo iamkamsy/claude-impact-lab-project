@@ -5,7 +5,7 @@ tools/claude_review.py, which imports this file's allowlist (PACKET_KEYS,
 CANDIDATE_KEYS) and tamper-evident log (log_sent), so both scripts share them.
 Use this one for --dry-run, --verify-log, or a machine without the anthropic package.
 
-Reads frontend/public/data/checks_review.json (written by make_mock_data.py),
+Reads scans/review/checks_review.json (written by make_mock_data.py),
 sends each check's `claude_packet` to Claude, and writes Claude's answer into
 the check's `claude` field: {confidence, reason, note_actions, model}.
 
@@ -50,7 +50,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REVIEW = ROOT / "frontend" / "public" / "data" / "checks_review.json"
+REVIEW = ROOT / "scans" / "review" / "checks_review.json"
 LOG = ROOT / "tools" / "out" / "claude_sent_log.jsonl"
 API_URL = os.environ.get("ANTHROPIC_API_URL", "https://api.anthropic.com/v1/messages")
 DEFAULT_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-5-5")

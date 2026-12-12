@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, EyeIcon, EyeOffIcon, FlaskConicalIcon, InfoIcon, ListChecksIcon, RotateCcwIcon, XIcon } from 'lucide-react'
+import { CameraIcon, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, EyeIcon, EyeOffIcon, FlaskConicalIcon, InfoIcon, ListChecksIcon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { CheckDetail } from '@/components/checks/CheckDetail'
 import { CheckList } from '@/components/checks/CheckList'
+import { ScanPage } from '@/components/scan/ScanPage'
 import { SettingsSheet } from '@/components/SettingsSheet'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -35,18 +36,42 @@ function useMediaQuery(q: string) {
   return match
 }
 
+function useHash() {
+  const [hash, setHash] = useState(location.hash)
+  useEffect(() => {
+    const on = () => setHash(location.hash)
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  return hash
+}
+
 export default function App() {
-  const loaded = useChecks()
+  const [loaded, reload] = useChecks()
   const { isDark } = useSettings()
   // On phones, toasts at the bottom would cover the action bar.
   const wide = useMediaQuery('(min-width: 640px)')
+  const scanning = useHash() === '#scan'
   return (
     <>
-      {loaded.status === 'loading' && <p className="p-8 text-muted-foreground">Loading checks…</p>}
-      {loaded.status === 'error' && <p className="p-8 text-destructive">{loaded.message}</p>}
-      {loaded.status === 'ready' && <Review data={loaded.data} />}
+      {scanning && <ScanPage batches={loaded.status === 'ready' ? loaded.data.batches : []} onSaved={reload} />}
+      {!scanning && loaded.status === 'loading' && <p className="p-8 text-muted-foreground">Loading checks…</p>}
+      {!scanning && loaded.status === 'error' && <p className="p-8 text-destructive">{loaded.message}</p>}
+      {!scanning && loaded.status === 'ready' && (loaded.data.checks.length ? <Review data={loaded.data} /> : <NoChecks />)}
       <Toaster position={wide ? 'bottom-right' : 'top-center'} theme={isDark ? 'dark' : 'light'} />
     </>
+  )
+}
+
+function NoChecks() {
+  return (
+    <main className="mx-auto flex h-svh max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
+      <h1 className="text-lg font-semibold">No checks yet</h1>
+      <p className="text-sm text-muted-foreground">Scan a check and its reply slip. Claude reads it, you confirm it, and it lands here ready to review.</p>
+      <Button asChild>
+        <a href="#scan"><CameraIcon /> Scan checks</a>
+      </Button>
+    </main>
   )
 }
 
@@ -198,12 +223,15 @@ function Review({ data }: { data: ChecksReview }) {
             <SelectTrigger className="w-full sm:w-72" aria-label="Deposit batch"><SelectValue /></SelectTrigger>
             <SelectContent>
               {data.batches.map((b) => (
-                <SelectItem key={b.id} value={b.id}>Batch {b.id} · {b.deposit_date} · {b.count} checks</SelectItem>
+                <SelectItem key={b.id} value={b.id}>Batch {b.id} · {b.deposit_date} · {b.count} {b.count === 1 ? 'check' : 'checks'}</SelectItem>
               ))}
               <SelectItem value="all">All batches</SelectItem>
             </SelectContent>
           </Select>
         </div>
+        <Button asChild variant="outline" className="size-9 sm:h-8 sm:w-auto" aria-label="Scan checks">
+          <a href="#scan"><CameraIcon /> <span className="hidden sm:inline">Scan checks</span></a>
+        </Button>
         <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={() => setShowNames((v) => !v)} title="Names never leave this computer"
           aria-pressed={showNames} aria-label={showNames ? 'Hide names' : 'Show names'}>
           {showNames ? <EyeOffIcon /> : <EyeIcon />} <span className="hidden sm:inline">{showNames ? 'Hide names' : 'Show names'}</span>

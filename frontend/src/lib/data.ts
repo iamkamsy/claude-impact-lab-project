@@ -4,21 +4,24 @@ import { buildXlsx } from './xlsx'
 
 type Loaded = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: ChecksReview }
 
-export function useChecks(): Loaded {
+/** The review data, plus reload() to fetch it again (after a scan is saved and matched). */
+export function useChecks(): [Loaded, () => void] {
   const [state, setState] = useState<Loaded>({ status: 'loading' })
+  const [version, setVersion] = useState(0)
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/checks_review.json`)
+    fetch(`${import.meta.env.BASE_URL}data/checks_review.json`, { cache: 'no-store' })
       .then((r) => {
-        if (!r.ok) throw new Error(`Couldn't load checks_review.json (${r.status}). Run tools/make_mock_data.py first.`)
+        if (!r.ok) throw new Error(`Couldn't load checks_review.json (${r.status}). Start the app with npm run dev: scanning and matching run on this computer.`)
         return r.json() as Promise<ChecksReview>
       })
       .then((data) => setState({ status: 'ready', data }))
       .catch((e: Error) => setState({ status: 'error', message: e.message }))
-  }, [])
-  return state
+  }, [version])
+  return [state, useCallback(() => setVersion((v) => v + 1), [])]
 }
 
-const STORE_KEY = 'mcfb-check-decisions-v1'
+// v2: the sample checks are gone and scans restart at SCAN-0001, so old decisions must not attach to new scans.
+const STORE_KEY = 'mcfb-check-decisions-v2'
 
 /** Staff decisions, keyed by scan_id, kept in localStorage so a refresh loses nothing. */
 export function useDecisions() {
