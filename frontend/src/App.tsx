@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, EyeIcon, EyeOffIcon, FlaskConicalIcon, InfoIcon, ListChecksIcon, RotateCcwIcon, XIcon } from 'lucide-react'
+import { ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, FlaskConicalIcon, InfoIcon, ListChecksIcon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { CheckDetail } from '@/components/checks/CheckDetail'
 import { CheckList } from '@/components/checks/CheckList'
@@ -59,9 +59,6 @@ function Review({ data }: { data: ChecksReview }) {
   const [batch, setBatch] = useState<string>(data.batches[0]?.id ?? 'all')
   const [tab, setTab] = useState<Tab>('ready')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  // Names show by default on the staff screen; they never leave this computer or reach Claude.
-  // New key (v2) so browsers that saved the old hidden-by-default value start with names shown.
-  const [showNames, setShowNames] = useState(() => localStorage.getItem('mcfb-show-names-v2') !== '0')
   const [confirmBulk, setConfirmBulk] = useState(false)
   // Phones and small tablets show the list or one check, not both (lg and up shows both).
   const [mobileDetail, setMobileDetail] = useState(false)
@@ -71,8 +68,6 @@ function Review({ data }: { data: ChecksReview }) {
   const [announcement, setAnnouncement] = useState('')
   // After a decision the action buttons disappear; move focus to the next check's heading.
   const focusDetailRef = useRef(false)
-
-  useEffect(() => localStorage.setItem('mcfb-show-names-v2', showNames ? '1' : '0'), [showNames])
 
   const inBatch = useMemo(() => data.checks.filter((c) => batch === 'all' || c.batch === batch), [data, batch])
   const lanes = useMemo(() => {
@@ -95,14 +90,14 @@ function Review({ data }: { data: ChecksReview }) {
   }, [])
 
   const readAloud = useCallback(() => {
-    if (selected) speech.speak(checkSummary(selected, showNames))
-  }, [selected, showNames, speech])
+    if (selected) speech.speak(checkSummary(selected))
+  }, [selected, speech])
 
   // Read each check as it's selected, if the user turned that on.
   const selectedScan = selected?.scan_id
   const { speak } = speech
   useEffect(() => {
-    if (settings.readAloudAuto && selected) speak(checkSummary(selected, showNames))
+    if (settings.readAloudAuto && selected) speak(checkSummary(selected))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedScan, settings.readAloudAuto])
 
@@ -198,10 +193,6 @@ function Review({ data }: { data: ChecksReview }) {
             </SelectContent>
           </Select>
         </div>
-        <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={() => setShowNames((v) => !v)} title="Names never leave this computer"
-          aria-pressed={showNames} aria-label={showNames ? 'Hide names' : 'Show names'}>
-          {showNames ? <EyeOffIcon /> : <EyeIcon />} <span className="hidden sm:inline">{showNames ? 'Hide names' : 'Show names'}</span>
-        </Button>
         <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={exportNew} aria-label="Download new donors CSV">
           <DownloadIcon /> <span className="hidden sm:inline">New donors CSV</span>
         </Button>
@@ -327,7 +318,6 @@ function Review({ data }: { data: ChecksReview }) {
                 key={selected.scan_id}
                 check={selected}
                 decision={decisions[selected.scan_id]}
-                showNames={showNames}
                 onDecide={onDecide}
                 onUndo={onUndo}
                 shortcuts={settings.shortcuts}

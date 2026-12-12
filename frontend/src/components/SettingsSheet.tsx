@@ -85,7 +85,7 @@ export function SettingsSheet({ speech }: { speech: ReturnType<typeof useSpeech>
             {speech.supported ? (
               <>
                 <p className="text-xs text-muted-foreground">
-                  Uses voices installed on this computer, so check details are never sent online. Names are only read when "Show names" is on.
+                  Uses voices installed on this computer, so check details, including donor names, are never sent online.
                 </p>
                 <Toggle label="Read each check when I select it"
                   checked={s.readAloudAuto} onChange={(readAloudAuto) => update({ readAloudAuto })} />

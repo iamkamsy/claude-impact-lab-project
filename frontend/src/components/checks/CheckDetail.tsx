@@ -24,10 +24,6 @@ const DECISION_LABEL: Record<DecisionKind, string> = {
   skipped: 'Skipped for now',
 }
 
-function Hidden() {
-  return <span className="text-muted-foreground italic">hidden</span>
-}
-
 function Field({ label, children, warn }: { label: string; children: ReactNode; warn?: boolean }) {
   return (
     <div>
@@ -40,7 +36,6 @@ function Field({ label, children, warn }: { label: string; children: ReactNode; 
 export function CheckDetail({
   check: c,
   decision,
-  showNames,
   onDecide,
   onUndo,
   shortcuts,
@@ -52,7 +47,6 @@ export function CheckDetail({
 }: {
   check: Check
   decision?: Decision
-  showNames: boolean
   onDecide: (kind: DecisionKind, constituentId: string | null, note: string) => void
   onUndo: () => void
   shortcuts: boolean
@@ -113,7 +107,7 @@ export function CheckDetail({
         <Field label="Amount in numbers" warn={amountsDisagree}>{money(c.amount_numeric)}{amountsDisagree && ' (doesn’t match)'}</Field>
         <Field label="Amount in words" warn={amountsDisagree}>{money(c.amount_written)}{amountsDisagree && ' (record this one)'}</Field>
         <Field label="Appeal">{c.appeal_code ? `${c.appeal_code} · ${c.appeal_name ?? ''}` : 'No reply slip code'}</Field>
-        <Field label="Name printed on check">{showNames ? c.payer_name_printed : <Hidden />}</Field>
+        <Field label="Name printed on check">{c.payer_name_printed}</Field>
         <Field label="Payer ZIP">{c.payer_zip}</Field>
         <Field label="Reply slip">{c.reply_slip_present ? 'Came back' : 'Missing'}</Field>
         {c.memo_line && <Field label="Memo line">“{c.memo_line}”</Field>}
@@ -128,7 +122,7 @@ export function CheckDetail({
           <div className="rounded-lg border p-3">
             <div className="flex flex-wrap items-baseline gap-x-3">
               <span className="font-mono font-semibold">{c.match.constituent_id}</span>
-              <span>{showNames ? c.match.display_name : <Hidden />}</span>
+              <span>{c.match.display_name}</span>
               <span className="text-sm text-muted-foreground">{c.match.constituent_type} · ZIP {c.match.zip}</span>
             </div>
             <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -165,7 +159,7 @@ export function CheckDetail({
           {c.alternatives.map((a) => (
             <div key={a.constituent_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-1.5 text-sm">
               <span className="font-mono">{a.constituent_id}</span>
-              <span>{showNames ? a.display_name : <Hidden />}</span>
+              <span>{a.display_name}</span>
               <span className="text-muted-foreground">ZIP {a.zip}</span>
               <Button size="xs" variant="outline" className="ml-auto h-9 px-3 sm:h-6 sm:px-2" disabled={isFinal(decision)} onClick={() => onDecide('approved', a.constituent_id, note)}>
                 Use this donor
