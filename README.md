@@ -36,6 +36,29 @@ Open the URL Vite prints. Keys: `J`/`K` move through the list, `A` approve, `N` 
 
 `frontend/src/lib/types.ts` is the contract. Anything that writes `frontend/public/data/checks_review.json` in that shape works. `tools/make_mock_data.py` is the reference implementation, standard library only. Fill `claude` on each check with `{confidence, reason, note_actions, model}` once Claude is asked, and the screen shows it.
 
+## How well it matches
+
+We scored the matcher against the Impact Lab's answer key for all 120 sample checks, after building it:
+
+| Confidence | Lane | Right donor |
+|---|---|---|
+| High | Ready to enter | 35 / 35 (100%) |
+| Medium | Check quickly | 50 / 50 (100%) |
+| Low | Needs a person | 20 / 35 (57%), all reviewed by a person |
+| **All** | | **105 / 120 (88%)** |
+
+- The amount to record and the appeal code were right on all 120 checks.
+- **Every mistake lands in "Needs a person".** In 9 of the 15, the right donor is already listed on screen, one click away.
+- 14 of 15 first-time donors were correctly shown as "no match".
+
+The first version scored 91/120. It accepted names that were only *spelled* similarly, so it matched every first-time donor to a lookalike. The fix was a general rule, not a fit to the answer key: a name match needs the same words, ignoring titles and initials. A different ZIP code, or two donors with the same name, sends the check to a person.
+
+To re-run the scoring (the answer key isn't in this repo):
+
+```bash
+python tools/score_against_answer_key.py ../impact-labs-december-2026/data/answer-keys/p4b_ANSWER_KEY_check_matches.csv frontend/public/data/checks_review.json -v
+```
+
 ## What's real and what's faked
 
 - **Faked:** every donor and check is invented sample data from the Impact Lab. There are no check images.

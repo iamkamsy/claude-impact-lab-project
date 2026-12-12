@@ -119,7 +119,7 @@ export function CheckDetail({
           </div>
         </section>
       ) : (
-        <p className="rounded-lg border border-dashed p-3 text-sm">No donor in the file looks like this payer.</p>
+        <p className="rounded-lg border border-dashed p-3 text-sm">No close match in the donor file. This may be a first-time donor: use <span className="font-medium">New donor</span>, or pick one of the closest names below if it's the same person.</p>
       )}
 
       {c.reasons.length > 0 && (
@@ -133,7 +133,7 @@ export function CheckDetail({
 
       {c.alternatives.length > 0 && (
         <section className="space-y-1.5">
-          <h3 className="text-sm font-medium">Other donors who look similar</h3>
+          <h3 className="text-sm font-medium">{c.match ? 'Other donors who look similar' : 'Closest names in the donor file'}</h3>
           {c.alternatives.map((a) => (
             <div key={a.constituent_id} className="flex items-center gap-3 rounded-lg border px-3 py-1.5 text-sm">
               <span className="font-mono">{a.constituent_id}</span>
