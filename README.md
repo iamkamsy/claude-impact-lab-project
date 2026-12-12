@@ -36,6 +36,16 @@ Open the URL Vite prints. Keys: `J`/`K` move through the list, `A` approve, `N` 
 
 `frontend/src/lib/types.ts` is the contract. Anything that writes `frontend/public/data/checks_review.json` in that shape works. `tools/make_mock_data.py` is the reference implementation, standard library only. Fill `claude` on each check with `{confidence, reason, note_actions, model}` once Claude is asked, and the screen shows it.
 
+## Accessibility
+
+The **Settings** button (top right) holds the accessibility options. They're saved in the browser:
+
+- **Read aloud:** "Read aloud" on each check (key `R`), or have each check read as it's selected. It uses **on-device voices only**, so check details are never sent to an online speech service. Names are read only when "Show names" is on.
+- **Text size** (Normal, Large, Larger), **high contrast**, **dark mode** and **reduce motion**. The defaults follow the computer's own contrast and motion settings.
+- **Single-key shortcuts can be turned off** (WCAG 2.1.4), for speech-input users or anyone who presses keys by accident.
+
+It works with a keyboard alone: there's a skip link, the check list is one Tab stop with arrow keys to move, focus moves to the next check after each decision, and decisions are announced to screen readers. Color is never the only signal: every chip and badge also has an icon or words. Scanned with axe-core against WCAG 2.2 AA: **0 violations** in light, dark, and high contrast with large text.
+
 ## How well it matches
 
 We scored the matcher against the Impact Lab's answer key for all 120 sample checks, after building it:

@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { AlertTriangleIcon, CheckIcon, CircleCheckIcon, CircleXIcon, ListTodoIcon, SkipForwardIcon, Undo2Icon, UserPlusIcon } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { AlertTriangleIcon, CheckIcon, CircleCheckIcon, CircleXIcon, ListTodoIcon, SkipForwardIcon, SquareIcon, Undo2Icon, UserPlusIcon, Volume2Icon } from 'lucide-react'
 import { ClaudePacket } from './ClaudePacket'
 import { ConfidenceBadge } from './ConfidenceBadge'
 import { Badge } from '@/components/ui/badge'
@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
 import { money } from '@/lib/data'
+import { isTypingTarget } from '@/lib/settings'
 import type { Check, Decision, DecisionKind, MatchMethod } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -42,19 +43,40 @@ export function CheckDetail({
   showNames,
   onDecide,
   onUndo,
+  shortcuts,
+  canRead,
+  speaking,
+  onRead,
+  onStopReading,
+  takeFocusRef,
 }: {
   check: Check
   decision?: Decision
   showNames: boolean
   onDecide: (kind: DecisionKind, constituentId: string | null, note: string) => void
   onUndo: () => void
+  shortcuts: boolean
+  canRead: boolean
+  speaking: boolean
+  onRead: () => void
+  onStopReading: () => void
+  takeFocusRef: RefObject<boolean>
 }) {
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  // After a decision, focus lands on this check's heading instead of being lost.
+  useEffect(() => {
+    if (takeFocusRef.current) {
+      takeFocusRef.current = false
+      headingRef.current?.focus()
+    }
+  }, [takeFocusRef])
+
   const [note, setNote] = useState(decision?.note ?? '')
   // Keyboard: A approve, N new donor, S skip, U undo. Ignored while typing.
   useEffect(() => {
+    if (!shortcuts) return
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement
-      if (e.ctrlKey || e.metaKey || e.altKey || t.closest('input, textarea, select, [contenteditable]')) return
+      if (isTypingTarget(e)) return
       const k = e.key.toLowerCase()
       if (decision) {
         if (k === 'u') onUndo()
@@ -66,24 +88,30 @@ export function CheckDetail({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [c, decision, note, onDecide, onUndo])
+  }, [c, decision, note, onDecide, onUndo, shortcuts])
 
   const amountsDisagree = c.amount_numeric != null && c.amount_written != null && c.amount_numeric !== c.amount_written
 
   return (
     <div className="space-y-4 p-4">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="font-mono text-lg font-semibold">{c.scan_id}</h2>
+        <h2 ref={headingRef} tabIndex={-1} className="font-mono text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring">{c.scan_id}</h2>
         <span className="text-2xl font-semibold tabular-nums">{money(c.amount_to_record)}</span>
         <ConfidenceBadge value={c.claude?.confidence ?? c.confidence} />
         <span className="text-sm text-muted-foreground">
           Batch {c.batch} · check #{c.check_number} dated {c.check_date}
         </span>
+        {canRead && (
+          <Button size="sm" variant="outline" className="ml-auto" onClick={speaking ? onStopReading : onRead}>
+            {speaking ? <SquareIcon /> : <Volume2Icon />} {speaking ? 'Stop' : 'Read aloud'}
+            {shortcuts && !speaking && <kbd className="text-xs text-muted-foreground">R</kbd>}
+          </Button>
+        )}
       </div>
 
       <dl className="grid grid-cols-2 gap-3 rounded-lg border p-3 sm:grid-cols-3">
-        <Field label="Amount in numbers" warn={amountsDisagree}>{money(c.amount_numeric)}</Field>
-        <Field label="Amount in words" warn={amountsDisagree}>{money(c.amount_written)}</Field>
+        <Field label="Amount in numbers" warn={amountsDisagree}>{money(c.amount_numeric)}{amountsDisagree && ' (doesn’t match)'}</Field>
+        <Field label="Amount in words" warn={amountsDisagree}>{money(c.amount_written)}{amountsDisagree && ' (record this one)'}</Field>
         <Field label="Appeal">{c.appeal_code ? `${c.appeal_code} · ${c.appeal_name ?? ''}` : 'No reply slip code'}</Field>
         <Field label="Name printed on check">{showNames ? c.payer_name_printed : <Hidden />}</Field>
         <Field label="Payer ZIP">{c.payer_zip}</Field>
@@ -173,7 +201,7 @@ export function CheckDetail({
             {decision.note && <> · “{decision.note}”</>}
           </span>
           <Button size="sm" variant="ghost" className="ml-auto" onClick={onUndo}>
-            <Undo2Icon /> Undo <kbd className="text-xs text-muted-foreground">U</kbd>
+            <Undo2Icon /> Undo {shortcuts && <kbd className="text-xs text-muted-foreground">U</kbd>}
           </Button>
         </div>
       ) : (
@@ -181,13 +209,13 @@ export function CheckDetail({
           <Textarea placeholder="Note for the record (optional)" value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
           <div className="flex flex-wrap gap-2">
             <Button disabled={!c.match} onClick={() => onDecide('approved', c.match?.constituent_id ?? null, note)}>
-              <CheckIcon /> Approve {c.match?.constituent_id} <kbd className="text-xs opacity-60">A</kbd>
+              <CheckIcon /> Approve {c.match?.constituent_id} {shortcuts && <kbd className="text-xs opacity-60">A</kbd>}
             </Button>
             <Button variant="outline" onClick={() => onDecide('new_donor', null, note)}>
-              <UserPlusIcon /> New donor <kbd className="text-xs text-muted-foreground">N</kbd>
+              <UserPlusIcon /> New donor {shortcuts && <kbd className="text-xs text-muted-foreground">N</kbd>}
             </Button>
             <Button variant="ghost" onClick={() => onDecide('skipped', null, note)}>
-              <SkipForwardIcon /> Skip <kbd className="text-xs text-muted-foreground">S</kbd>
+              <SkipForwardIcon /> Skip {shortcuts && <kbd className="text-xs text-muted-foreground">S</kbd>}
             </Button>
           </div>
         </div>
