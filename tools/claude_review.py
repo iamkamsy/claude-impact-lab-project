@@ -137,7 +137,7 @@ def main():
             moved += 1
 
     missing = len(checks) - len(answers)
-    REVIEW.write_text(json.dumps(data, indent=1))
+    REVIEW.write_text(json.dumps(data, indent=2), encoding="utf-8")
     LOG.parent.mkdir(exist_ok=True)
     LOG.write_text(json.dumps(log, indent=1))
     print(f"Done. {len(answers)} checks reviewed, {moved} moved to a stricter lane, {missing} missing.")
