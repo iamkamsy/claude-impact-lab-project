@@ -68,7 +68,12 @@ Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` un
    - A different ZIP code, or two donors with the same name, goes to a person.
    - A name that's only *spelled* similarly is listed as a near miss, never proposed.
 2. **No-names packets:** for each check it builds a small packet holding candidate donor IDs, name similarity scores, yes/no facts, and slip and memo notes with every donor-name word replaced by `[NAME]`.
-3. **Claude review** (`tools/claude_review.py`, called by `tools/run_all.py`). It sends packets in batches of 20 and gets structured answers back. Before every send, a guard checks the packet against every word in every donor name and printed payer name. **If one appears, nothing is sent.** Claude returns a confidence, a one-sentence reason and suggested follow-up actions. Every packet sent is logged for audit. `tools/ask_claude.py` is a standard-library alternative with two extra layers: a field allowlist and a tamper-evident (hash-chained) log. In its first live test it answered 4 of 5 checks, so `claude_review.py` is the one we run today.
+3. **Claude review** (`tools/claude_review.py`, called by `tools/run_all.py`). It sends packets in batches of 20 and gets structured answers back. Three layers run before anything leaves the computer:
+   - **Allowlist:** a packet may carry only known fields. An extra field such as `display_name` stops the send.
+   - **Name scan:** every word is checked against every donor name and printed payer name. **One hit and nothing is sent.**
+   - **Audit:** each packet sent goes into a tamper-evident (hash-chained) log, and the readable packets are saved to `output/sent_to_claude.json`.
+
+   Claude returns a confidence, a one-sentence reason and suggested follow-up actions. The allowlist and the log live in `tools/ask_claude.py`, a standalone standard-library version of the same step, and `claude_review.py` imports them. One pipeline, one set of guards.
 4. **Review screen** (`frontend/`, React): a person makes every decision. The export holds donor IDs only.
 5. **A guard on Claude Code itself:** `.claude/settings.json` stops Claude Code from opening the files that hold names, so even the developers' AI assistant works from the no-names packets.
 
@@ -112,7 +117,7 @@ Re-run: `python3 tools/score.py ../impact-labs-december-2026/data`. The answer k
 1. **Pilot on one real deposit batch** with the food bank's agreed data list. Measure the minutes saved and the matches staff overrode (`changed_from_proposed` in the export).
 2. **Scanning the reply slip on the device:** read the barcode (donor ID plus appeal code) with the camera, in the browser, with the image never leaving the device. That's the most reliable signal, and it needs no names at all.
 3. **A Raiser's Edge import template** generated straight from the approved CSV.
-4. **One Claude script:** `ask_claude.py`'s allowlist and tamper-evident log inside `claude_review.py`'s batching.
+4. **A hosted version** so staff don't need Python. A draft AWS Lambda (same allowlist and audit log) and a database schema are on the `feat/claude-review-no-names` branch. They're not deployed. The donor-name scan would stay on the staff computer.
 
 ## Team
 
@@ -126,7 +131,7 @@ Re-run: `python3 tools/score.py ../impact-labs-december-2026/data`. The answer k
 ## For developers
 
 - **Data contract:** `frontend/src/lib/types.ts`. Anything that writes `frontend/public/data/checks_review.json` in that shape works.
-- **`tools/ask_claude.py`:**
+- **`tools/ask_claude.py`** (standalone version of the Claude step, not used by `run_all.py`):
   - `--dry-run` prints exactly what would be sent, with no key and no network.
   - `--verify-log` checks the hash-chained audit log.
   - `--lanes` and `--limit` narrow the run.
