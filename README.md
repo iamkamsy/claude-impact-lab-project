@@ -4,6 +4,8 @@ Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed 
 
 In the holiday season the mail brings dozens of checks a day. A Development Coordinator matches each one to a donor by hand and types it into Raiser's Edge. Under the food bank's data rules, donor names can't go into Claude. This tool **matches checks to donor IDs on the staff member's computer**, sends Claude only IDs, scores and masked notes, and lets a person approve every match.
 
+**Live demo (sample data only):** https://donor-check-matchmaker.lovable.app , a Lovable rebuild of the review screen. Anyone with the link can open it. Every donor and check in it is invented. The prompt that built it is in `LOVABLE_PROMPT.md`.
+
 **Who it's for:** the Development Coordinator, with Accounting reconciling batch totals.
 
 ## What it does today
