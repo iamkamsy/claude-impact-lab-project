@@ -23,7 +23,7 @@ In the holiday season the mail brings dozens of checks a day, and one mailing br
 - **Lanes:** each check lands in *Ready to enter*, *Check quickly* or *Needs a person*, with the evidence and a plain reason.
 - **Claude's second opinion:** Claude sees only donor IDs, yes/no facts and notes with any name replaced by `[NAME]`. It can move a check to a stricter lane, never a looser one.
 - **Review screen:** staff approve, pick another donor, or mark a new donor. A **"What Claude sees"** panel shows the exact data sent. Follow-ups such as monthly-giving interest, "less mail please", a new address, a tribute card or a restricted gift are listed with each check.
-- **Out:** a CSV of approved checks, with **donor IDs only, no names**, to key in or import into Raiser's Edge, plus a CSV of checks that need a new donor record. Nothing writes into Raiser's Edge.
+- **Out:** a CSV of approved checks, with **donor IDs only, no names**, to key in or import into Raiser's Edge, plus a CSV of checks that need a new donor record. The **Excel** button downloads the same two lists as one workbook (two sheets) to save in OneDrive or SharePoint. Nothing writes into Raiser's Edge.
 
 ## How to try it
 
