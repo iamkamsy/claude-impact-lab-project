@@ -20,6 +20,7 @@ import csv
 import json
 import re
 import sys
+import time
 from pathlib import Path
 from typing import List, Literal
 
@@ -91,6 +92,31 @@ def stricter(a, b):
     return max(a, b, key=LANES.index)
 
 
+def ask(client, text, tries=2):
+    """Ask Claude about one batch. Try once more if it fails; give up quietly after that."""
+    for attempt in range(1, tries + 1):
+        try:
+            resp = client.beta.messages.parse(
+                model=MODEL,
+                max_tokens=16000,
+                betas=["server-side-fallback-2026-07-01"],
+                fallbacks="default",
+                output_config={"effort": "medium"},
+                system=SYSTEM,
+                messages=[{"role": "user", "content": "Checks to review:\n" + text}],
+                output_format=Reviews,
+            )
+            if resp.parsed_output is not None:
+                return resp
+            problem = f"no reviews (stop_reason={resp.stop_reason})"
+        except Exception as e:  # network, overload after the SDK's own retries, bad output
+            problem = f"{type(e).__name__}: {e}"
+        print(f"  Attempt {attempt} failed: {problem}")
+        if attempt < tries:
+            time.sleep(5)
+    return None
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
@@ -107,21 +133,16 @@ def main():
         text = json.dumps(packets, indent=1)
         guard(text, words)
         log.append(packets)
-        resp = client.beta.messages.parse(
-            model=MODEL,
-            max_tokens=16000,
-            betas=["server-side-fallback-2026-07-01"],
-            fallbacks="default",
-            output_config={"effort": "medium"},
-            system=SYSTEM,
-            messages=[{"role": "user", "content": "Checks to review:\n" + text}],
-            output_format=Reviews,
-        )
-        if resp.parsed_output is None:
-            raise SystemExit(f"Claude returned no reviews (stop_reason={resp.stop_reason}). Nothing was written.")
+        resp = ask(client, text)
+        if resp is None:
+            print(f"  Checks {i + 1}-{i + len(packets)}: no answer after a retry. They keep the rule-based lane and reason.")
+            continue
         for r in resp.parsed_output.reviews:
             answers[r.scan_id] = (r, resp.model)
         print(f"  Claude reviewed checks {i + 1}-{i + len(packets)}")
+
+    if not answers:
+        raise SystemExit("Claude answered no batches. Nothing was written.")
 
     moved = 0
     for c in data["checks"]:
