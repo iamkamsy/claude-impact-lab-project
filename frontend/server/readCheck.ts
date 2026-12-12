@@ -1,19 +1,13 @@
 /**
  * Read a check (front, back, and its reply slip) from photos with Claude.
  *
- * readCheck() is the reading step; checkReaderPlugin() exposes it to the scan page as
- * POST /api/read-check on the Vite dev server, so the API key stays on this computer's
- * server process and never reaches the browser.
- *
- * Credentials: ANTHROPIC_API_KEY in the shell, frontend/.env or the repo-root .env, or an `ant auth login` profile.
+ * api/read-check.ts exposes it to the scan page, so the API key stays on the server and never reaches the browser.
+ * Credentials: ANTHROPIC_API_KEY on the server (Vercel env vars, or a .env file for npm run dev).
  */
-import type { IncomingMessage, ServerResponse } from 'node:http'
 import Anthropic from '@anthropic-ai/sdk'
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod'
-import path from 'node:path'
-import { loadEnv, type Plugin } from 'vite'
-import { ScanFields } from '../src/lib/scanFields.ts'
-import { type Paths, SaveRequest, saveScan, serveImage, serveReview } from './scans.ts'
+import { ScanFields } from '../src/lib/scanFields.js'
+import { HttpError } from './http.js'
 
 export const MODEL = process.env.CLAUDE_MODEL || 'claude-opus-5-5'
 const MEDIA_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
@@ -73,99 +67,4 @@ export function parseDataUrl(url: unknown): ImageIn {
   const m = typeof url === 'string' ? /^data:([\w/+.-]+);base64,([A-Za-z0-9+/=]+)$/.exec(url) : null
   if (!m || !MEDIA_TYPES.includes(m[1] as MediaType)) throw new HttpError(400, 'Send each photo as a JPEG, PNG or WebP data URL.')
   return { media_type: m[1] as MediaType, data: m[2] }
-}
-
-class HttpError extends Error {
-  status: number
-  constructor(status: number, message: string) {
-    super(message)
-    this.status = status
-  }
-}
-
-const MAX_BODY = 25 * 1024 * 1024 // three phone photos, already shrunk by the scan page
-
-async function readJson(req: IncomingMessage) {
-  const chunks: Buffer[] = []
-  let size = 0
-  for await (const chunk of req) {
-    size += chunk.length
-    if (size > MAX_BODY) throw new HttpError(413, 'Photos are too large.')
-    chunks.push(chunk)
-  }
-  try {
-    return JSON.parse(Buffer.concat(chunks).toString('utf8'))
-  } catch {
-    throw new HttpError(400, 'Request body is not JSON.')
-  }
-}
-
-function errorReply(e: unknown): [number, string] {
-  if (e instanceof HttpError) return [e.status, e.message]
-  if (e instanceof Anthropic.AuthenticationError) return [401, 'Claude rejected the credentials. Check ANTHROPIC_API_KEY, then restart npm run dev.']
-  if (e instanceof Anthropic.RateLimitError) return [429, 'Claude is rate-limiting us. Wait a minute and try again.']
-  if (e instanceof Anthropic.APIError) return [502, `Claude API error ${e.status ?? ''}: ${e.message}`]
-  if (e instanceof Anthropic.AnthropicError) return [500, `No Claude credentials found. Set ANTHROPIC_API_KEY (or run ant auth login), then restart npm run dev. (${e.message})`]
-  return [500, e instanceof Error ? e.message : String(e)]
-}
-
-/** Run a JSON POST endpoint: parse the body, call fn, reply with its result or a plain error. */
-async function handle(req: IncomingMessage, res: ServerResponse, name: string, fn: (body: unknown) => Promise<unknown>) {
-  let status = 200
-  let body: unknown
-  try {
-    if (req.method !== 'POST') throw new HttpError(405, 'Use POST.')
-    body = await fn(await readJson(req))
-  } catch (e) {
-    const [s, message] = errorReply(e)
-    status = s
-    body = { error: message }
-    console.error(`[${name}] ${s} ${message}`)
-  }
-  res.statusCode = status
-  res.setHeader('Content-Type', 'application/json')
-  res.end(JSON.stringify(body))
-}
-
-async function readEndpoint(body: unknown, client: Anthropic) {
-  const { check, back, slip } = (body ?? {}) as { check?: unknown; back?: unknown; slip?: unknown }
-  return readCheck(client, parseDataUrl(check), parseDataUrl(back), slip ? parseDataUrl(slip) : undefined)
-}
-
-async function saveEndpoint(body: unknown, paths: Paths) {
-  const parsed = SaveRequest.safeParse(body)
-  if (!parsed.success) throw new HttpError(400, parsed.error.issues.map((i) => i.message).join(' '))
-  const photos = [parsed.data.check, parsed.data.back, parsed.data.slip].map((u) => (u ? parseDataUrl(u) : null))
-  if (photos.some((p) => p && p.media_type !== 'image/jpeg')) throw new HttpError(400, 'Save photos as JPEG.')
-  const [check, back, slip] = photos.map((p) => p && Buffer.from(p.data, 'base64'))
-  return saveScan(paths, parsed.data, check!, back!, slip)
-}
-
-export function checkReaderPlugin(): Plugin {
-  let client: Anthropic | undefined
-  let apiKey: string | undefined
-  let paths: Paths
-  // Built on first use, so the dev server starts even before credentials are set.
-  const getClient = () => (client ??= new Anthropic(apiKey ? { apiKey } : {}))
-  return {
-    name: 'check-reader',
-    configResolved(config) {
-      // Vite doesn't put .env values into process.env for server code, so read settings here:
-      // the shell first, then frontend/.env, then the repo-root .env. Never sent to the browser.
-      const root = path.resolve(config.root, '..')
-      const envDir = typeof config.envDir === 'string' ? config.envDir : config.root
-      const fileEnv = { ...loadEnv(config.mode, root, ['ANTHROPIC_', 'MCFB_']), ...loadEnv(config.mode, envDir, ['ANTHROPIC_', 'MCFB_']) }
-      const env = (k: string) => process.env[k] || fileEnv[k] || undefined
-      apiKey = env('ANTHROPIC_API_KEY')
-      paths = { root, dataDir: path.resolve(root, env('MCFB_DATA_DIR') ?? '../impact-labs-december-2026/data') }
-      config.logger.info(`  check-reader: Claude key ${apiKey ? 'found' : 'not found; set ANTHROPIC_API_KEY in .env or run ant auth login'}`)
-      config.logger.info(`  check-reader: donor file from ${paths.dataDir}`)
-    },
-    configureServer(server) {
-      server.middlewares.use('/api/read-check', (req, res) => void handle(req, res, 'read-check', (b) => readEndpoint(b, getClient())))
-      server.middlewares.use('/api/scans', (req, res) => void handle(req, res, 'save-scan', (b) => saveEndpoint(b, paths)))
-      server.middlewares.use('/check-images', (req, res) => void serveImage(paths, req, res))
-      server.middlewares.use('/data/checks_review.json', (_req, res) => void serveReview(paths, res))
-    },
-  }
 }

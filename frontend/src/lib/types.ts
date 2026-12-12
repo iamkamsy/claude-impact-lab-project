@@ -1,6 +1,6 @@
 // The contract between the backend and the review screen.
-// The dev server serves scans/review/checks_review.json in this shape (written by tools/make_mock_data.py).
-// tools/make_mock_data.py is the reference implementation.
+// GET /api/review serves this shape (frontend/server/match.ts).
+// tools/make_mock_data.py is the reference implementation; tools/check_matcher.mjs checks the two agree.
 
 export type Lane = 'ready' | 'check' | 'person'
 export type MatchMethod = 'barcode' | 'printed_id' | 'name' | 'none'

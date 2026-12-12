@@ -27,3 +27,6 @@ tools/out/
 # Sample data is no longer committed: the app starts empty and fills from scans/
 /frontend/public/data/
 /output/
+
+# Vercel CLI link and build output
+.vercel/
