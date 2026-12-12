@@ -31,8 +31,8 @@
       "amount_numeric": 65.0,
       "amount_written": 65.0,
       "amount_to_record": 65.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "JESSE J CYPRESSGROVE",
       "payer_zip": "77355",
       "memo_line": null,
@@ -91,7 +91,7 @@
         "scan_id": "SCAN-0001",
         "amount_to_record": 65.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -215,7 +215,14 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C104775's ID; name and ZIP match, and this donor gave to this appeal before.",
+        "note_actions": [
+          "Send monthly-giving info"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0003",
@@ -288,7 +295,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "for the kids"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C105272's ID, and the name and ZIP match the record.",
+        "note_actions": [
+          "Check whether the gift is restricted (memo says \"for the kids\")"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0004",
@@ -368,7 +382,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C106183's ID, and the name and ZIP match the record.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0005",
@@ -434,7 +455,7 @@
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "More than one donor has this name, and the ZIP code doesn't tell them apart. Pick the right one below.",
         "3 other donors also look similar."
       ],
       "notes": [],
@@ -487,7 +508,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "for the kids"
       },
-      "claude": null
+      "claude": {
+        "confidence": "low",
+        "reason": "Four donors, including C106380, share the exact name and none match the ZIP; cannot tell which one sent this.",
+        "note_actions": [
+          "Check whether the gift is restricted (memo says \"for the kids\")"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0006",
@@ -560,7 +588,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C105060's ID; name and ZIP match, and this donor gave to this appeal before.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0007",
@@ -620,9 +653,9 @@
           "zip": "77357"
         },
         {
-          "constituent_id": "C104333",
-          "display_name": "Ari Mistflower",
-          "zip": "77024"
+          "constituent_id": "C104726",
+          "display_name": "Terry Basketflower",
+          "zip": "77357"
         }
       ],
       "reasons": [
@@ -674,11 +707,11 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104333",
+            "constituent_id": "C104726",
             "id_on_slip": false,
-            "name_similarity": 0.79,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
+            "name_similarity": 0.59,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -759,7 +792,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C105229's ID, and the name and ZIP match the record.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0009",
@@ -839,7 +877,14 @@
         "slip_note_masked": "Use for Backpack program",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C104879's ID with matching name and ZIP; the amount is unusual for this donor.",
+        "note_actions": [
+          "Check whether the gift is restricted to the Backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0010",
@@ -919,7 +964,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C106437's ID, and the name and ZIP match the record.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0011",
@@ -974,14 +1026,14 @@
           "zip": "77380"
         },
         {
-          "constituent_id": "C104456",
-          "display_name": "Harper Horsemint",
-          "zip": "77385"
-        },
-        {
           "constituent_id": "C105947",
           "display_name": "Drew Horsemint",
           "zip": "77303"
+        },
+        {
+          "constituent_id": "C104262",
+          "display_name": "Charlie Horsemint & Charlie Horsemint",
+          "zip": "77365"
         }
       ],
       "reasons": [
@@ -1017,18 +1069,18 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104456",
-            "id_on_slip": false,
-            "name_similarity": 0.84,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
             "constituent_id": "C105947",
             "id_on_slip": false,
             "name_similarity": 0.76,
+            "zip_match": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C104262",
+            "id_on_slip": false,
+            "name_similarity": 0.75,
             "zip_match": false,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": true,
@@ -1124,7 +1176,15 @@
         "slip_note_masked": "New address on back",
         "memo_line_masked": "in memory"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C105888's ID, and the name and ZIP match the record.",
+        "note_actions": [
+          "Read new address on back of check and update the record",
+          "Send tribute acknowledgment"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0013",
@@ -1204,7 +1264,14 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C106772's ID with matching name and ZIP; the amount is unusual for this donor.",
+        "note_actions": [
+          "Send monthly-giving info"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0014",
@@ -1279,7 +1346,14 @@
         "slip_note_masked": "Use for Backpack program",
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C106659's ID, and the name and ZIP match; no past gifts to compare the amount.",
+        "note_actions": [
+          "Check whether the gift is restricted to the Backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0015",
@@ -1359,7 +1433,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "in memory"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C105790's ID with matching name and ZIP; the amount is larger than usual for this donor.",
+        "note_actions": [
+          "Send tribute acknowledgment"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0016",
@@ -1432,7 +1513,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip carries C107180's ID with matching name and ZIP; the amount is unusual for this donor.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0017",
@@ -1487,14 +1573,14 @@
           "zip": "77356"
         },
         {
+          "constituent_id": "C105123",
+          "display_name": "Avery Gayfeather",
+          "zip": "77356"
+        },
+        {
           "constituent_id": "C104987",
           "display_name": "Riley Gayfeather",
           "zip": "77357"
-        },
-        {
-          "constituent_id": "C106445",
-          "display_name": "Morgan Gayfeather",
-          "zip": "77365"
         }
       ],
       "reasons": [
@@ -1530,6 +1616,15 @@
             "do_not_solicit": false
           },
           {
+            "constituent_id": "C105123",
+            "id_on_slip": false,
+            "name_similarity": 0.65,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
             "constituent_id": "C104987",
             "id_on_slip": false,
             "name_similarity": 0.84,
@@ -1537,15 +1632,6 @@
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": true,
             "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106445",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": true
           }
         ],
         "slip_note_masked": null,
@@ -1601,6 +1687,11 @@
       },
       "alternatives": [
         {
+          "constituent_id": "C106372",
+          "display_name": "Taylor Sotol",
+          "zip": "77386"
+        },
+        {
           "constituent_id": "C106901",
           "display_name": "Parker Brazosby",
           "zip": "77357"
@@ -1609,11 +1700,6 @@
           "constituent_id": "C106130",
           "display_name": "Cameron Brazosby",
           "zip": "77301"
-        },
-        {
-          "constituent_id": "C105934",
-          "display_name": "Remy Brazosby",
-          "zip": "77302"
         }
       ],
       "reasons": [
@@ -1647,6 +1733,15 @@
             "do_not_solicit": false
           },
           {
+            "constituent_id": "C106372",
+            "id_on_slip": false,
+            "name_similarity": 0.59,
+            "zip_match": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
             "constituent_id": "C106901",
             "id_on_slip": false,
             "name_similarity": 0.73,
@@ -1657,15 +1752,6 @@
           },
           {
             "constituent_id": "C106130",
-            "id_on_slip": false,
-            "name_similarity": 0.71,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105934",
             "id_on_slip": false,
             "name_similarity": 0.71,
             "zip_match": false,
@@ -1727,19 +1813,19 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C104875",
-          "display_name": "Ari Paintbrush",
-          "zip": "77381"
-        },
-        {
           "constituent_id": "C104550",
           "display_name": "Avery Indigobush",
           "zip": "77449"
         },
         {
-          "constituent_id": "C106910",
-          "display_name": "Devon Paintbrush",
-          "zip": "77301"
+          "constituent_id": "C106342",
+          "display_name": "Shiloh Paintbrush",
+          "zip": "77384"
+        },
+        {
+          "constituent_id": "C105984",
+          "display_name": "Nico Yucca & Ember Yucca",
+          "zip": "77355"
         }
       ],
       "reasons": [
@@ -1773,15 +1859,6 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104875",
-            "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
             "constituent_id": "C104550",
             "id_on_slip": false,
             "name_similarity": 0.56,
@@ -1791,12 +1868,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106910",
+            "constituent_id": "C106342",
             "id_on_slip": false,
-            "name_similarity": 0.75,
+            "name_similarity": 0.61,
             "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C105984",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -1863,9 +1949,9 @@
           "zip": "77304"
         },
         {
-          "constituent_id": "C104818",
-          "display_name": "Blake Switchgrass",
-          "zip": "77384"
+          "constituent_id": "C106905",
+          "display_name": "Terry Switchgrass",
+          "zip": "77304"
         }
       ],
       "reasons": [
@@ -1917,10 +2003,10 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104818",
+            "constituent_id": "C106905",
             "id_on_slip": false,
-            "name_similarity": 0.86,
-            "zip_match": false,
+            "name_similarity": 0.63,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -2009,7 +2095,15 @@
         "slip_note_masked": null,
         "memo_line_masked": "in memory"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Barcode on the reply slip points to C105598, and the name and ZIP both match.",
+        "note_actions": [
+          "Send tribute acknowledgment",
+          "Find out who the gift is in memory of"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0022",
@@ -2064,14 +2158,14 @@
           "zip": "77365"
         },
         {
-          "constituent_id": "C104341",
-          "display_name": "Finley Pecanwood & Logan Pecanwood",
-          "zip": "77380"
+          "constituent_id": "C104680",
+          "display_name": "Bailey Zexmenia & Jules Zexmenia",
+          "zip": "77365"
         },
         {
-          "constituent_id": "C106371",
-          "display_name": "Bailey Pecanwood",
-          "zip": "77357"
+          "constituent_id": "C107699",
+          "display_name": "Tatum Pecanwood",
+          "zip": "77365"
         }
       ],
       "reasons": [
@@ -2114,20 +2208,20 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104341",
+            "constituent_id": "C104680",
             "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
+            "name_similarity": 0.51,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106371",
+            "constituent_id": "C107699",
             "id_on_slip": false,
-            "name_similarity": 0.74,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -2153,56 +2247,29 @@
       "memo_line": "backpack program",
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C105438",
-        "display_name": "Wren Goldenrod & Drew Goldenrod",
-        "constituent_type": "Household",
-        "zip": "77302",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": false,
-            "detail": "Partly matches"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $80 to $130)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C105033",
-          "display_name": "Jesse Goldenrod",
-          "zip": "77301"
+          "constituent_id": "C105438",
+          "display_name": "Wren Goldenrod & Drew Goldenrod",
+          "zip": "77302"
         },
         {
-          "constituent_id": "C104961",
-          "display_name": "Sage Goldenrod",
-          "zip": "77301"
+          "constituent_id": "C105995",
+          "display_name": "Riley Coralbean",
+          "zip": "77302"
         },
         {
-          "constituent_id": "C104859",
-          "display_name": "Jody Goldenrod",
-          "zip": "77385"
+          "constituent_id": "C105934",
+          "display_name": "Remy Brazosby",
+          "zip": "77302"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -2212,14 +2279,14 @@
           "where": "Memo line"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0023",
         "amount_to_record": 110.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C105438",
@@ -2231,28 +2298,19 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105033",
+            "constituent_id": "C105995",
             "id_on_slip": false,
-            "name_similarity": 0.76,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104961",
-            "id_on_slip": false,
-            "name_similarity": 0.79,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
+            "name_similarity": 0.55,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104859",
+            "constituent_id": "C105934",
             "id_on_slip": false,
-            "name_similarity": 0.79,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -2334,7 +2392,12 @@
         "slip_note_masked": null,
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C104771 is printed on the slip, and the name, ZIP and gift size all match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0025",
@@ -2353,55 +2416,28 @@
       "slip_note": "New address on back",
       "reply_slip_present": true,
       "lane": "person",
-      "method": "name",
-      "match": {
-        "constituent_id": "C105937",
-        "display_name": "Lane Prairieview",
-        "constituent_type": "Individual",
-        "zip": "77365",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": false,
-            "detail": "Partly matches"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $210 to $210)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "method": "none",
+      "match": null,
       "alternatives": [
+        {
+          "constituent_id": "C105937",
+          "display_name": "Lane Prairieview",
+          "zip": "77365"
+        },
         {
           "constituent_id": "C104504",
           "display_name": "Greer Prairieview",
           "zip": "77365"
         },
         {
-          "constituent_id": "C104450",
-          "display_name": "Robin Prairieview",
-          "zip": "77386"
-        },
-        {
-          "constituent_id": "C106358",
-          "display_name": "Kit Prairieview",
-          "zip": "77355"
+          "constituent_id": "C106565",
+          "display_name": "Corey Gayfeather & Sam Gayfeather",
+          "zip": "77365"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -2424,7 +2460,7 @@
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C105937",
@@ -2445,21 +2481,12 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104450",
+            "constituent_id": "C106565",
             "id_on_slip": false,
-            "name_similarity": 0.75,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106358",
-            "id_on_slip": false,
-            "name_similarity": 0.73,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -2541,7 +2568,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Barcode on the reply slip points to C104362, and the name and ZIP both match.",
+        "note_actions": [
+          "Amounts disagree: confirm the written amount"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0027",
@@ -2596,14 +2630,14 @@
           "zip": "77384"
         },
         {
-          "constituent_id": "C104405",
-          "display_name": "Bailey Switchgrass",
+          "constituent_id": "C106291",
+          "display_name": "Robin Switchgrass & Shiloh Switchgrass",
           "zip": "77304"
         },
         {
-          "constituent_id": "C107648",
-          "display_name": "Briar Switchgrass",
-          "zip": "77303"
+          "constituent_id": "C104800",
+          "display_name": "Blake Coralbean",
+          "zip": "77382"
         }
       ],
       "reasons": [
@@ -2646,21 +2680,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104405",
+            "constituent_id": "C106291",
             "id_on_slip": false,
-            "name_similarity": 0.86,
+            "name_similarity": 0.68,
             "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107648",
+            "constituent_id": "C104800",
             "id_on_slip": false,
-            "name_similarity": 0.82,
+            "name_similarity": 0.56,
             "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -2740,7 +2774,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C104311 is printed on the slip, name and ZIP match, and they gave to this appeal before.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0029",
@@ -2808,7 +2847,12 @@
         "slip_note_masked": null,
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Barcode on the reply slip points to C107632, and the name and ZIP both match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0030",
@@ -2881,7 +2925,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C107187 is printed on the slip and name and ZIP match; the amount is unusual for them.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0031",
@@ -2931,9 +2980,9 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C105381",
-          "display_name": "Sage Bluebonnet",
-          "zip": "77381"
+          "constituent_id": "C104462",
+          "display_name": "Lane Agarita",
+          "zip": "77389"
         },
         {
           "constituent_id": "C106318",
@@ -2977,10 +3026,10 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105381",
+            "constituent_id": "C104462",
             "id_on_slip": false,
-            "name_similarity": 0.87,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -3062,14 +3111,14 @@
           "zip": "77304"
         },
         {
-          "constituent_id": "C105959",
-          "display_name": "Alex Gayfeather",
-          "zip": "77301"
+          "constituent_id": "C106270",
+          "display_name": "Dallas Lantana & Corey Lantana",
+          "zip": "77304"
         },
         {
-          "constituent_id": "C104288",
-          "display_name": "Briar Gayfeather",
-          "zip": "77303"
+          "constituent_id": "C106211",
+          "display_name": "Wren Brazosby & Dallas Brazosby",
+          "zip": "77304"
         }
       ],
       "reasons": [
@@ -3105,21 +3154,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105959",
+            "constituent_id": "C106270",
             "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104288",
+            "constituent_id": "C106211",
             "id_on_slip": false,
-            "name_similarity": 0.73,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": true,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -3199,7 +3248,12 @@
         "slip_note_masked": null,
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Barcode on the reply slip points to C104504, and the name, ZIP and gift size all match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0034",
@@ -3254,14 +3308,14 @@
           "zip": "77357"
         },
         {
-          "constituent_id": "C104455",
-          "display_name": "Logan Bluestem",
-          "zip": "77302"
+          "constituent_id": "C106520",
+          "display_name": "Indigo Bluestem & Arden Bluestem",
+          "zip": "77357"
         },
         {
-          "constituent_id": "C104423",
-          "display_name": "Dakota Bluestem",
-          "zip": "77356"
+          "constituent_id": "C105909",
+          "display_name": "Ember Bluebonnet",
+          "zip": "77357"
         }
       ],
       "reasons": [
@@ -3304,21 +3358,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104455",
+            "constituent_id": "C106520",
             "id_on_slip": false,
-            "name_similarity": 0.83,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
+            "name_similarity": 0.56,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104423",
+            "constituent_id": "C105909",
             "id_on_slip": false,
-            "name_similarity": 0.73,
-            "zip_match": false,
+            "name_similarity": 0.52,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": true,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -3375,11 +3429,6 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C106338",
-          "display_name": "Briar Dewberry",
-          "zip": "77365"
-        },
-        {
           "constituent_id": "C106243",
           "display_name": "Bailey Loblolly & Corey Loblolly",
           "zip": "77304"
@@ -3387,6 +3436,11 @@
         {
           "constituent_id": "C104405",
           "display_name": "Bailey Switchgrass",
+          "zip": "77304"
+        },
+        {
+          "constituent_id": "C104275",
+          "display_name": "Finley Gayfeather",
           "zip": "77304"
         }
       ],
@@ -3414,15 +3468,6 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106338",
-            "id_on_slip": false,
-            "name_similarity": 0.76,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
             "constituent_id": "C106243",
             "id_on_slip": false,
             "name_similarity": 0.56,
@@ -3437,6 +3482,15 @@
             "name_similarity": 0.55,
             "zip_match": true,
             "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C104275",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -3455,8 +3509,8 @@
       "amount_numeric": 50.0,
       "amount_written": 50.0,
       "amount_to_record": 50.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "COREY LOBLOLLY",
       "payer_zip": "77316",
       "memo_line": null,
@@ -3489,23 +3543,23 @@
       },
       "alternatives": [
         {
+          "constituent_id": "C107151",
+          "display_name": "Corey Paintbrush & Rory Paintbrush",
+          "zip": "77316"
+        },
+        {
+          "constituent_id": "C106820",
+          "display_name": "Skyler Bluestem & Corey Bluestem",
+          "zip": "77316"
+        },
+        {
           "constituent_id": "C105275",
           "display_name": "Drew Loblolly",
           "zip": "77389"
-        },
-        {
-          "constituent_id": "C107069",
-          "display_name": "Harper Loblolly",
-          "zip": "77345"
-        },
-        {
-          "constituent_id": "C106005",
-          "display_name": "Jordan Loblolly",
-          "zip": "77357"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "Same name, but a different ZIP code. It could be a donor who moved, a trust or business account, or a different person.",
         "No reply slip came back, so there's no appeal code or printed donor ID.",
         "3 other donors also look similar."
       ],
@@ -3515,7 +3569,7 @@
         "scan_id": "SCAN-0036",
         "amount_to_record": 50.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -3529,29 +3583,29 @@
             "do_not_solicit": false
           },
           {
+            "constituent_id": "C107151",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C106820",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
             "constituent_id": "C105275",
             "id_on_slip": false,
             "name_similarity": 0.81,
             "zip_match": false,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C107069",
-            "id_on_slip": false,
-            "name_similarity": 0.76,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106005",
-            "id_on_slip": false,
-            "name_similarity": 0.76,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -3570,70 +3624,57 @@
       "amount_numeric": 80.0,
       "amount_written": 80.0,
       "amount_to_record": 80.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "SAM PECANWOOD",
       "payer_zip": "77354",
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": false,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C107699",
-        "display_name": "Tatum Pecanwood",
-        "constituent_type": "Individual",
-        "zip": "77365",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77354, record has 77365"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $80 to $80)"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
-        {
-          "constituent_id": "C107212",
-          "display_name": "Riley Pecanwood",
-          "zip": "77302"
-        },
         {
           "constituent_id": "C104260",
           "display_name": "Lou Pecanwood & Harper Pecanwood",
           "zip": "77354"
         },
         {
-          "constituent_id": "C106926",
-          "display_name": "Ari Pecanwood",
-          "zip": "77449"
+          "constituent_id": "C107699",
+          "display_name": "Tatum Pecanwood",
+          "zip": "77365"
+        },
+        {
+          "constituent_id": "C107212",
+          "display_name": "Riley Pecanwood",
+          "zip": "77302"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "No donor in the file is a close enough match. It may be a first-time donor.",
         "No reply slip came back, so there's no appeal code or printed donor ID.",
-        "3 other donors also look similar."
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0037",
         "amount_to_record": 80.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
+          {
+            "constituent_id": "C104260",
+            "id_on_slip": false,
+            "name_similarity": 0.55,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
           {
             "constituent_id": "C107699",
             "id_on_slip": false,
@@ -3649,24 +3690,6 @@
             "name_similarity": 0.71,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104260",
-            "id_on_slip": false,
-            "name_similarity": 0.55,
-            "zip_match": true,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106926",
-            "id_on_slip": false,
-            "name_similarity": 0.69,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -3693,50 +3716,18 @@
       "slip_note": "Monthly? how do I sign up",
       "reply_slip_present": true,
       "lane": "person",
-      "method": "name",
-      "match": {
-        "constituent_id": "C104778",
-        "display_name": "Dallas Redbud",
-        "constituent_type": "Individual",
-        "zip": "77306",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": false,
-            "detail": "Partly matches"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $120 to $385)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          },
-          {
-            "label": "Do not solicit",
-            "ok": false,
-            "detail": "Thank them, but don't add them to new asks"
-          }
-        ]
-      },
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C105204",
-          "display_name": "Lane Redbud",
-          "zip": "77385"
+          "constituent_id": "C104778",
+          "display_name": "Dallas Redbud",
+          "zip": "77306"
         },
         {
-          "constituent_id": "C104413",
-          "display_name": "Gray Redbud",
-          "zip": "77357"
+          "constituent_id": "C106955",
+          "display_name": "Morgan Mayhaw",
+          "zip": "77306"
         },
         {
           "constituent_id": "C106361",
@@ -3745,8 +3736,8 @@
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -3763,7 +3754,7 @@
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C104778",
@@ -3775,20 +3766,11 @@
             "do_not_solicit": true
           },
           {
-            "constituent_id": "C105204",
+            "constituent_id": "C106955",
             "id_on_slip": false,
-            "name_similarity": 0.75,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104413",
-            "id_on_slip": false,
-            "name_similarity": 0.75,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
@@ -3824,55 +3806,28 @@
       "slip_note": null,
       "reply_slip_present": true,
       "lane": "person",
-      "method": "name",
-      "match": {
-        "constituent_id": "C104262",
-        "display_name": "Charlie Horsemint & Charlie Horsemint",
-        "constituent_type": "Household",
-        "zip": "77365",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77386, record has 77365"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $155 to $300)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C105947",
-          "display_name": "Drew Horsemint",
-          "zip": "77303"
+          "constituent_id": "C105784",
+          "display_name": "Lennox Horsemint",
+          "zip": "77386"
         },
         {
-          "constituent_id": "C104222",
-          "display_name": "Avery Horsemint",
-          "zip": "77379"
+          "constituent_id": "C107165",
+          "display_name": "Alex Goldenrod",
+          "zip": "77386"
         },
         {
-          "constituent_id": "C107585",
-          "display_name": "Finley Horsemint",
-          "zip": "77024"
+          "constituent_id": "C104262",
+          "display_name": "Charlie Horsemint & Charlie Horsemint",
+          "zip": "77365"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
       "confidence": "low",
@@ -3882,8 +3837,26 @@
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
+          {
+            "constituent_id": "C105784",
+            "id_on_slip": false,
+            "name_similarity": 0.6,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C107165",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
           {
             "constituent_id": "C104262",
             "id_on_slip": false,
@@ -3891,33 +3864,6 @@
             "zip_match": false,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105947",
-            "id_on_slip": false,
-            "name_similarity": 0.79,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104222",
-            "id_on_slip": false,
-            "name_similarity": 0.83,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C107585",
-            "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -3942,56 +3888,29 @@
       "memo_line": null,
       "slip_note": "Please no more mail, email is fine",
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106673",
-        "display_name": "Ember Paintbrush",
-        "constituent_type": "Individual",
-        "zip": "77449",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77354, record has 77449"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $45 to $85)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
-        {
-          "constituent_id": "C105456",
-          "display_name": "Jamie Paintbrush",
-          "zip": "77356"
-        },
-        {
-          "constituent_id": "C106910",
-          "display_name": "Devon Paintbrush",
-          "zip": "77301"
-        },
         {
           "constituent_id": "C106186",
           "display_name": "Eden Indigobush",
           "zip": "77354"
+        },
+        {
+          "constituent_id": "C106342",
+          "display_name": "Shiloh Paintbrush",
+          "zip": "77384"
+        },
+        {
+          "constituent_id": "C104933",
+          "display_name": "Jesse Sabinewood",
+          "zip": "77356"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -4001,42 +3920,15 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0040",
         "amount_to_record": 90.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
-          {
-            "constituent_id": "C106673",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105456",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106910",
-            "id_on_slip": false,
-            "name_similarity": 0.75,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
           {
             "constituent_id": "C106186",
             "id_on_slip": false,
@@ -4044,6 +3936,24 @@
             "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C106342",
+            "id_on_slip": false,
+            "name_similarity": 0.61,
+            "zip_match": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C104933",
+            "id_on_slip": false,
+            "name_similarity": 0.56,
+            "zip_match": false,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -4136,7 +4046,15 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": "in memory"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip shows C107601; name and ZIP match exactly. Amount is larger than usual for this donor.",
+        "note_actions": [
+          "Send monthly-giving info",
+          "Send tribute acknowledgment"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0042",
@@ -4216,7 +4134,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip shows C105916; name and ZIP match exactly, and the amount fits past giving.",
+        "note_actions": [
+          "Check whether the gift is restricted"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0043",
@@ -4234,7 +4159,7 @@
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "ready",
+      "lane": "person",
       "method": "barcode",
       "match": {
         "constituent_id": "C104404",
@@ -4265,7 +4190,9 @@
         ]
       },
       "alternatives": [],
-      "reasons": [],
+      "reasons": [
+        "Claude was less sure (low), so this moved from 'ready' to 'person'."
+      ],
       "notes": [],
       "confidence": "high",
       "claude_packet": {
@@ -4289,7 +4216,12 @@
         "slip_note_masked": null,
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "low",
+        "reason": "Slip barcode points to C104404 and ZIP matches, but the check name is very different; maybe someone else's slip or a name change.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0044",
@@ -4307,37 +4239,15 @@
       "memo_line": "food bank",
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C104550",
-        "display_name": "Avery Indigobush",
-        "constituent_type": "Individual",
-        "zip": "77449",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77355, record has 77449"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $25 to $55)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
+        {
+          "constituent_id": "C104688",
+          "display_name": "Gray Persimmon",
+          "zip": "77355"
+        },
         {
           "constituent_id": "C106745",
           "display_name": "Arden Indigobush & Lane Indigobush",
@@ -4347,32 +4257,27 @@
           "constituent_id": "C104864",
           "display_name": "Wren Indigobush",
           "zip": "77355"
-        },
-        {
-          "constituent_id": "C105101",
-          "display_name": "Drew Indigobush",
-          "zip": "77380"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0044",
         "amount_to_record": 55.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
-            "constituent_id": "C104550",
+            "constituent_id": "C104688",
             "id_on_slip": false,
-            "name_similarity": 0.84,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": true,
             "do_not_solicit": false
@@ -4391,15 +4296,6 @@
             "id_on_slip": false,
             "name_similarity": 0.67,
             "zip_match": true,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105101",
-            "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -4458,19 +4354,19 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C107123",
-          "display_name": "Devon Bluestem",
-          "zip": "77354"
+          "constituent_id": "C106492",
+          "display_name": "Blake Bluestem",
+          "zip": "77356"
+        },
+        {
+          "constituent_id": "C105143",
+          "display_name": "Dakota Horsemint",
+          "zip": "77356"
         },
         {
           "constituent_id": "C105719",
           "display_name": "Casey Bluestem",
           "zip": "77355"
-        },
-        {
-          "constituent_id": "C105150",
-          "display_name": "Lou Bluestem",
-          "zip": "77873"
         }
       ],
       "reasons": [
@@ -4504,10 +4400,19 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107123",
+            "constituent_id": "C106492",
             "id_on_slip": false,
-            "name_similarity": 0.76,
-            "zip_match": false,
+            "name_similarity": 0.55,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C105143",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -4520,15 +4425,6 @@
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": true,
             "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105150",
-            "id_on_slip": false,
-            "name_similarity": 0.74,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": true
           }
         ],
         "slip_note_masked": null,
@@ -4589,14 +4485,14 @@
           "zip": "77303"
         },
         {
-          "constituent_id": "C105710",
-          "display_name": "Mel Sabinewood",
-          "zip": "77380"
+          "constituent_id": "C107588",
+          "display_name": "Flynn Pecanwood & Avery Pecanwood",
+          "zip": "77303"
         },
         {
-          "constituent_id": "C105668",
-          "display_name": "Lou Sabinewood",
-          "zip": "75201"
+          "constituent_id": "C104669",
+          "display_name": "Lennox Sabinewood",
+          "zip": "77381"
         }
       ],
       "reasons": [
@@ -4645,21 +4541,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105710",
+            "constituent_id": "C107588",
             "id_on_slip": false,
-            "name_similarity": 0.84,
-            "zip_match": false,
+            "name_similarity": 0.53,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105668",
+            "constituent_id": "C104669",
             "id_on_slip": false,
-            "name_similarity": 0.84,
+            "name_similarity": 0.76,
             "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -4721,14 +4617,14 @@
           "zip": "77386"
         },
         {
-          "constituent_id": "C104907",
-          "display_name": "Toby Sandburr",
-          "zip": "77357"
+          "constituent_id": "C105007",
+          "display_name": "Taylor Goldenrod",
+          "zip": "77386"
         },
         {
-          "constituent_id": "C104647",
-          "display_name": "Tatum Sandburr",
-          "zip": "77378"
+          "constituent_id": "C105024",
+          "display_name": "Dallas Sandburr",
+          "zip": "77386"
         }
       ],
       "reasons": [
@@ -4764,19 +4660,19 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104907",
+            "constituent_id": "C105007",
             "id_on_slip": false,
-            "name_similarity": 0.79,
-            "zip_match": false,
+            "name_similarity": 0.58,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104647",
+            "constituent_id": "C105024",
             "id_on_slip": false,
-            "name_similarity": 0.76,
-            "zip_match": false,
+            "name_similarity": 0.53,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -4796,8 +4692,8 @@
       "amount_numeric": 50.0,
       "amount_written": 50.0,
       "amount_to_record": 50.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "EMERSON LANTANA",
       "payer_zip": "77386",
       "memo_line": "food bank",
@@ -4835,14 +4731,14 @@
           "zip": "77386"
         },
         {
-          "constituent_id": "C105469",
-          "display_name": "Cameron Lantana",
-          "zip": "77356"
+          "constituent_id": "C107573",
+          "display_name": "Oakes Lantana",
+          "zip": "77386"
         },
         {
-          "constituent_id": "C105626",
-          "display_name": "Jesse Lantana",
-          "zip": "77306"
+          "constituent_id": "C107150",
+          "display_name": "Wren Lantana & Logan Lantana",
+          "zip": "77386"
         }
       ],
       "reasons": [
@@ -4856,7 +4752,7 @@
         "scan_id": "SCAN-0048",
         "amount_to_record": 50.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -4879,20 +4775,20 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105469",
+            "constituent_id": "C107573",
             "id_on_slip": false,
-            "name_similarity": 0.87,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105626",
+            "constituent_id": "C107150",
             "id_on_slip": false,
-            "name_similarity": 0.71,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -4986,7 +4882,15 @@
         "slip_note_masked": "Use for Backpack program",
         "memo_line_masked": "in memory"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Slip barcode shows C104238; name and ZIP match exactly. Amount is unusual for this donor.",
+        "note_actions": [
+          "Check whether the gift is restricted",
+          "Send tribute acknowledgment"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0050",
@@ -4997,8 +4901,8 @@
       "amount_numeric": 120.0,
       "amount_written": 120.0,
       "amount_to_record": 120.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "K. HORSEMINT",
       "payer_zip": "77301",
       "memo_line": null,
@@ -5057,7 +4961,7 @@
         "scan_id": "SCAN-0050",
         "amount_to_record": 120.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -5119,7 +5023,7 @@
       "memo_line": "holiday",
       "slip_note": "Use for Backpack program",
       "reply_slip_present": true,
-      "lane": "ready",
+      "lane": "check",
       "method": "barcode",
       "match": {
         "constituent_id": "C104898",
@@ -5150,7 +5054,9 @@
         ]
       },
       "alternatives": [],
-      "reasons": [],
+      "reasons": [
+        "Claude was less sure (medium), so this moved from 'ready' to 'check'."
+      ],
       "notes": [
         {
           "kind": "restricted",
@@ -5181,7 +5087,14 @@
         "slip_note_masked": "Use for Backpack program",
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "medium",
+        "reason": "Slip barcode shows C104898 and ZIP matches with past appeal giving, but the check name only partly matches; maybe a spouse or name change.",
+        "note_actions": [
+          "Check whether the gift is restricted"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0052",
@@ -5261,7 +5174,15 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": "for the kids"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip shows C104677; name and ZIP match exactly, and the amount fits past giving.",
+        "note_actions": [
+          "Send monthly-giving info",
+          "Check whether the gift is restricted"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0053",
@@ -5334,7 +5255,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Slip barcode shows C104410; name and ZIP match exactly, and the amount fits past giving.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0054",
@@ -5414,7 +5340,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Slip barcode shows C105758; name and ZIP match exactly. Amount is unusual for this donor.",
+        "note_actions": [
+          "Check whether the gift is restricted"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0055",
@@ -5500,7 +5433,15 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Slip barcode shows C105061; name and ZIP match exactly, and the amount fits past giving.",
+        "note_actions": [
+          "Send monthly-giving info",
+          "Check whether the gift is restricted"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0056",
@@ -5550,19 +5491,19 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C104352",
-          "display_name": "Charlie Caliche",
-          "zip": "77345"
-        },
-        {
           "constituent_id": "C104598",
           "display_name": "Rowan Coralbean",
           "zip": "77345"
         },
         {
-          "constituent_id": "C106373",
-          "display_name": "Morgan Caliche & Cameron Caliche",
-          "zip": "77389"
+          "constituent_id": "C104764",
+          "display_name": "Marlow Sandburr",
+          "zip": "77345"
+        },
+        {
+          "constituent_id": "C104352",
+          "display_name": "Charlie Caliche",
+          "zip": "77345"
         }
       ],
       "reasons": [
@@ -5589,15 +5530,6 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104352",
-            "id_on_slip": false,
-            "name_similarity": 0.67,
-            "zip_match": true,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
             "constituent_id": "C104598",
             "id_on_slip": false,
             "name_similarity": 0.56,
@@ -5607,12 +5539,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106373",
+            "constituent_id": "C104764",
             "id_on_slip": false,
-            "name_similarity": 0.65,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C104352",
+            "id_on_slip": false,
+            "name_similarity": 0.67,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -5669,19 +5610,19 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C107187",
-          "display_name": "Logan Yaupon",
-          "zip": "77380"
+          "constituent_id": "C106005",
+          "display_name": "Jordan Loblolly",
+          "zip": "77357"
+        },
+        {
+          "constituent_id": "C106277",
+          "display_name": "Jordan Bluestem",
+          "zip": "77357"
         },
         {
           "constituent_id": "C106433",
           "display_name": "Jamie Yaupon",
           "zip": "77339"
-        },
-        {
-          "constituent_id": "C106005",
-          "display_name": "Jordan Loblolly",
-          "zip": "77357"
         }
       ],
       "reasons": [
@@ -5715,10 +5656,19 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107187",
+            "constituent_id": "C106005",
             "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
+            "name_similarity": 0.57,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C106277",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -5730,15 +5680,6 @@
             "zip_match": false,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106005",
-            "id_on_slip": false,
-            "name_similarity": 0.57,
-            "zip_match": true,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -5825,7 +5766,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Slip barcode shows C106667; name and ZIP match exactly. Amount is unusual for this donor.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0059",
@@ -5898,7 +5846,12 @@
         "slip_note_masked": null,
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip shows C104921; name and ZIP match exactly, and the amount fits past giving.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0060",
@@ -5978,7 +5931,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Slip barcode shows C106755; name and ZIP match exactly, and the amount fits past giving.",
+        "note_actions": [
+          "Check whether the gift is restricted"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0061",
@@ -6044,7 +6004,7 @@
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "More than one donor has this name, and the ZIP code doesn't tell them apart. Pick the right one below.",
         "3 other donors also look similar."
       ],
       "notes": [
@@ -6104,7 +6064,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "low",
+        "reason": "Four donors, including C107710, match the name exactly, but none match the ZIP; the right donor cannot be determined.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0062",
@@ -6122,7 +6089,7 @@
       "memo_line": null,
       "slip_note": "Please no more mail, email is fine",
       "reply_slip_present": true,
-      "lane": "check",
+      "lane": "person",
       "method": "name",
       "match": {
         "constituent_id": "C106395",
@@ -6170,7 +6137,7 @@
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "More than one donor has this name, and the ZIP code doesn't tell them apart. Pick the right one below.",
         "3 other donors also look similar."
       ],
       "notes": [
@@ -6181,7 +6148,7 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0062",
         "amount_to_record": 35.0,
@@ -6230,7 +6197,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "low",
+        "reason": "C106395 and C104285 both match the name and ZIP exactly; the right donor cannot be determined without more information.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0063",
@@ -6303,7 +6277,12 @@
         "slip_note_masked": null,
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C107204 is printed on the slip, and the name and ZIP both match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0064",
@@ -6321,67 +6300,49 @@
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106702",
-        "display_name": "Mel Zexmenia",
-        "constituent_type": "Individual",
-        "zip": "77380",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $55 to $60)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C106441",
-          "display_name": "Dallas Zexmenia",
-          "zip": "77382"
+          "constituent_id": "C106413",
+          "display_name": "Lane Loblolly",
+          "zip": "77380"
         },
         {
-          "constituent_id": "C106898",
-          "display_name": "Frankie Zexmenia",
-          "zip": "75201"
+          "constituent_id": "C106702",
+          "display_name": "Mel Zexmenia",
+          "zip": "77380"
         },
         {
-          "constituent_id": "C107075",
-          "display_name": "Casey Zexmenia",
-          "zip": "77339"
+          "constituent_id": "C106115",
+          "display_name": "Lane Cypressgrove & Rowan Cypressgrove",
+          "zip": "77380"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0064",
         "amount_to_record": 85.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
+          {
+            "constituent_id": "C106413",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
           {
             "constituent_id": "C106702",
             "id_on_slip": false,
@@ -6392,29 +6353,11 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106441",
+            "constituent_id": "C106115",
             "id_on_slip": false,
-            "name_similarity": 0.79,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106898",
-            "id_on_slip": false,
-            "name_similarity": 0.83,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C107075",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -6472,19 +6415,19 @@
       },
       "alternatives": [
         {
+          "constituent_id": "C106637",
+          "display_name": "Remy Bayouline & Jules Bayouline",
+          "zip": "77378"
+        },
+        {
           "constituent_id": "C106318",
           "display_name": "Noel Bluebonnet",
           "zip": "77355"
         },
         {
-          "constituent_id": "C105187",
-          "display_name": "Oakes Bluebonnet",
-          "zip": "77303"
-        },
-        {
-          "constituent_id": "C105421",
-          "display_name": "Remy Bluebonnet",
-          "zip": "77302"
+          "constituent_id": "C104944",
+          "display_name": "Toby Bluebonnet",
+          "zip": "77381"
         }
       ],
       "reasons": [
@@ -6524,6 +6467,15 @@
             "do_not_solicit": false
           },
           {
+            "constituent_id": "C106637",
+            "id_on_slip": false,
+            "name_similarity": 0.56,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
             "constituent_id": "C106318",
             "id_on_slip": false,
             "name_similarity": 0.77,
@@ -6533,21 +6485,12 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105187",
+            "constituent_id": "C104944",
             "id_on_slip": false,
-            "name_similarity": 0.81,
+            "name_similarity": 0.71,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105421",
-            "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -6604,19 +6547,19 @@
       },
       "alternatives": [
         {
+          "constituent_id": "C106108",
+          "display_name": "Terry Bluestem",
+          "zip": "77389"
+        },
+        {
           "constituent_id": "C104669",
           "display_name": "Lennox Sabinewood",
           "zip": "77381"
         },
         {
-          "constituent_id": "C105643",
-          "display_name": "Robin Sabinewood",
-          "zip": "77302"
-        },
-        {
-          "constituent_id": "C105668",
-          "display_name": "Lou Sabinewood",
-          "zip": "75201"
+          "constituent_id": "C104933",
+          "display_name": "Jesse Sabinewood",
+          "zip": "77356"
         }
       ],
       "reasons": [
@@ -6650,6 +6593,15 @@
             "do_not_solicit": false
           },
           {
+            "constituent_id": "C106108",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
             "constituent_id": "C104669",
             "id_on_slip": false,
             "name_similarity": 0.67,
@@ -6659,21 +6611,12 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105643",
+            "constituent_id": "C104933",
             "id_on_slip": false,
-            "name_similarity": 0.68,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105668",
-            "id_on_slip": false,
-            "name_similarity": 0.67,
+            "name_similarity": 0.58,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -6753,7 +6696,14 @@
         "slip_note_masked": null,
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "medium",
+        "reason": "The slip carries ID C107690 and the ZIP matches, but the check name differs; it may be a name change or a household member.",
+        "note_actions": [
+          "Confirm the check writer is C107690 (name change or household member?)"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0068",
@@ -6771,7 +6721,7 @@
       "memo_line": "backpack program",
       "slip_note": "Use for Backpack program",
       "reply_slip_present": true,
-      "lane": "check",
+      "lane": "person",
       "method": "name",
       "match": {
         "constituent_id": "C106158",
@@ -6824,7 +6774,7 @@
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "More than one donor has this name, and the ZIP code doesn't tell them apart. Pick the right one below.",
         "3 other donors also look similar."
       ],
       "notes": [
@@ -6835,7 +6785,7 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0068",
         "amount_to_record": 90.0,
@@ -6884,7 +6834,15 @@
         "slip_note_masked": "Use for Backpack program",
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "low",
+        "reason": "C106158 and C105981 both match the name and ZIP exactly; the right donor cannot be determined.",
+        "note_actions": [
+          "Check whether the gift is restricted to the Backpack program",
+          "C106158 is flagged do-not-solicit; respect this if it turns out to be the donor"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0069",
@@ -6902,7 +6860,7 @@
       "memo_line": "for the kids",
       "slip_note": "Monthly? how do I sign up",
       "reply_slip_present": true,
-      "lane": "ready",
+      "lane": "check",
       "method": "printed_id",
       "match": {
         "constituent_id": "C105117",
@@ -6933,7 +6891,9 @@
         ]
       },
       "alternatives": [],
-      "reasons": [],
+      "reasons": [
+        "Claude was less sure (medium), so this moved from 'ready' to 'check'."
+      ],
       "notes": [
         {
           "kind": "monthly",
@@ -6964,7 +6924,16 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": "for the kids"
       },
-      "claude": null
+      "claude": {
+        "confidence": "medium",
+        "reason": "The slip carries ID C105117 and the ZIP matches, but the check name differs; it may be a name change or a household member.",
+        "note_actions": [
+          "Confirm the check writer is C105117 (name change or household member?)",
+          "Send monthly-giving info",
+          "Check whether the gift is restricted (memo says for the kids)"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0070",
@@ -7024,9 +6993,9 @@
           "zip": "77306"
         },
         {
-          "constituent_id": "C104413",
-          "display_name": "Gray Redbud",
-          "zip": "77357"
+          "constituent_id": "C106284",
+          "display_name": "Indigo Redbud & Sage Redbud",
+          "zip": "77378"
         }
       ],
       "reasons": [
@@ -7078,12 +7047,12 @@
             "do_not_solicit": true
           },
           {
-            "constituent_id": "C104413",
+            "constituent_id": "C106284",
             "id_on_slip": false,
-            "name_similarity": 0.73,
+            "name_similarity": 0.55,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -7163,7 +7132,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "for the kids"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "The slip barcode identifies C106943, and the name and ZIP match; this gift is larger than the donor usually gives.",
+        "note_actions": [
+          "Check whether the gift is restricted (memo says for the kids)"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0072",
@@ -7181,56 +7157,29 @@
       "memo_line": "in memory",
       "slip_note": "Monthly? how do I sign up",
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C107618",
-        "display_name": "Jordan Bayouline",
-        "constituent_type": "Individual",
-        "zip": "77356",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $50 to $50)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C104775",
-          "display_name": "Wren Bayouline",
-          "zip": "77355"
+          "constituent_id": "C107618",
+          "display_name": "Jordan Bayouline",
+          "zip": "77356"
         },
         {
-          "constituent_id": "C106437",
-          "display_name": "Toby Bayouline",
-          "zip": "75201"
+          "constituent_id": "C106015",
+          "display_name": "Jamie Persimmon",
+          "zip": "77356"
         },
         {
-          "constituent_id": "C106395",
-          "display_name": "Blake Bayouline",
-          "zip": "77306"
+          "constituent_id": "C106591",
+          "display_name": "Peyton Sabinewood",
+          "zip": "77356"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -7246,14 +7195,14 @@
           "where": "Memo line"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0072",
         "amount_to_record": 125.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C107618",
@@ -7265,30 +7214,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104775",
+            "constituent_id": "C106015",
             "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106437",
-            "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
+            "name_similarity": 0.52,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106395",
+            "constituent_id": "C106591",
             "id_on_slip": false,
-            "name_similarity": 0.71,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -7345,6 +7285,11 @@
       },
       "alternatives": [
         {
+          "constituent_id": "C106575",
+          "display_name": "Arden Hackberry",
+          "zip": "77357"
+        },
+        {
           "constituent_id": "C105851",
           "display_name": "Sage Hackberry",
           "zip": "77365"
@@ -7353,11 +7298,6 @@
           "constituent_id": "C104978",
           "display_name": "Sawyer Hackberry",
           "zip": "77355"
-        },
-        {
-          "constituent_id": "C105973",
-          "display_name": "Hayden Hackberry",
-          "zip": "77339"
         }
       ],
       "reasons": [
@@ -7384,6 +7324,15 @@
             "do_not_solicit": false
           },
           {
+            "constituent_id": "C106575",
+            "id_on_slip": false,
+            "name_similarity": 0.6,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
             "constituent_id": "C105851",
             "id_on_slip": false,
             "name_similarity": 0.83,
@@ -7400,15 +7349,6 @@
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": true,
             "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105973",
-            "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": true
           }
         ],
         "slip_note_masked": null,
@@ -7494,7 +7434,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "The slip barcode identifies C107685, and the name and ZIP match.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0075",
@@ -7505,8 +7452,8 @@
       "amount_numeric": 65.0,
       "amount_written": 65.0,
       "amount_to_record": 65.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "ARDEN CALICHE",
       "payer_zip": "77385",
       "memo_line": "for the kids",
@@ -7539,11 +7486,6 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C105345",
-          "display_name": "Avery Caliche",
-          "zip": "77354"
-        },
-        {
           "constituent_id": "C106073",
           "display_name": "Arden Brazosby",
           "zip": "77385"
@@ -7551,6 +7493,11 @@
         {
           "constituent_id": "C105989",
           "display_name": "Mel Caliche & Reese Caliche",
+          "zip": "77385"
+        },
+        {
+          "constituent_id": "C105387",
+          "display_name": "Eden Mayhaw",
           "zip": "77385"
         }
       ],
@@ -7565,7 +7512,7 @@
         "scan_id": "SCAN-0075",
         "amount_to_record": 65.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -7574,15 +7521,6 @@
             "id_on_slip": false,
             "name_similarity": 1.0,
             "zip_match": true,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105345",
-            "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
@@ -7598,6 +7536,15 @@
           },
           {
             "constituent_id": "C105989",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C105387",
             "id_on_slip": false,
             "name_similarity": 0.5,
             "zip_match": true,
@@ -7627,66 +7574,39 @@
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106835",
-        "display_name": "Dakota Persimmon",
-        "constituent_type": "Individual",
-        "zip": "77384",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": false,
-            "detail": "Partly matches"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $75 to $75)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
+        {
+          "constituent_id": "C106835",
+          "display_name": "Dakota Persimmon",
+          "zip": "77384"
+        },
         {
           "constituent_id": "C104688",
           "display_name": "Gray Persimmon",
           "zip": "77355"
         },
         {
-          "constituent_id": "C106675",
-          "display_name": "Oakes Persimmon",
-          "zip": "77303"
-        },
-        {
-          "constituent_id": "C106015",
-          "display_name": "Jamie Persimmon",
-          "zip": "77356"
+          "constituent_id": "C104615",
+          "display_name": "Lane Persimmon & Arden Persimmon",
+          "zip": "77316"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0076",
         "amount_to_record": 115.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C106835",
@@ -7707,21 +7627,12 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106675",
+            "constituent_id": "C104615",
             "id_on_slip": false,
-            "name_similarity": 0.81,
+            "name_similarity": 0.76,
             "zip_match": false,
-            "amount_fits_past_gifts": null,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106015",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -7739,39 +7650,22 @@
       "amount_numeric": 65.0,
       "amount_written": 65.0,
       "amount_to_record": 65.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "ARI SABINEWOOD",
       "payer_zip": "77386",
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": false,
       "lane": "person",
-      "method": "name",
-      "match": {
-        "constituent_id": "C105643",
-        "display_name": "Robin Sabinewood",
-        "constituent_type": "Individual",
-        "zip": "77302",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77386, record has 77302"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $315 to $315)"
-          }
-        ]
-      },
+      "method": "none",
+      "match": null,
       "alternatives": [
+        {
+          "constituent_id": "C105643",
+          "display_name": "Robin Sabinewood",
+          "zip": "77302"
+        },
         {
           "constituent_id": "C104812",
           "display_name": "River Sabinewood",
@@ -7781,17 +7675,12 @@
           "constituent_id": "C104220",
           "display_name": "Avery Sabinewood",
           "zip": "77356"
-        },
-        {
-          "constituent_id": "C106798",
-          "display_name": "Marlow Sabinewood",
-          "zip": "77303"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "No donor in the file is a close enough match. It may be a first-time donor.",
         "No reply slip came back, so there's no appeal code or printed donor ID.",
-        "3 other donors also look similar."
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
       "confidence": "low",
@@ -7799,9 +7688,9 @@
         "scan_id": "SCAN-0077",
         "amount_to_record": 65.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C105643",
@@ -7829,15 +7718,6 @@
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106798",
-            "id_on_slip": false,
-            "name_similarity": 0.84,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
           }
         ],
         "slip_note_masked": null,
@@ -7861,56 +7741,29 @@
       "memo_line": null,
       "slip_note": "Use for Backpack program",
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106740",
-        "display_name": "Toby Indigobush",
-        "constituent_type": "Individual",
-        "zip": "77303",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77304, record has 77303"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $60 to $290)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C104864",
-          "display_name": "Wren Indigobush",
-          "zip": "77355"
+          "constituent_id": "C104247",
+          "display_name": "Robin Firewheel",
+          "zip": "77304"
         },
         {
-          "constituent_id": "C106616",
-          "display_name": "Rory Indigobush & Wren Indigobush",
-          "zip": "77362"
+          "constituent_id": "C106291",
+          "display_name": "Robin Switchgrass & Shiloh Switchgrass",
+          "zip": "77304"
         },
         {
-          "constituent_id": "C106405",
-          "display_name": "Logan Indigobush & Jordan Indigobush",
-          "zip": "77024"
+          "constituent_id": "C105855",
+          "display_name": "Indigo Roadrunner",
+          "zip": "77304"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -7920,49 +7773,40 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0078",
         "amount_to_record": 50.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
-            "constituent_id": "C106740",
+            "constituent_id": "C104247",
             "id_on_slip": false,
-            "name_similarity": 0.84,
-            "zip_match": false,
+            "name_similarity": 0.52,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104864",
+            "constituent_id": "C106291",
             "id_on_slip": false,
-            "name_similarity": 0.84,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106616",
-            "id_on_slip": false,
-            "name_similarity": 0.78,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106405",
-            "id_on_slip": false,
-            "name_similarity": 0.72,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C105855",
+            "id_on_slip": false,
+            "name_similarity": 0.61,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -7987,56 +7831,29 @@
       "memo_line": null,
       "slip_note": "Please no more mail, email is fine",
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106594",
-        "display_name": "Greer Pricklypear",
-        "constituent_type": "Individual",
-        "zip": "77378",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77306, record has 77378"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $25 to $430)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C105131",
-          "display_name": "Devon Pricklypear",
-          "zip": "77389"
+          "constituent_id": "C104752",
+          "display_name": "Shiloh Pricklypear",
+          "zip": "77306"
         },
         {
-          "constituent_id": "C105969",
-          "display_name": "Noel Pricklypear",
-          "zip": "77386"
+          "constituent_id": "C107578",
+          "display_name": "Drew Llanofield & Robin Llanofield",
+          "zip": "77306"
         },
         {
-          "constituent_id": "C104807",
-          "display_name": "Alex Pricklypear",
-          "zip": "77357"
+          "constituent_id": "C105947",
+          "display_name": "Drew Horsemint",
+          "zip": "77303"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -8046,49 +7863,40 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0079",
         "amount_to_record": 90.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
-            "constituent_id": "C106594",
+            "constituent_id": "C104752",
             "id_on_slip": false,
-            "name_similarity": 0.85,
-            "zip_match": false,
+            "name_similarity": 0.65,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105131",
+            "constituent_id": "C107578",
             "id_on_slip": false,
-            "name_similarity": 0.85,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105969",
+            "constituent_id": "C105947",
             "id_on_slip": false,
-            "name_similarity": 0.81,
+            "name_similarity": 0.5,
             "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104807",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -8113,56 +7921,29 @@
       "memo_line": "holiday",
       "slip_note": "Please no more mail, email is fine",
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C104568",
-        "display_name": "Sawyer Loblolly",
-        "constituent_type": "Individual",
-        "zip": "77357",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": false,
-            "detail": "Partly matches"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $25 to $65)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C104898",
-          "display_name": "Mel Loblolly",
-          "zip": "77304"
-        },
-        {
-          "constituent_id": "C105462",
-          "display_name": "Oakes Loblolly",
-          "zip": "77306"
+          "constituent_id": "C104568",
+          "display_name": "Sawyer Loblolly",
+          "zip": "77357"
         },
         {
           "constituent_id": "C106005",
           "display_name": "Jordan Loblolly",
           "zip": "77357"
+        },
+        {
+          "constituent_id": "C107629",
+          "display_name": "Kai Mistflower & Remy Mistflower",
+          "zip": "77357"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -8172,14 +7953,14 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0080",
         "amount_to_record": 25.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C104568",
@@ -8191,27 +7972,18 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104898",
+            "constituent_id": "C106005",
             "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105462",
-            "id_on_slip": false,
-            "name_similarity": 0.74,
-            "zip_match": false,
+            "name_similarity": 0.57,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106005",
+            "constituent_id": "C107629",
             "id_on_slip": false,
-            "name_similarity": 0.57,
+            "name_similarity": 0.5,
             "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
@@ -8240,60 +8012,28 @@
       "slip_note": null,
       "reply_slip_present": true,
       "lane": "person",
-      "method": "name",
-      "match": {
-        "constituent_id": "C105703",
-        "display_name": "Hollis Yaupon",
-        "constituent_type": "Individual",
-        "zip": "77382",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77357, record has 77382"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $5 to $5)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          },
-          {
-            "label": "Do not solicit",
-            "ok": false,
-            "detail": "Thank them, but don't add them to new asks"
-          }
-        ]
-      },
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C106714",
-          "display_name": "Dallas Yaupon",
-          "zip": "75201"
+          "constituent_id": "C105405",
+          "display_name": "Jordan Yaupon",
+          "zip": "77357"
         },
         {
-          "constituent_id": "C107681",
-          "display_name": "Kendall Yaupon",
-          "zip": "77345"
+          "constituent_id": "C106692",
+          "display_name": "Ellis Firewheel",
+          "zip": "77357"
         },
         {
-          "constituent_id": "C104311",
-          "display_name": "Charlie Yaupon",
-          "zip": "77365"
+          "constituent_id": "C104508",
+          "display_name": "Ellis Lantana & Charlie Lantana",
+          "zip": "77357"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
       "confidence": "low",
@@ -8303,42 +8043,33 @@
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
-            "constituent_id": "C105703",
+            "constituent_id": "C105405",
             "id_on_slip": false,
-            "name_similarity": 0.88,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": true
-          },
-          {
-            "constituent_id": "C106714",
-            "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
+            "name_similarity": 0.56,
+            "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107681",
+            "constituent_id": "C106692",
             "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104311",
+            "constituent_id": "C104508",
             "id_on_slip": false,
-            "name_similarity": 0.69,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": true,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -8356,8 +8087,8 @@
       "amount_numeric": 25.0,
       "amount_written": 25.0,
       "amount_to_record": 25.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "SKYLER ROADRUNNER & DREW ROADRUNNER",
       "payer_zip": "77384",
       "memo_line": "holiday",
@@ -8395,14 +8126,14 @@
           "zip": "77384"
         },
         {
+          "constituent_id": "C104699",
+          "display_name": "Drew Texasstar",
+          "zip": "77384"
+        },
+        {
           "constituent_id": "C107601",
           "display_name": "Devon Roadrunner",
           "zip": "75201"
-        },
-        {
-          "constituent_id": "C105428",
-          "display_name": "Greer Roadrunner",
-          "zip": "77365"
         }
       ],
       "reasons": [
@@ -8416,7 +8147,7 @@
         "scan_id": "SCAN-0082",
         "amount_to_record": 25.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -8439,20 +8170,20 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107601",
+            "constituent_id": "C104699",
             "id_on_slip": false,
-            "name_similarity": 0.68,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105428",
+            "constituent_id": "C107601",
             "id_on_slip": false,
             "name_similarity": 0.68,
             "zip_match": false,
-            "amount_fits_past_gifts": false,
+            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -8478,7 +8209,7 @@
       "memo_line": null,
       "slip_note": "Monthly? how do I sign up",
       "reply_slip_present": true,
-      "lane": "check",
+      "lane": "person",
       "method": "name",
       "match": {
         "constituent_id": "C104842",
@@ -8515,18 +8246,18 @@
           "zip": "77024"
         },
         {
-          "constituent_id": "C106457",
-          "display_name": "Greer Mistflower",
-          "zip": "77378"
+          "constituent_id": "C104974",
+          "display_name": "Harper Basketflower",
+          "zip": "77318"
         },
         {
-          "constituent_id": "C104600",
-          "display_name": "Ellis Mistflower",
-          "zip": "75201"
+          "constituent_id": "C105163",
+          "display_name": "Ari Llanofield",
+          "zip": "77318"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "More than one donor has this name, and the ZIP code doesn't tell them apart. Pick the right one below.",
         "3 other donors also look similar."
       ],
       "notes": [
@@ -8537,7 +8268,7 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0083",
         "amount_to_record": 50.0,
@@ -8565,21 +8296,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106457",
+            "constituent_id": "C104974",
             "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
+            "name_similarity": 0.55,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": true
           },
           {
-            "constituent_id": "C104600",
+            "constituent_id": "C105163",
             "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -8597,8 +8328,8 @@
       "amount_numeric": 75.0,
       "amount_written": 65.0,
       "amount_to_record": 65.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "L. SOTOL",
       "payer_zip": "77301",
       "memo_line": "food bank",
@@ -8658,7 +8389,7 @@
         "scan_id": "SCAN-0084",
         "amount_to_record": 65.0,
         "amount_boxes_disagree": true,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -8757,13 +8488,13 @@
           "zip": "77449"
         },
         {
-          "constituent_id": "C104942",
-          "display_name": "Ari Armadillo & Rowan Armadillo",
-          "zip": "77385"
-        },
-        {
           "constituent_id": "C106333",
           "display_name": "Terry Armadillo",
+          "zip": "77301"
+        },
+        {
+          "constituent_id": "C104815",
+          "display_name": "Rowan Brazosby",
           "zip": "77301"
         }
       ],
@@ -8807,18 +8538,18 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104942",
-            "id_on_slip": false,
-            "name_similarity": 0.75,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
             "constituent_id": "C106333",
             "id_on_slip": false,
             "name_similarity": 0.61,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C104815",
+            "id_on_slip": false,
+            "name_similarity": 0.51,
             "zip_match": true,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
@@ -8901,7 +8632,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C105518 is printed on the slip, and name and ZIP both match; gift is larger than usual.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0087",
@@ -8976,7 +8712,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C105462 is printed on the slip, and name and ZIP both match.",
+        "note_actions": [
+          "Amounts disagree: confirm the written amount"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0088",
@@ -9062,7 +8805,15 @@
         "slip_note_masked": "Use for Backpack program",
         "memo_line_masked": "in memory"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C104722 is printed on the slip, name and ZIP match, and the amount fits past giving.",
+        "note_actions": [
+          "Check whether the gift is restricted to the Backpack program",
+          "Check whether this is a memorial gift and send tribute acknowledgment"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0089",
@@ -9148,7 +8899,15 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C104543 is printed on the slip, and name and ZIP both match.",
+        "note_actions": [
+          "Send monthly-giving info",
+          "Check whether the gift is restricted to the Backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0090",
@@ -9166,7 +8925,7 @@
       "memo_line": "backpack program",
       "slip_note": "Use for Backpack program",
       "reply_slip_present": true,
-      "lane": "check",
+      "lane": "person",
       "method": "name",
       "match": {
         "constituent_id": "C107573",
@@ -9203,18 +8962,18 @@
           "zip": "77381"
         },
         {
-          "constituent_id": "C107150",
-          "display_name": "Wren Lantana & Logan Lantana",
-          "zip": "77386"
+          "constituent_id": "C106368",
+          "display_name": "Gray Lantana",
+          "zip": "77389"
         },
         {
-          "constituent_id": "C104903",
-          "display_name": "Rory Lantana & Skyler Lantana",
-          "zip": "77379"
+          "constituent_id": "C105920",
+          "display_name": "Charlie Lantana",
+          "zip": "77306"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "Same name, but a different ZIP code. It could be a donor who moved, a trust or business account, or a different person.",
         "3 other donors also look similar."
       ],
       "notes": [
@@ -9225,7 +8984,7 @@
           "where": "Reply slip"
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0090",
         "amount_to_record": 95.0,
@@ -9253,21 +9012,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107150",
+            "constituent_id": "C106368",
             "id_on_slip": false,
-            "name_similarity": 0.71,
+            "name_similarity": 0.56,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104903",
+            "constituent_id": "C105920",
             "id_on_slip": false,
-            "name_similarity": 0.69,
+            "name_similarity": 0.5,
             "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -9292,101 +9051,65 @@
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106910",
-        "display_name": "Devon Paintbrush",
-        "constituent_type": "Individual",
-        "zip": "77301",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77378, record has 77301"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $60 to $60)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C106673",
-          "display_name": "Ember Paintbrush",
+          "constituent_id": "C104908",
+          "display_name": "Cameron Firewheel",
+          "zip": "77378"
+        },
+        {
+          "constituent_id": "C106234",
+          "display_name": "Robin Huisache & Cameron Huisache",
+          "zip": "77378"
+        },
+        {
+          "constituent_id": "C104550",
+          "display_name": "Avery Indigobush",
           "zip": "77449"
-        },
-        {
-          "constituent_id": "C105456",
-          "display_name": "Jamie Paintbrush",
-          "zip": "77356"
-        },
-        {
-          "constituent_id": "C104875",
-          "display_name": "Ari Paintbrush",
-          "zip": "77381"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0091",
         "amount_to_record": 65.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
-            "constituent_id": "C106910",
+            "constituent_id": "C104908",
             "id_on_slip": false,
-            "name_similarity": 0.82,
-            "zip_match": false,
+            "name_similarity": 0.63,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106673",
+            "constituent_id": "C106234",
             "id_on_slip": false,
-            "name_similarity": 0.82,
-            "zip_match": false,
+            "name_similarity": 0.55,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105456",
+            "constituent_id": "C104550",
             "id_on_slip": false,
-            "name_similarity": 0.82,
+            "name_similarity": 0.59,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104875",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -9473,7 +9196,14 @@
         "slip_note_masked": "Use for Backpack program",
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Barcode on the slip identifies C104285, with name, ZIP and past giving all matching.",
+        "note_actions": [
+          "Check whether the gift is restricted to the Backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0093",
@@ -9528,14 +9258,14 @@
           "zip": "77303"
         },
         {
-          "constituent_id": "C105164",
-          "display_name": "Ember Horsemint",
-          "zip": "77362"
+          "constituent_id": "C104262",
+          "display_name": "Charlie Horsemint & Charlie Horsemint",
+          "zip": "77365"
         },
         {
-          "constituent_id": "C105552",
-          "display_name": "Devon Horsemint & Val Horsemint",
-          "zip": "77339"
+          "constituent_id": "C104759",
+          "display_name": "Kit Horsemint",
+          "zip": "77381"
         }
       ],
       "reasons": [
@@ -9571,21 +9301,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105164",
+            "constituent_id": "C104262",
             "id_on_slip": false,
-            "name_similarity": 0.83,
+            "name_similarity": 0.71,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105552",
+            "constituent_id": "C104759",
             "id_on_slip": false,
-            "name_similarity": 0.79,
+            "name_similarity": 0.67,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -9642,19 +9372,19 @@
       },
       "alternatives": [
         {
-          "constituent_id": "C106081",
-          "display_name": "Rowan Dewberry",
-          "zip": "77357"
-        },
-        {
-          "constituent_id": "C104233",
-          "display_name": "Marlow Dewberry",
-          "zip": "77365"
-        },
-        {
           "constituent_id": "C106349",
           "display_name": "Lou Dewberry",
           "zip": "77382"
+        },
+        {
+          "constituent_id": "C104984",
+          "display_name": "Skyler Dewberry",
+          "zip": "77365"
+        },
+        {
+          "constituent_id": "C104501",
+          "display_name": "Hollis Dewberry & Gray Dewberry",
+          "zip": "77316"
         }
       ],
       "reasons": [
@@ -9688,27 +9418,27 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106081",
-            "id_on_slip": false,
-            "name_similarity": 0.81,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104233",
-            "id_on_slip": false,
-            "name_similarity": 0.79,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
             "constituent_id": "C106349",
             "id_on_slip": false,
             "name_similarity": 0.72,
+            "zip_match": false,
+            "amount_fits_past_gifts": false,
+            "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C104984",
+            "id_on_slip": false,
+            "name_similarity": 0.71,
+            "zip_match": false,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": true,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C104501",
+            "id_on_slip": false,
+            "name_similarity": 0.61,
             "zip_match": false,
             "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": true,
@@ -9791,7 +9521,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C107618 is printed on the slip, and name and ZIP both match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0096",
@@ -9910,7 +9645,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "medium",
+        "reason": "Four donors share this exact name; C105661 is the only ZIP match, but the amount doesn't fit its past gifts.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0097",
@@ -9990,7 +9730,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C105592 is printed on the slip, and name and ZIP both match.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0098",
@@ -10076,7 +9823,15 @@
         "slip_note_masked": "New address on back",
         "memo_line_masked": "in memory"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C106056 is printed on the slip, and name and ZIP match; gift is larger than usual.",
+        "note_actions": [
+          "Read new address on back of check and update the record",
+          "Check whether this is a memorial gift and send tribute acknowledgment"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0099",
@@ -10156,7 +9911,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Donor ID C105024 is printed on the slip, and name and ZIP both match.",
+        "note_actions": [
+          "Check whether the gift is restricted to the Backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0100",
@@ -10229,7 +9991,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "for the kids"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Barcode on the slip identifies C105282, and name and ZIP both match.",
+        "note_actions": [
+          "Check whether the gift is restricted (memo says 'for the kids')"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0101",
@@ -10240,8 +10009,8 @@
       "amount_numeric": 15.0,
       "amount_written": 15.0,
       "amount_to_record": 15.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "BRIAR YAUPON & DAKOTA YAUPON",
       "payer_zip": "77379",
       "memo_line": "in memory",
@@ -10307,7 +10076,7 @@
         "scan_id": "SCAN-0101",
         "amount_to_record": 15.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -10362,8 +10131,8 @@
       "amount_numeric": 195.0,
       "amount_written": 195.0,
       "amount_to_record": 195.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "KAI HUISACHE",
       "payer_zip": "77306",
       "memo_line": "backpack program",
@@ -10429,7 +10198,7 @@
         "scan_id": "SCAN-0102",
         "amount_to_record": 195.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -10484,8 +10253,8 @@
       "amount_numeric": 90.0,
       "amount_written": 90.0,
       "amount_to_record": 90.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "JULES FIREWHEEL",
       "payer_zip": "77304",
       "memo_line": "holiday",
@@ -10523,14 +10292,14 @@
           "zip": "77304"
         },
         {
+          "constituent_id": "C105619",
+          "display_name": "Jules Pricklypear",
+          "zip": "77304"
+        },
+        {
           "constituent_id": "C106866",
           "display_name": "Jordan Firewheel",
           "zip": "77316"
-        },
-        {
-          "constituent_id": "C105207",
-          "display_name": "Parker Firewheel",
-          "zip": "77356"
         }
       ],
       "reasons": [
@@ -10544,7 +10313,7 @@
         "scan_id": "SCAN-0103",
         "amount_to_record": 90.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -10567,16 +10336,16 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C106866",
+            "constituent_id": "C105619",
             "id_on_slip": false,
-            "name_similarity": 0.71,
-            "zip_match": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105207",
+            "constituent_id": "C106866",
             "id_on_slip": false,
             "name_similarity": 0.71,
             "zip_match": false,
@@ -10668,7 +10437,15 @@
         "slip_note_masked": "New address on back",
         "memo_line_masked": "for the kids"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip barcode points to C105732, and name, ZIP and gift amount all match.",
+        "note_actions": [
+          "Read new address on back of check and update the record",
+          "Memo says 'for the kids': check whether the gift is restricted"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0105",
@@ -10750,7 +10527,15 @@
         "slip_note_masked": "Monthly? how do I sign up",
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip barcode points to C107588, and name, ZIP and gift amount all match.",
+        "note_actions": [
+          "Amounts disagree: confirm the written amount",
+          "Send monthly-giving info"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0106",
@@ -10832,7 +10617,16 @@
         "slip_note_masked": null,
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip barcode points to C104903 and the name matches exactly, but the ZIP differs from the record.",
+        "note_actions": [
+          "Amounts disagree: confirm the written amount",
+          "ZIP differs: confirm current address and update the record",
+          "Check whether the gift is restricted to the backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0107",
@@ -10905,7 +10699,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Reply slip barcode points to C105265, and name, ZIP and gift amount all match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0108",
@@ -10985,7 +10784,14 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": null
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Printed ID on slip is C105565, and name, ZIP and gift amount all match.",
+        "note_actions": [
+          "Set mail preference to email only"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0109",
@@ -11058,7 +10864,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "holiday"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Printed ID on slip is C105619, and name, ZIP and gift amount all match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0110",
@@ -11076,7 +10887,7 @@
       "memo_line": "food bank",
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "ready",
+      "lane": "check",
       "method": "printed_id",
       "match": {
         "constituent_id": "C105187",
@@ -11107,7 +10918,9 @@
         ]
       },
       "alternatives": [],
-      "reasons": [],
+      "reasons": [
+        "Claude was less sure (medium), so this moved from 'ready' to 'check'."
+      ],
       "notes": [],
       "confidence": "high",
       "claude_packet": {
@@ -11131,7 +10944,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "medium",
+        "reason": "Slip ID points to C105187 and ZIP matches, but the check name differs a lot; maybe a name change or someone else's slip.",
+        "note_actions": [
+          "Compare check name with C105187's record before posting"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0111",
@@ -11150,55 +10970,28 @@
       "slip_note": null,
       "reply_slip_present": true,
       "lane": "person",
-      "method": "name",
-      "match": {
-        "constituent_id": "C107097",
-        "display_name": "Jules Firewheel",
-        "constituent_type": "Individual",
-        "zip": "77304",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77357, record has 77304"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $10 to $10)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "method": "none",
+      "match": null,
       "alternatives": [
+        {
+          "constituent_id": "C106692",
+          "display_name": "Ellis Firewheel",
+          "zip": "77357"
+        },
+        {
+          "constituent_id": "C107145",
+          "display_name": "Jamie Sandburr & Dallas Sandburr",
+          "zip": "77357"
+        },
         {
           "constituent_id": "C104247",
           "display_name": "Robin Firewheel",
           "zip": "77304"
-        },
-        {
-          "constituent_id": "C106866",
-          "display_name": "Jordan Firewheel",
-          "zip": "77316"
-        },
-        {
-          "constituent_id": "C105207",
-          "display_name": "Parker Firewheel",
-          "zip": "77356"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
       "confidence": "low",
@@ -11208,14 +11001,23 @@
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
-            "constituent_id": "C107097",
+            "constituent_id": "C106692",
             "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
+            "name_similarity": 0.6,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
+          {
+            "constituent_id": "C107145",
+            "id_on_slip": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
@@ -11226,24 +11028,6 @@
             "zip_match": false,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": true,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106866",
-            "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C105207",
-            "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
         ],
@@ -11330,7 +11114,14 @@
         "slip_note_masked": null,
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Printed ID on slip is C106356 with exact name and ZIP match; amount is unusual for this donor.",
+        "note_actions": [
+          "Check whether the gift is restricted to the backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0113",
@@ -11403,7 +11194,12 @@
         "slip_note_masked": null,
         "memo_line_masked": "food bank"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Printed ID on slip is C104357, and name, ZIP and gift amount all match.",
+        "note_actions": [],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0114",
@@ -11489,7 +11285,15 @@
         "slip_note_masked": "Please no more mail, email is fine",
         "memo_line_masked": "backpack program"
       },
-      "claude": null
+      "claude": {
+        "confidence": "high",
+        "reason": "Printed ID on slip is C105008, and name, ZIP and gift amount all match.",
+        "note_actions": [
+          "Set mail preference to email only",
+          "Check whether the gift is restricted to the backpack program"
+        ],
+        "model": "claude-opus-5-5"
+      }
     },
     {
       "scan_id": "SCAN-0115",
@@ -11500,14 +11304,14 @@
       "amount_numeric": 45.0,
       "amount_written": 45.0,
       "amount_to_record": 45.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "J. BRAZOSBY",
       "payer_zip": "77365",
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": false,
-      "lane": "check",
+      "lane": "person",
       "method": "name",
       "match": {
         "constituent_id": "C106516",
@@ -11550,17 +11354,17 @@
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "More than one donor has this name, and the ZIP code doesn't tell them apart. Pick the right one below.",
         "No reply slip came back, so there's no appeal code or printed donor ID.",
         "3 other donors also look similar."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0115",
         "amount_to_record": 45.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
         "match_method": "name",
         "candidates": [
@@ -11622,36 +11426,9 @@
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106969",
-        "display_name": "Greer Yaupon",
-        "constituent_type": "Individual",
-        "zip": "77365",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77304, record has 77365"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $90 to $180)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
           "constituent_id": "C104914",
@@ -11659,39 +11436,30 @@
           "zip": "77304"
         },
         {
-          "constituent_id": "C105155",
-          "display_name": "Merritt Yaupon",
-          "zip": "77382"
+          "constituent_id": "C105634",
+          "display_name": "Eden Switchgrass & Emerson Switchgrass",
+          "zip": "77304"
         },
         {
-          "constituent_id": "C107187",
-          "display_name": "Logan Yaupon",
-          "zip": "77380"
+          "constituent_id": "C106433",
+          "display_name": "Jamie Yaupon",
+          "zip": "77339"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0116",
         "amount_to_record": 55.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
-          {
-            "constituent_id": "C106969",
-            "id_on_slip": false,
-            "name_similarity": 0.77,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
           {
             "constituent_id": "C104914",
             "id_on_slip": false,
@@ -11702,21 +11470,21 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C105155",
+            "constituent_id": "C105634",
             "id_on_slip": false,
-            "name_similarity": 0.71,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": false,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107187",
+            "constituent_id": "C106433",
             "id_on_slip": false,
-            "name_similarity": 0.69,
+            "name_similarity": 0.62,
             "zip_match": false,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -11734,69 +11502,47 @@
       "amount_numeric": 35.0,
       "amount_written": 35.0,
       "amount_to_record": 35.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "ELLIS CYPRESSGROVE",
       "payer_zip": "77380",
       "memo_line": null,
       "slip_note": null,
       "reply_slip_present": false,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C106489",
-        "display_name": "Nico Cypressgrove",
-        "constituent_type": "Individual",
-        "zip": "77380",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $4,040 to $9,980)"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
+        {
+          "constituent_id": "C106489",
+          "display_name": "Nico Cypressgrove",
+          "zip": "77380"
+        },
         {
           "constituent_id": "C106115",
           "display_name": "Lane Cypressgrove & Rowan Cypressgrove",
           "zip": "77380"
         },
         {
-          "constituent_id": "C104392",
-          "display_name": "Jesse Cypressgrove",
-          "zip": "77355"
-        },
-        {
-          "constituent_id": "C106883",
-          "display_name": "Remy Cypressgrove",
-          "zip": "77301"
+          "constituent_id": "C105778",
+          "display_name": "Ellis Prairieview",
+          "zip": "77380"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "No donor in the file is a close enough match. It may be a first-time donor.",
         "No reply slip came back, so there's no appeal code or printed donor ID.",
-        "3 other donors also look similar."
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0117",
         "amount_to_record": 35.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C106489",
@@ -11817,20 +11563,11 @@
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104392",
+            "constituent_id": "C105778",
             "id_on_slip": false,
-            "name_similarity": 0.83,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106883",
-            "id_on_slip": false,
-            "name_similarity": 0.8,
-            "zip_match": false,
-            "amount_fits_past_gifts": false,
+            "name_similarity": 0.5,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,
             "do_not_solicit": false
           }
@@ -11856,71 +11593,39 @@
       "memo_line": "for the kids",
       "slip_note": null,
       "reply_slip_present": true,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C104320",
-        "display_name": "Devon Agarita",
-        "constituent_type": "Individual",
-        "zip": "77354",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": false,
-            "detail": "Partly matches"
-          },
-          {
-            "label": "ZIP code",
-            "ok": true,
-            "detail": "Same as donor record"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $60 to $95)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          },
-          {
-            "label": "Do not solicit",
-            "ok": false,
-            "detail": "Thank them, but don't add them to new asks"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C104462",
-          "display_name": "Lane Agarita",
-          "zip": "77389"
+          "constituent_id": "C104320",
+          "display_name": "Devon Agarita",
+          "zip": "77354"
         },
         {
-          "constituent_id": "C107612",
-          "display_name": "Rowan Agarita",
-          "zip": "77385"
+          "constituent_id": "C104624",
+          "display_name": "Finley Agarita",
+          "zip": "77362"
         },
         {
-          "constituent_id": "C106294",
-          "display_name": "Tatum Agarita",
-          "zip": "77389"
+          "constituent_id": "C105792",
+          "display_name": "Robin Roadrunner & Sasha Roadrunner",
+          "zip": "77301"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0118",
         "amount_to_record": 30.0,
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
             "constituent_id": "C104320",
@@ -11932,30 +11637,21 @@
             "do_not_solicit": true
           },
           {
-            "constituent_id": "C104462",
+            "constituent_id": "C104624",
             "id_on_slip": false,
-            "name_similarity": 0.72,
+            "name_similarity": 0.59,
             "zip_match": false,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C107612",
+            "constituent_id": "C105792",
             "id_on_slip": false,
-            "name_similarity": 0.69,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106294",
-            "id_on_slip": false,
-            "name_similarity": 0.69,
+            "name_similarity": 0.51,
             "zip_match": false,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -11981,55 +11677,28 @@
       "slip_note": "New address on back",
       "reply_slip_present": true,
       "lane": "person",
-      "method": "name",
-      "match": {
-        "constituent_id": "C104818",
-        "display_name": "Blake Switchgrass",
-        "constituent_type": "Individual",
-        "zip": "77384",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77380, record has 77384"
-          },
-          {
-            "label": "Amount",
-            "ok": false,
-            "detail": "Unusual for this donor (past gifts $55 to $190)"
-          },
-          {
-            "label": "Appeal",
-            "ok": true,
-            "detail": "Holiday mail appeal"
-          }
-        ]
-      },
+      "method": "none",
+      "match": null,
       "alternatives": [
         {
-          "constituent_id": "C104658",
-          "display_name": "River Switchgrass",
-          "zip": "77303"
+          "constituent_id": "C106291",
+          "display_name": "Robin Switchgrass & Shiloh Switchgrass",
+          "zip": "77304"
         },
         {
-          "constituent_id": "C107061",
-          "display_name": "Kai Switchgrass",
+          "constituent_id": "C104380",
+          "display_name": "Jesse Sotol",
           "zip": "77389"
         },
         {
-          "constituent_id": "C104822",
-          "display_name": "Micah Switchgrass & Reese Switchgrass",
-          "zip": "77873"
+          "constituent_id": "C105033",
+          "display_name": "Jesse Goldenrod",
+          "zip": "77301"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
-        "3 other donors also look similar."
+        "No donor in the file is a close enough match. It may be a first-time donor.",
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [
         {
@@ -12046,42 +11715,33 @@
         "amount_boxes_disagree": false,
         "appeal_code": "26HOL-DM",
         "reply_slip_present": true,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
           {
-            "constituent_id": "C104818",
+            "constituent_id": "C106291",
             "id_on_slip": false,
-            "name_similarity": 0.76,
+            "name_similarity": 0.63,
             "zip_match": false,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104658",
+            "constituent_id": "C104380",
             "id_on_slip": false,
-            "name_similarity": 0.76,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C107061",
-            "id_on_slip": false,
-            "name_similarity": 0.75,
+            "name_similarity": 0.57,
             "zip_match": false,
             "amount_fits_past_gifts": false,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           },
           {
-            "constituent_id": "C104822",
+            "constituent_id": "C105033",
             "id_on_slip": false,
-            "name_similarity": 0.75,
+            "name_similarity": 0.5,
             "zip_match": false,
             "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
+            "gave_to_this_appeal_before": true,
             "do_not_solicit": false
           }
         ],
@@ -12099,70 +11759,57 @@
       "amount_numeric": 30.0,
       "amount_written": 30.0,
       "amount_to_record": 30.0,
-      "appeal_code": null,
-      "appeal_name": null,
+      "appeal_code": "UNSOL",
+      "appeal_name": "Unsolicited / general",
       "payer_name_printed": "JODY LLANOFIELD",
       "payer_zip": "77384",
       "memo_line": "holiday",
       "slip_note": null,
       "reply_slip_present": false,
-      "lane": "check",
-      "method": "name",
-      "match": {
-        "constituent_id": "C107004",
-        "display_name": "Casey Llanofield",
-        "constituent_type": "Individual",
-        "zip": "77386",
-        "evidence": [
-          {
-            "label": "Name",
-            "ok": true,
-            "detail": "Close match"
-          },
-          {
-            "label": "ZIP code",
-            "ok": false,
-            "detail": "Check has 77384, record has 77386"
-          },
-          {
-            "label": "Amount",
-            "ok": true,
-            "detail": "Near their usual gift (past gifts $45 to $60)"
-          }
-        ]
-      },
+      "lane": "person",
+      "method": "none",
+      "match": null,
       "alternatives": [
+        {
+          "constituent_id": "C106253",
+          "display_name": "Jody Mayhaw & Nico Mayhaw",
+          "zip": "77384"
+        },
+        {
+          "constituent_id": "C107004",
+          "display_name": "Casey Llanofield",
+          "zip": "77386"
+        },
         {
           "constituent_id": "C105163",
           "display_name": "Ari Llanofield",
           "zip": "77318"
-        },
-        {
-          "constituent_id": "C106570",
-          "display_name": "Lennox Llanofield",
-          "zip": "77304"
-        },
-        {
-          "constituent_id": "C104386",
-          "display_name": "Hollis Llanofield",
-          "zip": "77024"
         }
       ],
       "reasons": [
-        "Matched on name and ZIP code only. Confirm it's the right person.",
+        "No donor in the file is a close enough match. It may be a first-time donor.",
         "No reply slip came back, so there's no appeal code or printed donor ID.",
-        "3 other donors also look similar."
+        "The closest names are listed below, in case the donor changed their name or used an initial."
       ],
       "notes": [],
-      "confidence": "medium",
+      "confidence": "low",
       "claude_packet": {
         "scan_id": "SCAN-0120",
         "amount_to_record": 30.0,
         "amount_boxes_disagree": false,
-        "appeal_code": null,
+        "appeal_code": "UNSOL",
         "reply_slip_present": false,
-        "match_method": "name",
+        "match_method": "none",
         "candidates": [
+          {
+            "constituent_id": "C106253",
+            "id_on_slip": false,
+            "name_similarity": 0.52,
+            "zip_match": true,
+            "amount_fits_past_gifts": true,
+            "gave_to_this_appeal_before": false,
+            "do_not_solicit": false
+          },
           {
             "constituent_id": "C107004",
             "id_on_slip": false,
@@ -12176,24 +11823,6 @@
             "constituent_id": "C105163",
             "id_on_slip": false,
             "name_similarity": 0.76,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C106570",
-            "id_on_slip": false,
-            "name_similarity": 0.75,
-            "zip_match": false,
-            "amount_fits_past_gifts": true,
-            "gave_to_this_appeal_before": false,
-            "do_not_solicit": false
-          },
-          {
-            "constituent_id": "C104386",
-            "id_on_slip": false,
-            "name_similarity": 0.75,
             "zip_match": false,
             "amount_fits_past_gifts": true,
             "gave_to_this_appeal_before": false,

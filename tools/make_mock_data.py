@@ -288,6 +288,12 @@ def name_score(a, b):
     return round(max(overlap, seq), 2)
 
 
+def names_agree(a, b):
+    """Every word of the shorter name appears in the other: same person, written differently."""
+    ta, tb = set(name_tokens(a)), set(name_tokens(b))
+    return bool(ta and tb) and (ta <= tb or tb <= ta)
+
+
 def amount_fits(cid, amount):
     past = [float(g["amount"]) for g in gifts_by_donor.get(cid, []) if float(g["amount"] or 0) > 0]
     if not past or amount is None:
@@ -376,7 +382,7 @@ def claude_packet(scan, cid, method, alternatives, amount, amount_mismatch):
         "scan_id": scan["scan_id"],
         "amount_to_record": amount,
         "amount_boxes_disagree": amount_mismatch,
-        "appeal_code": scan["reply_slip_appeal_code"] or None,
+        "appeal_code": scan["reply_slip_appeal_code"] or DEFAULT_APPEAL,
         "reply_slip_present": scan["reply_slip_present"] == "yes",
         "match_method": method,
         "candidates": ([candidate_packet(cid, scan, method, amount)] if cid else [])
@@ -387,6 +393,9 @@ def claude_packet(scan, cid, method, alternatives, amount, amount_mismatch):
 
 
 CONFIDENCE = {"ready": "high", "check": "medium", "person": "low"}
+
+NAME_NEAR = 0.5  # similar enough to list as a near miss for a person to consider
+DEFAULT_APPEAL = "UNSOL"  # no appeal code on the slip: record as unsolicited / general
 
 checks = []
 for s in rows("p4b_check_scans.csv"):
@@ -399,18 +408,29 @@ for s in rows("p4b_check_scans.csv"):
         method, cid = "printed_id", s["reply_slip_id_printed"]
 
     alternatives = []
+    ambiguous = False
     if method == "none":
-        scored = []
+        # Name matching. Spelling that is merely similar is not evidence of the same person,
+        # so a donor is proposed only when the words of the names agree (ignoring titles,
+        # middle initials and an initial standing in for a first name). Lookalikes are kept
+        # as near misses for a person to consider: a name change, a misspelling, a trust.
+        strong, near = [], []
         for d in donors.values():
             sc = name_score(s["payer_name_printed"], d["display_name"])
-            if sc >= 0.5:
-                bonus = 0.15 if d["zip"] == s["payer_zip"] else 0
-                bonus += 0.05 if s["reply_slip_appeal_code"] and gave_to_appeal(d["constituent_id"], s["reply_slip_appeal_code"]) else 0
-                scored.append((sc + bonus, d["constituent_id"]))
-        scored.sort(reverse=True)
-        if scored:
-            method, cid = "name", scored[0][1]
-            alternatives = [{"constituent_id": c, "display_name": donors[c]["display_name"], "zip": donors[c]["zip"]} for _, c in scored[1:4]]
+            if sc < NAME_NEAR:
+                continue
+            same_zip = d["zip"] == s["payer_zip"]
+            appeal = bool(s["reply_slip_appeal_code"]) and gave_to_appeal(d["constituent_id"], s["reply_slip_appeal_code"])
+            rank = (same_zip, appeal, sc)
+            (strong if names_agree(s["payer_name_printed"], d["display_name"]) else near).append((rank, d["constituent_id"]))
+        strong.sort(reverse=True)
+        near.sort(reverse=True)
+        if strong:
+            method, cid = "name", strong[0][1]
+            # Two donors with this name and nothing (ZIP code) to tell them apart.
+            ambiguous = len(strong) > 1 and strong[1][0][0] == strong[0][0][0]
+        rest = [c for _, c in (strong[1:] + near)][:3]
+        alternatives = [{"constituent_id": c, "display_name": donors[c]["display_name"], "zip": donors[c]["zip"]} for c in rest]
 
     try:
         num, wr = float(s["amount_numeric"]), float(s["amount_written"])
@@ -424,18 +444,24 @@ for s in rows("p4b_check_scans.csv"):
 
     if cid is None:
         lane = "person"
-        reasons.insert(0, "No donor in the file looks like this payer. It may be a new donor.")
+        reasons.insert(0, "No donor in the file is a close enough match. It may be a first-time donor.")
+        if alternatives:
+            reasons.append("The closest names are listed below, in case the donor changed their name or used an initial.")
         evidence = []
     else:
         evidence = evidence_for(cid, s, method)
         misses = [e for e in evidence if not e["ok"] and e["label"] != "Do not solicit"]
         if method in ("barcode", "printed_id") and not misses and not amount_mismatch:
             lane = "ready"
-        elif amount_mismatch or (method == "name" and len(misses) >= 2):
+        elif amount_mismatch or ambiguous or (method == "name" and any(e["label"] in ("Name", "ZIP code") for e in misses)):
             lane = "person"
         else:
             lane = "check"
-        if method == "name" and lane != "ready":
+        if ambiguous:
+            reasons.insert(0, "More than one donor has this name, and the ZIP code doesn't tell them apart. Pick the right one below.")
+        elif method == "name" and any(e["label"] == "ZIP code" for e in misses):
+            reasons.insert(0, "Same name, but a different ZIP code. It could be a donor who moved, a trust or business account, or a different person.")
+        elif method == "name" and lane != "ready":
             reasons.insert(0, "Matched on name and ZIP code only. Confirm it's the right person.")
         if alternatives and lane != "ready":
             reasons.append(f"{len(alternatives)} other donor{'s' if len(alternatives) > 1 else ''} also look similar.")
@@ -450,8 +476,8 @@ for s in rows("p4b_check_scans.csv"):
         "amount_numeric": num,
         "amount_written": wr,
         "amount_to_record": wr if wr is not None else num,
-        "appeal_code": s["reply_slip_appeal_code"] or None,
-        "appeal_name": appeals.get(s["reply_slip_appeal_code"]) if s["reply_slip_appeal_code"] else None,
+        "appeal_code": s["reply_slip_appeal_code"] or DEFAULT_APPEAL,
+        "appeal_name": appeals.get(s["reply_slip_appeal_code"] or DEFAULT_APPEAL),
         "payer_name_printed": s["payer_name_printed"],
         "payer_zip": s["payer_zip"],
         "memo_line": s["memo_line"] or None,

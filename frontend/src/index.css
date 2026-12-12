@@ -131,3 +131,38 @@
     @apply font-sans;
     }
 }
+/* ---- Accessibility settings (toggled on <html> by lib/settings.tsx) ---- */
+
+/* High contrast: near-black text, solid borders, thick focus outlines. */
+.hc {
+    --muted-foreground: oklch(0.32 0 0);
+    --border: oklch(0.45 0 0);
+    --input: oklch(0.45 0 0);
+    --ring: oklch(0.2 0 0);
+}
+.hc.dark {
+    --muted-foreground: oklch(0.9 0 0);
+    --border: oklch(0.75 0 0);
+    --input: oklch(0.75 0 0);
+    --ring: oklch(0.95 0 0);
+}
+.hc *:focus-visible {
+    outline: 3px solid var(--ring) !important;
+    outline-offset: 2px;
+}
+/* Pale tints become plain backgrounds; text keeps its meaning through icons and words. */
+.hc [class*="bg-amber-50"], .hc [class*="bg-violet-50"], .hc [class*="bg-muted/"] {
+    background-color: var(--background) !important;
+}
+/* Reduce motion: honour the setting even if the OS preference is off. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+/* Touch screens have no keyboard: hide shortcut hints. */
+@media (hover: none) and (pointer: coarse) {
+    kbd, .hide-on-touch { display: none !important; }
+}
