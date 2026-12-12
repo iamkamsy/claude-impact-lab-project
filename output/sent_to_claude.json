@@ -1,0 +1,4262 @@
+[
+ [
+  {
+   "scan_id": "SCAN-0001",
+   "amount_to_record": 65.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104392",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106883",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105242",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106311",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0002",
+   "amount_to_record": 60.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104775",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0003",
+   "amount_to_record": 75.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105272",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0004",
+   "amount_to_record": 90.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C106183",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0005",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106380",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105947",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104759",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104262",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0006",
+   "amount_to_record": 260.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105060",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0007",
+   "amount_to_record": 20.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107629",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106049",
+     "id_on_slip": false,
+     "name_similarity": 0.74,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104430",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104333",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0008",
+   "amount_to_record": 50.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105229",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0009",
+   "amount_to_record": 275.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104879",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0010",
+   "amount_to_record": 105.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C106437",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0011",
+   "amount_to_record": 15.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104222",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104706",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104456",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105947",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0012",
+   "amount_to_record": 140.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105888",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0013",
+   "amount_to_record": 100.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C106772",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0014",
+   "amount_to_record": 30.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C106659",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": null,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0015",
+   "amount_to_record": 300.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105790",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0016",
+   "amount_to_record": 50.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C107180",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0017",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107146",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106981",
+     "id_on_slip": false,
+     "name_similarity": 0.83,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104987",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106445",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": true
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0018",
+   "amount_to_record": 45.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105798",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106901",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106130",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105934",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0019",
+   "amount_to_record": 75.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106673",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104875",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104550",
+     "id_on_slip": false,
+     "name_similarity": 0.56,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106910",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0020",
+   "amount_to_record": 170.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104405",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106291",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105338",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104818",
+     "id_on_slip": false,
+     "name_similarity": 0.86,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": null
+  }
+ ],
+ [
+  {
+   "scan_id": "SCAN-0021",
+   "amount_to_record": 15.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105598",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0022",
+   "amount_to_record": 680.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106950",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104828",
+     "id_on_slip": false,
+     "name_similarity": 0.62,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104341",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106371",
+     "id_on_slip": false,
+     "name_similarity": 0.74,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0023",
+   "amount_to_record": 110.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105438",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105033",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104961",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104859",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0024",
+   "amount_to_record": 55.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C104771",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0025",
+   "amount_to_record": 25.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105937",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104504",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104450",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106358",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0026",
+   "amount_to_record": 100.0,
+   "amount_boxes_disagree": true,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104362",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0027",
+   "amount_to_record": 235.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104818",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106476",
+     "id_on_slip": false,
+     "name_similarity": 0.72,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104405",
+     "id_on_slip": false,
+     "name_similarity": 0.86,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107648",
+     "id_on_slip": false,
+     "name_similarity": 0.82,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0028",
+   "amount_to_record": 95.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C104311",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0029",
+   "amount_to_record": 110.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C107632",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": null,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0030",
+   "amount_to_record": 285.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C107187",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0031",
+   "amount_to_record": 25.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106048",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105381",
+     "id_on_slip": false,
+     "name_similarity": 0.87,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106318",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104483",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0032",
+   "amount_to_record": 175.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105836",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104275",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105959",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104288",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0033",
+   "amount_to_record": 25.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104504",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0034",
+   "amount_to_record": 110.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106277",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107632",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": true,
+     "amount_fits_past_gifts": null,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104455",
+     "id_on_slip": false,
+     "name_similarity": 0.83,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104423",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0035",
+   "amount_to_record": 340.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106175",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106338",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106243",
+     "id_on_slip": false,
+     "name_similarity": 0.56,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104405",
+     "id_on_slip": false,
+     "name_similarity": 0.55,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0036",
+   "amount_to_record": 50.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106243",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105275",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107069",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106005",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0037",
+   "amount_to_record": 80.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107699",
+     "id_on_slip": false,
+     "name_similarity": 0.86,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107212",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104260",
+     "id_on_slip": false,
+     "name_similarity": 0.55,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106926",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0038",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104778",
+     "id_on_slip": false,
+     "name_similarity": 0.62,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": true
+    },
+    {
+     "constituent_id": "C105204",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104413",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106361",
+     "id_on_slip": false,
+     "name_similarity": 0.67,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0039",
+   "amount_to_record": 20.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104262",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105947",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104222",
+     "id_on_slip": false,
+     "name_similarity": 0.83,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107585",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0040",
+   "amount_to_record": 90.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106673",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105456",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106910",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106186",
+     "id_on_slip": false,
+     "name_similarity": 0.58,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  }
+ ],
+ [
+  {
+   "scan_id": "SCAN-0041",
+   "amount_to_record": 185.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C107601",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0042",
+   "amount_to_record": 265.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105916",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0043",
+   "amount_to_record": 60.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104404",
+     "id_on_slip": true,
+     "name_similarity": 0.29,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0044",
+   "amount_to_record": 55.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104550",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106745",
+     "id_on_slip": false,
+     "name_similarity": 0.67,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104864",
+     "id_on_slip": false,
+     "name_similarity": 0.67,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105101",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0045",
+   "amount_to_record": 100.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104423",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107123",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105719",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105150",
+     "id_on_slip": false,
+     "name_similarity": 0.74,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": true
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0046",
+   "amount_to_record": 270.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106798",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104947",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105710",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105668",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0047",
+   "amount_to_record": 20.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106439",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106372",
+     "id_on_slip": false,
+     "name_similarity": 0.59,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104907",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104647",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0048",
+   "amount_to_record": 50.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106809",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104332",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105469",
+     "id_on_slip": false,
+     "name_similarity": 0.87,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105626",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0049",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104238",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0050",
+   "amount_to_record": 120.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105485",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107585",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106868",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106839",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0051",
+   "amount_to_record": 80.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104898",
+     "id_on_slip": true,
+     "name_similarity": 0.5,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0052",
+   "amount_to_record": 65.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C104677",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0053",
+   "amount_to_record": 235.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104410",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0054",
+   "amount_to_record": 30.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105758",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0055",
+   "amount_to_record": 75.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105061",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0056",
+   "amount_to_record": 20.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106419",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104352",
+     "id_on_slip": false,
+     "name_similarity": 0.67,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104598",
+     "id_on_slip": false,
+     "name_similarity": 0.56,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106373",
+     "id_on_slip": false,
+     "name_similarity": 0.65,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0057",
+   "amount_to_record": 95.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105405",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107187",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106433",
+     "id_on_slip": false,
+     "name_similarity": 0.72,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106005",
+     "id_on_slip": false,
+     "name_similarity": 0.57,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0058",
+   "amount_to_record": 90.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C106667",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0059",
+   "amount_to_record": 25.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C104921",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0060",
+   "amount_to_record": 20.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C106755",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  }
+ ],
+ [
+  {
+   "scan_id": "SCAN-0061",
+   "amount_to_record": 85.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107710",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106022",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104247",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104201",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0062",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106395",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104285",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104775",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107618",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0063",
+   "amount_to_record": 30.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C107204",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0064",
+   "amount_to_record": 85.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106702",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106441",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106898",
+     "id_on_slip": false,
+     "name_similarity": 0.83,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107075",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0065",
+   "amount_to_record": 85.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106657",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106318",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105187",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105421",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0066",
+   "amount_to_record": 75.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104445",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104669",
+     "id_on_slip": false,
+     "name_similarity": 0.67,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105643",
+     "id_on_slip": false,
+     "name_similarity": 0.68,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105668",
+     "id_on_slip": false,
+     "name_similarity": 0.67,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0067",
+   "amount_to_record": 195.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C107690",
+     "id_on_slip": true,
+     "name_similarity": 0.56,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0068",
+   "amount_to_record": 90.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106158",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": true
+    },
+    {
+     "constituent_id": "C105981",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106457",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104600",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0069",
+   "amount_to_record": 105.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105117",
+     "id_on_slip": true,
+     "name_similarity": 0.5,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0070",
+   "amount_to_record": 225.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105204",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106361",
+     "id_on_slip": false,
+     "name_similarity": 0.82,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104778",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": true
+    },
+    {
+     "constituent_id": "C104413",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0071",
+   "amount_to_record": 355.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C106943",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0072",
+   "amount_to_record": 125.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107618",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104775",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106437",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106395",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0073",
+   "amount_to_record": 165.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105780",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105851",
+     "id_on_slip": false,
+     "name_similarity": 0.83,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104978",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105973",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": true
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0074",
+   "amount_to_record": 85.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C107685",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0075",
+   "amount_to_record": 65.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105202",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105345",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106073",
+     "id_on_slip": false,
+     "name_similarity": 0.52,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105989",
+     "id_on_slip": false,
+     "name_similarity": 0.5,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0076",
+   "amount_to_record": 115.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106835",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104688",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106675",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": null,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106015",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0077",
+   "amount_to_record": 65.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105643",
+     "id_on_slip": false,
+     "name_similarity": 0.87,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104812",
+     "id_on_slip": false,
+     "name_similarity": 0.87,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104220",
+     "id_on_slip": false,
+     "name_similarity": 0.87,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106798",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0078",
+   "amount_to_record": 50.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106740",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104864",
+     "id_on_slip": false,
+     "name_similarity": 0.84,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106616",
+     "id_on_slip": false,
+     "name_similarity": 0.78,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106405",
+     "id_on_slip": false,
+     "name_similarity": 0.72,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0079",
+   "amount_to_record": 90.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106594",
+     "id_on_slip": false,
+     "name_similarity": 0.85,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105131",
+     "id_on_slip": false,
+     "name_similarity": 0.85,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105969",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104807",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0080",
+   "amount_to_record": 25.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104568",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104898",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105462",
+     "id_on_slip": false,
+     "name_similarity": 0.74,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106005",
+     "id_on_slip": false,
+     "name_similarity": 0.57,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": "holiday"
+  }
+ ],
+ [
+  {
+   "scan_id": "SCAN-0081",
+   "amount_to_record": 95.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105703",
+     "id_on_slip": false,
+     "name_similarity": 0.88,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": true
+    },
+    {
+     "constituent_id": "C106714",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107681",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104311",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0082",
+   "amount_to_record": 25.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104435",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106877",
+     "id_on_slip": false,
+     "name_similarity": 0.6,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107601",
+     "id_on_slip": false,
+     "name_similarity": 0.68,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105428",
+     "id_on_slip": false,
+     "name_similarity": 0.68,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0083",
+   "amount_to_record": 50.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104842",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104333",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106457",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104600",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0084",
+   "amount_to_record": 65.0,
+   "amount_boxes_disagree": true,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105793",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107219",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107049",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106613",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0085",
+   "amount_to_record": 60.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105845",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106859",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104942",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106333",
+     "id_on_slip": false,
+     "name_similarity": 0.61,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0086",
+   "amount_to_record": 375.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105518",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0087",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": true,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105462",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0088",
+   "amount_to_record": 250.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C104722",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0089",
+   "amount_to_record": 55.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C104543",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0090",
+   "amount_to_record": 95.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107573",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106298",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107150",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104903",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0091",
+   "amount_to_record": 65.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106910",
+     "id_on_slip": false,
+     "name_similarity": 0.82,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106673",
+     "id_on_slip": false,
+     "name_similarity": 0.82,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105456",
+     "id_on_slip": false,
+     "name_similarity": 0.82,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104875",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0092",
+   "amount_to_record": 150.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104285",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0093",
+   "amount_to_record": 80.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104745",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105947",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105164",
+     "id_on_slip": false,
+     "name_similarity": 0.83,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105552",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0094",
+   "amount_to_record": 65.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107122",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106081",
+     "id_on_slip": false,
+     "name_similarity": 0.81,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104233",
+     "id_on_slip": false,
+     "name_similarity": 0.79,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106349",
+     "id_on_slip": false,
+     "name_similarity": 0.72,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Use for Backpack program",
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0095",
+   "amount_to_record": 60.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C107618",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0096",
+   "amount_to_record": 60.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105661",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106942",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106938",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106901",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0097",
+   "amount_to_record": 180.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105592",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0098",
+   "amount_to_record": 320.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C106056",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0099",
+   "amount_to_record": 20.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105024",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0100",
+   "amount_to_record": 60.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105282",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  }
+ ],
+ [
+  {
+   "scan_id": "SCAN-0101",
+   "amount_to_record": 15.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104957",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107198",
+     "id_on_slip": false,
+     "name_similarity": 0.57,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": true
+    },
+    {
+     "constituent_id": "C105019",
+     "id_on_slip": false,
+     "name_similarity": 0.65,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106714",
+     "id_on_slip": false,
+     "name_similarity": 0.62,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "in memory"
+  },
+  {
+   "scan_id": "SCAN-0102",
+   "amount_to_record": 195.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C105181",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105494",
+     "id_on_slip": false,
+     "name_similarity": 0.72,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106230",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105931",
+     "id_on_slip": false,
+     "name_similarity": 0.74,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0103",
+   "amount_to_record": 90.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107097",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104247",
+     "id_on_slip": false,
+     "name_similarity": 0.67,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106866",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105207",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0104",
+   "amount_to_record": 25.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105732",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0105",
+   "amount_to_record": 100.0,
+   "amount_boxes_disagree": true,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C107588",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Monthly? how do I sign up",
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0106",
+   "amount_to_record": 30.0,
+   "amount_boxes_disagree": true,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C104903",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0107",
+   "amount_to_record": 75.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "barcode",
+   "candidates": [
+    {
+     "constituent_id": "C105265",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0108",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105565",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0109",
+   "amount_to_record": 180.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105619",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  },
+  {
+   "scan_id": "SCAN-0110",
+   "amount_to_record": 270.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105187",
+     "id_on_slip": true,
+     "name_similarity": 0.5,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0111",
+   "amount_to_record": 80.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107097",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104247",
+     "id_on_slip": false,
+     "name_similarity": 0.73,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106866",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105207",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0112",
+   "amount_to_record": 50.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C106356",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0113",
+   "amount_to_record": 145.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C104357",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "food bank"
+  },
+  {
+   "scan_id": "SCAN-0114",
+   "amount_to_record": 115.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "printed_id",
+   "candidates": [
+    {
+     "constituent_id": "C105008",
+     "id_on_slip": true,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "Please no more mail, email is fine",
+   "memo_line_masked": "backpack program"
+  },
+  {
+   "scan_id": "SCAN-0115",
+   "amount_to_record": 45.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106516",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106485",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105754",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106942",
+     "id_on_slip": false,
+     "name_similarity": 1.0,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0116",
+   "amount_to_record": 55.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106969",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104914",
+     "id_on_slip": false,
+     "name_similarity": 0.53,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": true,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105155",
+     "id_on_slip": false,
+     "name_similarity": 0.71,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107187",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0117",
+   "amount_to_record": 35.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C106489",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": true,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106115",
+     "id_on_slip": false,
+     "name_similarity": 0.68,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104392",
+     "id_on_slip": false,
+     "name_similarity": 0.83,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106883",
+     "id_on_slip": false,
+     "name_similarity": 0.8,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0118",
+   "amount_to_record": 30.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104320",
+     "id_on_slip": false,
+     "name_similarity": 0.62,
+     "zip_match": true,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": true
+    },
+    {
+     "constituent_id": "C104462",
+     "id_on_slip": false,
+     "name_similarity": 0.72,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107612",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106294",
+     "id_on_slip": false,
+     "name_similarity": 0.69,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "for the kids"
+  },
+  {
+   "scan_id": "SCAN-0119",
+   "amount_to_record": 20.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": "26HOL-DM",
+   "reply_slip_present": true,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C104818",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104658",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C107061",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": false,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104822",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": "New address on back",
+   "memo_line_masked": null
+  },
+  {
+   "scan_id": "SCAN-0120",
+   "amount_to_record": 30.0,
+   "amount_boxes_disagree": false,
+   "appeal_code": null,
+   "reply_slip_present": false,
+   "match_method": "name",
+   "candidates": [
+    {
+     "constituent_id": "C107004",
+     "id_on_slip": false,
+     "name_similarity": 0.77,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C105163",
+     "id_on_slip": false,
+     "name_similarity": 0.76,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C106570",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    },
+    {
+     "constituent_id": "C104386",
+     "id_on_slip": false,
+     "name_similarity": 0.75,
+     "zip_match": false,
+     "amount_fits_past_gifts": true,
+     "gave_to_this_appeal_before": false,
+     "do_not_solicit": false
+    }
+   ],
+   "slip_note_masked": null,
+   "memo_line_masked": "holiday"
+  }
+ ]
+]
