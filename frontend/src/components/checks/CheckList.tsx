@@ -1,7 +1,7 @@
 import { CheckIcon, SkipForwardIcon, UserPlusIcon } from 'lucide-react'
 import { ConfidenceBadge } from './ConfidenceBadge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { money } from '@/lib/data'
+import { matchConfidence, money } from '@/lib/data'
 import type { Check, Decision } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -43,7 +43,7 @@ export function CheckList({
           <TableHead className="text-right">Amount</TableHead>
           <TableHead className="hidden sm:table-cell">Appeal</TableHead>
           <TableHead>Donor ID</TableHead>
-          <TableHead>Confidence</TableHead>
+          <TableHead title="How sure the match is. Same as the tab it's in.">Confidence</TableHead>
           <TableHead className="w-6"><span className="sr-only">Decision</span></TableHead>
         </TableRow>
       </TableHeader>
@@ -51,7 +51,7 @@ export function CheckList({
         {checks.map((c, i) => {
           const d = decisions[c.scan_id]
           const isSelected = c.scan_id === selectedId
-          const conf = c.claude?.confidence ?? c.confidence
+          const conf = matchConfidence(c)
           return (
             <TableRow
               key={c.scan_id}
@@ -65,7 +65,7 @@ export function CheckList({
                   type="button"
                   tabIndex={isSelected ? 0 : -1}
                   aria-current={isSelected ? 'true' : undefined}
-                  aria-label={`${c.scan_id}, ${money(c.amount_to_record)}, ${conf ?? ''} confidence${d ? `, ${DECISION_WORD[d.kind]}` : ''}`}
+                  aria-label={`${c.scan_id}, ${money(c.amount_to_record)}, ${conf} match confidence${d ? `, ${DECISION_WORD[d.kind]}` : ''}`}
                   className="inline-flex min-h-8 items-center rounded px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={(e) => { e.stopPropagation(); onSelect(c.scan_id) }}
                   onKeyDown={(e) => {

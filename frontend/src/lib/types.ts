@@ -1,5 +1,5 @@
 // The contract between the backend and the review screen.
-// Anything that writes public/data/checks_review.json in this shape will work.
+// The dev server serves scans/review/checks_review.json in this shape (written by tools/make_mock_data.py).
 // tools/make_mock_data.py is the reference implementation.
 
 export type Lane = 'ready' | 'check' | 'person'

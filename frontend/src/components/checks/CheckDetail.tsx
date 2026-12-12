@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
-import { money } from '@/lib/data'
+import { isFinal, matchConfidence, money } from '@/lib/data'
 import { isTypingTarget } from '@/lib/settings'
 import type { Check, Decision, DecisionKind, MatchMethod } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -100,10 +100,8 @@ export function CheckDetail({
     const onKey = (e: KeyboardEvent) => {
       if (isTypingTarget(e)) return
       const k = e.key.toLowerCase()
-      if (decision) {
-        if (k === 'u') onUndo()
-        return
-      }
+      if (k === 'u' && decision) return onUndo()
+      if (isFinal(decision)) return
       if (k === 'a' && c.match) onDecide('approved', c.match.constituent_id, note)
       else if (k === 'n') onDecide('new_donor', null, note)
       else if (k === 's') onDecide('skipped', null, note)
@@ -119,7 +117,7 @@ export function CheckDetail({
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <h2 ref={headingRef} tabIndex={-1} className="font-mono text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring">{c.scan_id}</h2>
         <span className="text-2xl font-semibold tabular-nums">{money(c.amount_to_record)}</span>
-        <ConfidenceBadge value={c.claude?.confidence ?? c.confidence} />
+        <ConfidenceBadge value={matchConfidence(c)} />
         <span className="text-sm text-muted-foreground">
           Batch {c.batch} · check #{c.check_number} dated {c.check_date}
         </span>
@@ -191,7 +189,7 @@ export function CheckDetail({
               <span className="font-mono">{a.constituent_id}</span>
               <span>{showNames ? a.display_name : <Hidden />}</span>
               <span className="text-muted-foreground">ZIP {a.zip}</span>
-              <Button size="xs" variant="outline" className="ml-auto h-9 px-3 sm:h-6 sm:px-2" disabled={!!decision} onClick={() => onDecide('approved', a.constituent_id, note)}>
+              <Button size="xs" variant="outline" className="ml-auto h-9 px-3 sm:h-6 sm:px-2" disabled={isFinal(decision)} onClick={() => onDecide('approved', a.constituent_id, note)}>
                 Use this donor
               </Button>
             </div>
@@ -216,7 +214,7 @@ export function CheckDetail({
 
       <Separator />
 
-      {decision ? (
+      {decision && isFinal(decision) ? (
         <div className="flex flex-wrap items-center gap-3 rounded-lg bg-muted p-3 text-sm">
           <CheckIcon className="size-4" />
           <span>
@@ -231,9 +229,18 @@ export function CheckDetail({
       ) : (
         // A fragment, not a wrapper: a sticky bar only pins within its parent, so its parent must be the whole panel.
         <>
-          <Textarea placeholder="Note for the record (optional)" value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
-          {/* Pinned to the bottom of the screen so the actions are always in reach on a phone. */}
-          <div className="sticky bottom-0 -mx-3 flex gap-2 border-t bg-background/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+          {decision?.kind === 'skipped' && (
+            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-muted p-3 text-sm">
+              <SkipForwardIcon className="size-4" />
+              <span><span className="font-medium">Skipped earlier.</span> It stays on the to-do list until someone decides.</span>
+              <Button size="sm" variant="ghost" className="ml-auto h-10 sm:h-7" onClick={onUndo}>
+                <Undo2Icon /> Undo skip {shortcuts && <kbd className="text-xs text-muted-foreground">U</kbd>}
+              </Button>
+            </div>
+          )}
+          <Textarea placeholder="Note for the record (optional). Please no names: notes go into the CSV." aria-label="Note for the record" value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
+          {/* Pinned to the bottom of the panel so the actions are always in reach, on a phone or a short laptop screen. */}
+          <div className="sticky bottom-0 -mx-3 -mb-3 flex gap-2 border-t bg-background/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:-mb-4 sm:px-4 sm:py-3">
             <Button className="h-11 flex-1 lg:h-8 lg:flex-none" disabled={!c.match} onClick={() => onDecide('approved', c.match?.constituent_id ?? null, note)}>
               <CheckIcon /> Approve {c.match?.constituent_id} {shortcuts && <kbd className="text-xs opacity-60">A</kbd>}
             </Button>

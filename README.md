@@ -23,7 +23,7 @@ In the holiday season the mail brings dozens of checks a day, and one mailing br
 - **Lanes:** each check lands in *Ready to enter*, *Check quickly* or *Needs a person*, with the evidence and a plain reason.
 - **Claude's second opinion:** Claude sees only donor IDs, yes/no facts and notes with any name replaced by `[NAME]`. It can move a check to a stricter lane, never a looser one.
 - **Review screen:** staff approve, pick another donor, or mark a new donor. A **"What Claude sees"** panel shows the exact data sent. Follow-ups such as monthly-giving interest, "less mail please", a new address, a tribute card or a restricted gift are listed with each check.
-- **Out:** a CSV of approved checks, with **donor IDs only, no names**, to key in or import into Raiser's Edge, plus a CSV of checks that need a new donor record. Nothing writes into Raiser's Edge.
+- **Out:** a CSV of approved checks, with **donor IDs only, no names**, to key in or import into Raiser's Edge, plus a CSV of checks that need a new donor record. The **Excel** button downloads the same two lists as one workbook (two sheets) to save in OneDrive or SharePoint. Nothing writes into Raiser's Edge.
 
 ## How to try it
 
@@ -68,6 +68,8 @@ The review screen shows the check and slip photos for every check.
 
 This assumes, as agreed at the Impact Lab, that check images may go to Claude.
 
+**Start over** (right end of the totals line) clears every decision, for a fresh demo. The totals line reconciles for Accounting: approved + new donors + left adds up to the batch total. A skipped check stays in its tab until someone decides.
+
 ## What's real and what's faked
 
 - **Faked:** every donor and check is invented Impact Lab sample data. The checks we scan are the printed images in `dummy-checks/`, drawn from the Impact Lab's sample check fields. No check data is committed: the app starts empty.
@@ -83,7 +85,12 @@ This assumes, as agreed at the Impact Lab, that check images may go to Claude.
    - A different ZIP code, or two donors with the same name, goes to a person.
    - A name that's only *spelled* similarly is listed as a near miss, never proposed.
 2. **No-names packets:** for each check it builds a small packet holding candidate donor IDs, name similarity scores, yes/no facts, and slip and memo notes with every donor-name word replaced by `[NAME]`.
-3. **Claude review** (`tools/claude_review.py`, called by `tools/run_all.py`). It sends packets in batches of 20 and gets structured answers back. Before every send, a guard checks the packet against every word in every donor name and printed payer name. **If one appears, nothing is sent.** Claude returns a confidence, a one-sentence reason and suggested follow-up actions. Every packet sent is logged for audit. `tools/ask_claude.py` is a standard-library alternative with two extra layers: a field allowlist and a tamper-evident (hash-chained) log. In its first live test it answered 4 of 5 checks, so `claude_review.py` is the one we run today.
+3. **Claude review** (`tools/claude_review.py`, called by `tools/run_all.py`). It sends packets in batches of 20 and gets structured answers back. Three layers run before anything leaves the computer:
+   - **Allowlist:** a packet may carry only known fields. An extra field such as `display_name` stops the send.
+   - **Name scan:** every word is checked against every donor name and printed payer name. **One hit and nothing is sent.**
+   - **Audit:** each packet sent goes into a tamper-evident (hash-chained) log, and the readable packets are saved to `scans/sent_to_claude.json`.
+
+   Claude returns a confidence, a one-sentence reason and suggested follow-up actions. The allowlist and the log live in `tools/ask_claude.py`, a standalone standard-library version of the same step, and `claude_review.py` imports them. One pipeline, one set of guards.
 4. **Review screen** (`frontend/`, React): a person makes every decision. The export holds donor IDs only.
 5. **A guard on Claude Code itself:** `.claude/settings.json` stops Claude Code from opening the files that hold names, so even the developers' AI assistant works from the no-names packets.
 
@@ -127,7 +134,7 @@ Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-dec
 1. **Pilot on one real deposit batch** with the food bank's agreed data list. Measure the minutes saved and the matches staff overrode (`changed_from_proposed` in the export).
 2. **Scanning on real mail:** the camera flow is built for dummy checks. Next is a real deposit batch, Claude's review of scanned checks, and editing or removing a saved scan.
 3. **A Raiser's Edge import template** generated straight from the approved CSV.
-4. **One Claude script:** `ask_claude.py`'s allowlist and tamper-evident log inside `claude_review.py`'s batching.
+4. **A hosted version** so staff don't need Python. A draft AWS Lambda (same allowlist and audit log) and a database schema are on the `feat/claude-review-no-names` branch. They're not deployed. The donor-name scan would stay on the staff computer.
 
 ## Team
 
@@ -141,7 +148,7 @@ Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-dec
 ## For developers
 
 - **Data contract:** `frontend/src/lib/types.ts`. The dev server serves `scans/review/checks_review.json` in that shape (an empty list before the first scan).
-- **`tools/ask_claude.py`:**
+- **`tools/ask_claude.py`** (standalone version of the Claude step, not used by `run_all.py`):
   - `--dry-run` prints exactly what would be sent, with no key and no network.
   - `--verify-log` checks the hash-chained audit log.
   - `--lanes` and `--limit` narrow the run.

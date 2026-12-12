@@ -4,9 +4,15 @@ Reads scans/review/checks_review.json (written by make_mock_data.py),
 sends each check's `claude_packet` to Claude in batches, and writes Claude's
 answer into the `claude` field the review screen already shows.
 
-Privacy: before each send, a guard checks the outgoing text against every word
-in the donor file's names and the checks' payer lines. If any appears, nothing
-is sent. Everything sent is saved to scans/sent_to_claude.json for audit.
+Privacy, three layers before anything is sent (layers 1 and 3 are shared
+with tools/ask_claude.py):
+1. Allowlist: a packet may only carry the fields in ask_claude.PACKET_KEYS and
+   CANDIDATE_KEYS. An extra field (say, display_name) stops the run.
+2. Name scan: the outgoing text is checked against every word in the donor
+   file's names and the checks' payer lines. One hit stops the run.
+3. Audit: every packet sent is fingerprinted into the tamper-evident log
+   tools/out/claude_sent_log.jsonl (check it with ask_claude.py --verify-log),
+   and the readable packets are saved to scans/sent_to_claude.json.
 
 Caution only: Claude can move a check to a stricter lane (ready -> check ->
 person), never to a looser one. A person still approves every match.
@@ -25,6 +31,8 @@ from pathlib import Path
 from typing import List, Literal
 
 from pydantic import BaseModel
+
+from ask_claude import CANDIDATE_KEYS, PACKET_KEYS, log_sent
 
 MODEL = "claude-opus-5-5"
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,6 +84,15 @@ def name_words(data_dir):
             for row in csv.DictReader(f):
                 words |= set(re.findall(r"[a-z]+", (row.get(col) or "").lower()))
     return {w for w in words if len(w) >= 3}
+
+
+def allowlist(packet):
+    extra = set(packet) - PACKET_KEYS
+    for cand in packet.get("candidates") or []:
+        extra |= set(cand) - CANDIDATE_KEYS
+    if extra:
+        raise SystemExit(f"Allowlist stopped the send: {packet.get('scan_id')} has fields that are not allowed "
+                         f"({len(extra)}). Nothing was sent.")
 
 
 def guard(text, words):
@@ -131,12 +148,16 @@ def main():
     for i in range(0, len(checks), BATCH):
         packets = [c["claude_packet"] for c in checks[i:i + BATCH]]
         text = json.dumps(packets, indent=1)
+        for p in packets:
+            allowlist(p)
         guard(text, words)
         log.append(packets)
         resp = ask(client, text)
         if resp is None:
             print(f"  Checks {i + 1}-{i + len(packets)}: no answer after a retry. They keep the rule-based lane and reason.")
             continue
+        for p in packets:
+            log_sent(p["scan_id"], json.dumps(p, sort_keys=True, separators=(",", ":")), resp.model, dry_run=False)
         for r in resp.parsed_output.reviews:
             answers[r.scan_id] = (r, resp.model)
         print(f"  Claude reviewed checks {i + 1}-{i + len(packets)}")
