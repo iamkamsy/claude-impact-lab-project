@@ -16,3 +16,6 @@ graphify-out/
 
 # Answer keys are for checking only, never part of the project
 *ANSWER_KEY*
+
+# Audit log of what was sent to Claude (local)
+tools/out/
