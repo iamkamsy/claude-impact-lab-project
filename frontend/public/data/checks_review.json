@@ -217,7 +217,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C104775's ID; name and ZIP match, and this donor gave to this appeal before.",
+        "reason": "Slip barcode, name and ZIP all match C104775, who gave to this appeal before and at similar amounts.",
         "note_actions": [
           "Send monthly-giving info"
         ],
@@ -297,9 +297,9 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C105272's ID, and the name and ZIP match the record.",
+        "reason": "Printed ID on the slip, name and ZIP all match C105272, and the amount fits past gifts.",
         "note_actions": [
-          "Check whether the gift is restricted (memo says \"for the kids\")"
+          "Check whether the gift is restricted (memo says 'for the kids')"
         ],
         "model": "claude-opus-5-5"
       }
@@ -384,7 +384,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C106183's ID, and the name and ZIP match the record.",
+        "reason": "Slip barcode, name and ZIP all match C106183, and the amount fits past gifts.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -510,9 +510,9 @@
       },
       "claude": {
         "confidence": "low",
-        "reason": "Four donors, including C106380, share the exact name and none match the ZIP; cannot tell which one sent this.",
+        "reason": "Four donors, including C106380, have the same name, and none match the ZIP; the match can't be confirmed without manual review.",
         "note_actions": [
-          "Check whether the gift is restricted (memo says \"for the kids\")"
+          "Check whether the gift is restricted (memo says 'for the kids')"
         ],
         "model": "claude-opus-5-5"
       }
@@ -590,7 +590,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C105060's ID; name and ZIP match, and this donor gave to this appeal before.",
+        "reason": "Printed ID on the slip, name and ZIP all match C105060, a past giver to this appeal at similar amounts.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -794,7 +794,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C105229's ID, and the name and ZIP match the record.",
+        "reason": "Slip barcode, name and ZIP all match C105229, and the amount fits past gifts.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -879,7 +879,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C104879's ID with matching name and ZIP; the amount is unusual for this donor.",
+        "reason": "Slip barcode, name and ZIP all match C104879; the amount is unusual for this donor but the slip ID is solid.",
         "note_actions": [
           "Check whether the gift is restricted to the Backpack program"
         ],
@@ -966,7 +966,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C106437's ID, and the name and ZIP match the record.",
+        "reason": "Slip barcode, name and ZIP all match C106437, and the amount fits past gifts.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -1178,10 +1178,10 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C105888's ID, and the name and ZIP match the record.",
+        "reason": "Printed ID on the slip, name and ZIP all match C105888, and the amount fits past gifts.",
         "note_actions": [
           "Read new address on back of check and update the record",
-          "Send tribute acknowledgment"
+          "Send tribute acknowledgment (memo says 'in memory')"
         ],
         "model": "claude-opus-5-5"
       }
@@ -1266,7 +1266,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C106772's ID with matching name and ZIP; the amount is unusual for this donor.",
+        "reason": "Printed ID on the slip, name and ZIP match C106772; the amount is unusual for this donor but the ID is solid.",
         "note_actions": [
           "Send monthly-giving info"
         ],
@@ -1348,7 +1348,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C106659's ID, and the name and ZIP match; no past gifts to compare the amount.",
+        "reason": "Slip barcode, name and ZIP all match C106659; there is no past gift history to compare the amount against.",
         "note_actions": [
           "Check whether the gift is restricted to the Backpack program"
         ],
@@ -1435,9 +1435,9 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C105790's ID with matching name and ZIP; the amount is larger than usual for this donor.",
+        "reason": "Slip barcode, name and ZIP all match C105790; the amount is unusual for this donor but the ID is solid.",
         "note_actions": [
-          "Send tribute acknowledgment"
+          "Send tribute acknowledgment (memo says 'in memory')"
         ],
         "model": "claude-opus-5-5"
       }
@@ -1515,7 +1515,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip carries C107180's ID with matching name and ZIP; the amount is unusual for this donor.",
+        "reason": "Printed ID on the slip, name and ZIP match C107180; the amount is unusual for this donor but the ID is solid.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -2097,10 +2097,10 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Barcode on the reply slip points to C105598, and the name and ZIP both match.",
+        "reason": "Reply slip barcode shows C105598, and the name and ZIP match exactly.",
         "note_actions": [
           "Send tribute acknowledgment",
-          "Find out who the gift is in memory of"
+          "Check memo or slip for the honoree's name"
         ],
         "model": "claude-opus-5-5"
       }
@@ -2394,7 +2394,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C104771 is printed on the slip, and the name, ZIP and gift size all match.",
+        "reason": "Donor ID C104771 is printed on the slip, and the name and ZIP match exactly.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -2570,7 +2570,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Barcode on the reply slip points to C104362, and the name and ZIP both match.",
+        "reason": "Reply slip barcode shows C104362, and the name and ZIP match exactly. The two amount boxes disagree.",
         "note_actions": [
           "Amounts disagree: confirm the written amount"
         ],
@@ -2776,7 +2776,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C104311 is printed on the slip, name and ZIP match, and they gave to this appeal before.",
+        "reason": "Donor ID C104311 is printed on the slip, and the name and ZIP match. This donor gave to this appeal before.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -2849,7 +2849,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Barcode on the reply slip points to C107632, and the name and ZIP both match.",
+        "reason": "Reply slip barcode shows C107632, and the name and ZIP match exactly. There are no past gifts to compare the amount with.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -2927,7 +2927,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C107187 is printed on the slip and name and ZIP match; the amount is unusual for them.",
+        "reason": "Donor ID C107187 is printed on the slip, and the name and ZIP match. The amount is unusual for this donor.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -3250,7 +3250,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Barcode on the reply slip points to C104504, and the name, ZIP and gift size all match.",
+        "reason": "Reply slip barcode shows C104504, and the name, ZIP and usual amount all match.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -4048,7 +4048,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip shows C107601; name and ZIP match exactly. Amount is larger than usual for this donor.",
+        "reason": "Reply slip shows C107601, and the name and ZIP match; the amount is unusual for this donor but that's fine.",
         "note_actions": [
           "Send monthly-giving info",
           "Send tribute acknowledgment"
@@ -4136,7 +4136,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip shows C105916; name and ZIP match exactly, and the amount fits past giving.",
+        "reason": "Reply slip shows C105916, and the name, ZIP and usual gift size all match.",
         "note_actions": [
           "Check whether the gift is restricted"
         ],
@@ -4218,7 +4218,7 @@
       },
       "claude": {
         "confidence": "low",
-        "reason": "Slip barcode points to C104404 and ZIP matches, but the check name is very different; maybe someone else's slip or a name change.",
+        "reason": "Slip barcode points to C104404 and the ZIP matches, but the check name is very different; it could be a name change, spouse or borrowed slip.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -4884,7 +4884,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Slip barcode shows C104238; name and ZIP match exactly. Amount is unusual for this donor.",
+        "reason": "Slip barcode points to C104238, and the name and ZIP match; the amount is unusual for this donor.",
         "note_actions": [
           "Check whether the gift is restricted",
           "Send tribute acknowledgment"
@@ -5089,7 +5089,7 @@
       },
       "claude": {
         "confidence": "medium",
-        "reason": "Slip barcode shows C104898 and ZIP matches with past appeal giving, but the check name only partly matches; maybe a spouse or name change.",
+        "reason": "Slip barcode points to C104898, and the ZIP and giving history fit, but the check name only partly matches; maybe a spouse or name change.",
         "note_actions": [
           "Check whether the gift is restricted"
         ],
@@ -5176,7 +5176,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip shows C104677; name and ZIP match exactly, and the amount fits past giving.",
+        "reason": "Reply slip shows C104677, and the name, ZIP and usual gift size all match.",
         "note_actions": [
           "Send monthly-giving info",
           "Check whether the gift is restricted"
@@ -5257,7 +5257,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Slip barcode shows C104410; name and ZIP match exactly, and the amount fits past giving.",
+        "reason": "Slip barcode points to C104410, and the name, ZIP and usual gift size all match.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -5342,7 +5342,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Slip barcode shows C105758; name and ZIP match exactly. Amount is unusual for this donor.",
+        "reason": "Slip barcode points to C105758, and the name and ZIP match; the amount is unusual for this donor.",
         "note_actions": [
           "Check whether the gift is restricted"
         ],
@@ -5435,7 +5435,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Slip barcode shows C105061; name and ZIP match exactly, and the amount fits past giving.",
+        "reason": "Slip barcode points to C105061, and the name, ZIP and usual gift size all match.",
         "note_actions": [
           "Send monthly-giving info",
           "Check whether the gift is restricted"
@@ -5768,7 +5768,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Slip barcode shows C106667; name and ZIP match exactly. Amount is unusual for this donor.",
+        "reason": "Slip barcode points to C106667, and the name and ZIP match; the amount is unusual for this donor.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -5848,7 +5848,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip shows C104921; name and ZIP match exactly, and the amount fits past giving.",
+        "reason": "Reply slip shows C104921, and the name, ZIP and usual gift size all match.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -5933,7 +5933,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Slip barcode shows C106755; name and ZIP match exactly, and the amount fits past giving.",
+        "reason": "Slip barcode points to C106755, and the name, ZIP and usual gift size all match.",
         "note_actions": [
           "Check whether the gift is restricted"
         ],
@@ -6066,7 +6066,7 @@
       },
       "claude": {
         "confidence": "low",
-        "reason": "Four donors, including C107710, match the name exactly, but none match the ZIP; the right donor cannot be determined.",
+        "reason": "Four donors, including C107710, match the name exactly, but none match the ZIP; pick the right one by hand.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -6199,7 +6199,7 @@
       },
       "claude": {
         "confidence": "low",
-        "reason": "C106395 and C104285 both match the name and ZIP exactly; the right donor cannot be determined without more information.",
+        "reason": "C106395 and C104285 both match the name and ZIP exactly; the check cannot tell them apart, so confirm by hand.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -6698,10 +6698,8 @@
       },
       "claude": {
         "confidence": "medium",
-        "reason": "The slip carries ID C107690 and the ZIP matches, but the check name differs; it may be a name change or a household member.",
-        "note_actions": [
-          "Confirm the check writer is C107690 (name change or household member?)"
-        ],
+        "reason": "Slip shows ID C107690 and the ZIP matches, but the name differs a lot; check for a name change or a shared slip.",
+        "note_actions": [],
         "model": "claude-opus-5-5"
       }
     },
@@ -6836,10 +6834,10 @@
       },
       "claude": {
         "confidence": "low",
-        "reason": "C106158 and C105981 both match the name and ZIP exactly; the right donor cannot be determined.",
+        "reason": "C106158 and C105981 both match the name and ZIP exactly; the check cannot tell them apart, so confirm by hand.",
         "note_actions": [
-          "Check whether the gift is restricted to the Backpack program",
-          "C106158 is flagged do-not-solicit; respect this if it turns out to be the donor"
+          "Check whether the gift is restricted to the backpack program",
+          "If C106158 is confirmed, honor its do-not-solicit flag"
         ],
         "model": "claude-opus-5-5"
       }
@@ -6926,11 +6924,10 @@
       },
       "claude": {
         "confidence": "medium",
-        "reason": "The slip carries ID C105117 and the ZIP matches, but the check name differs; it may be a name change or a household member.",
+        "reason": "Slip shows ID C105117 and the ZIP matches, but the name differs a lot; check for a name change or a shared slip.",
         "note_actions": [
-          "Confirm the check writer is C105117 (name change or household member?)",
           "Send monthly-giving info",
-          "Check whether the gift is restricted (memo says for the kids)"
+          "Check whether the gift is restricted to children's programs"
         ],
         "model": "claude-opus-5-5"
       }
@@ -7134,9 +7131,9 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "The slip barcode identifies C106943, and the name and ZIP match; this gift is larger than the donor usually gives.",
+        "reason": "Slip barcode points to C106943, and the name and ZIP match; the amount is larger than this donor's usual gifts.",
         "note_actions": [
-          "Check whether the gift is restricted (memo says for the kids)"
+          "Check whether the gift is restricted to children's programs"
         ],
         "model": "claude-opus-5-5"
       }
@@ -7436,7 +7433,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "The slip barcode identifies C107685, and the name and ZIP match.",
+        "reason": "Slip barcode points to C107685, and the name, ZIP and amount all match.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -8634,7 +8631,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C105518 is printed on the slip, and name and ZIP both match; gift is larger than usual.",
+        "reason": "Donor ID C105518 was printed on the slip, and name and ZIP match; the gift is larger than usual.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -8714,7 +8711,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C105462 is printed on the slip, and name and ZIP both match.",
+        "reason": "Donor ID C105462 was printed on the slip, and name and ZIP match.",
         "note_actions": [
           "Amounts disagree: confirm the written amount"
         ],
@@ -8807,10 +8804,10 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C104722 is printed on the slip, name and ZIP match, and the amount fits past giving.",
+        "reason": "Donor ID C104722 was printed on the slip, and name, ZIP and giving history all match.",
         "note_actions": [
           "Check whether the gift is restricted to the Backpack program",
-          "Check whether this is a memorial gift and send tribute acknowledgment"
+          "Send tribute acknowledgment"
         ],
         "model": "claude-opus-5-5"
       }
@@ -8901,7 +8898,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C104543 is printed on the slip, and name and ZIP both match.",
+        "reason": "Donor ID C104543 was printed on the slip, and name and ZIP match; amount is unusual for this donor.",
         "note_actions": [
           "Send monthly-giving info",
           "Check whether the gift is restricted to the Backpack program"
@@ -9198,7 +9195,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Barcode on the slip identifies C104285, with name, ZIP and past giving all matching.",
+        "reason": "Barcode identifies C104285, and name, ZIP and giving history all match.",
         "note_actions": [
           "Check whether the gift is restricted to the Backpack program"
         ],
@@ -9523,7 +9520,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C107618 is printed on the slip, and name and ZIP both match.",
+        "reason": "Donor ID C107618 was printed on the slip, and name and ZIP match.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -9647,7 +9644,7 @@
       },
       "claude": {
         "confidence": "medium",
-        "reason": "Four donors share this exact name; C105661 is the only ZIP match, but the amount doesn't fit its past gifts.",
+        "reason": "Four donors share this exact name; only C105661 matches the ZIP, though the amount is unusual for them.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -9732,7 +9729,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C105592 is printed on the slip, and name and ZIP both match.",
+        "reason": "Donor ID C105592 was printed on the slip, and name and ZIP match.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -9825,10 +9822,10 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C106056 is printed on the slip, and name and ZIP match; gift is larger than usual.",
+        "reason": "Donor ID C106056 was printed on the slip, and name and ZIP match; gift is larger than usual.",
         "note_actions": [
           "Read new address on back of check and update the record",
-          "Check whether this is a memorial gift and send tribute acknowledgment"
+          "Send tribute acknowledgment"
         ],
         "model": "claude-opus-5-5"
       }
@@ -9913,7 +9910,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Donor ID C105024 is printed on the slip, and name and ZIP both match.",
+        "reason": "Donor ID C105024 was printed on the slip, and name and ZIP match.",
         "note_actions": [
           "Check whether the gift is restricted to the Backpack program"
         ],
@@ -9993,9 +9990,9 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Barcode on the slip identifies C105282, and name and ZIP both match.",
+        "reason": "Barcode identifies C105282, and name and ZIP match; amount is unusual for this donor.",
         "note_actions": [
-          "Check whether the gift is restricted (memo says 'for the kids')"
+          "Check whether the gift is restricted"
         ],
         "model": "claude-opus-5-5"
       }
@@ -10439,10 +10436,10 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip barcode points to C105732, and name, ZIP and gift amount all match.",
+        "reason": "Reply slip barcode shows C105732, and name, ZIP and gift amount all match.",
         "note_actions": [
           "Read new address on back of check and update the record",
-          "Memo says 'for the kids': check whether the gift is restricted"
+          "Check whether the gift is restricted to kids' programs"
         ],
         "model": "claude-opus-5-5"
       }
@@ -10529,7 +10526,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip barcode points to C107588, and name, ZIP and gift amount all match.",
+        "reason": "Reply slip barcode shows C107588, and name, ZIP and gift amount all match.",
         "note_actions": [
           "Amounts disagree: confirm the written amount",
           "Send monthly-giving info"
@@ -10619,10 +10616,10 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip barcode points to C104903 and the name matches exactly, but the ZIP differs from the record.",
+        "reason": "Reply slip barcode shows C104903 and the name matches exactly, but the ZIP differs; donor may have moved.",
         "note_actions": [
           "Amounts disagree: confirm the written amount",
-          "ZIP differs: confirm current address and update the record",
+          "Confirm current address and update the record if moved",
           "Check whether the gift is restricted to the backpack program"
         ],
         "model": "claude-opus-5-5"
@@ -10701,7 +10698,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Reply slip barcode points to C105265, and name, ZIP and gift amount all match.",
+        "reason": "Reply slip barcode shows C105265, and name, ZIP and gift amount all match.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -10786,7 +10783,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Printed ID on slip is C105565, and name, ZIP and gift amount all match.",
+        "reason": "Reply slip shows ID C105565, and name, ZIP and gift amount all match.",
         "note_actions": [
           "Set mail preference to email only"
         ],
@@ -10866,7 +10863,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Printed ID on slip is C105619, and name, ZIP and gift amount all match.",
+        "reason": "Reply slip shows ID C105619, and name, ZIP and gift amount all match.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -10946,10 +10943,8 @@
       },
       "claude": {
         "confidence": "medium",
-        "reason": "Slip ID points to C105187 and ZIP matches, but the check name differs a lot; maybe a name change or someone else's slip.",
-        "note_actions": [
-          "Compare check name with C105187's record before posting"
-        ],
+        "reason": "Reply slip shows ID C105187 and ZIP matches, but the check name differs a lot; possible name change or someone else's slip.",
+        "note_actions": [],
         "model": "claude-opus-5-5"
       }
     },
@@ -11116,7 +11111,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Printed ID on slip is C106356 with exact name and ZIP match; amount is unusual for this donor.",
+        "reason": "Reply slip shows ID C106356 with exact name and ZIP match; amount is unusual for this donor.",
         "note_actions": [
           "Check whether the gift is restricted to the backpack program"
         ],
@@ -11196,7 +11191,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Printed ID on slip is C104357, and name, ZIP and gift amount all match.",
+        "reason": "Reply slip shows ID C104357, and name, ZIP and gift amount all match.",
         "note_actions": [],
         "model": "claude-opus-5-5"
       }
@@ -11287,7 +11282,7 @@
       },
       "claude": {
         "confidence": "high",
-        "reason": "Printed ID on slip is C105008, and name, ZIP and gift amount all match.",
+        "reason": "Reply slip shows ID C105008, and name, ZIP and gift amount all match.",
         "note_actions": [
           "Set mail preference to email only",
           "Check whether the gift is restricted to the backpack program"
