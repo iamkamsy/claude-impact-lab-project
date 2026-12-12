@@ -32,7 +32,7 @@ export function ClaudePacket({ check }: { check: Check }) {
             No names, addresses or bank details. Donor IDs, yes/no evidence and notes with any name replaced by [NAME].
             Matching happens on this computer first.
           </p>
-          <pre className="max-h-72 overflow-auto rounded bg-background p-2 font-mono text-xs leading-relaxed">
+          <pre tabIndex={0} aria-label="Data sent to Claude, as JSON" className="max-h-72 overflow-auto rounded bg-background p-2 font-mono text-xs leading-relaxed">
             {JSON.stringify(packet, null, 2)}
           </pre>
         </div>
