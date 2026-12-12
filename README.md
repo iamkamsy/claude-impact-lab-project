@@ -38,7 +38,7 @@ Open the URL Vite prints. Keys: `J`/`K` move through the list, `A` approve, `N` 
 
 ## What's real and what's faked
 
-- **Faked:** every donor and check is invented sample data from the Impact Lab. There are no check images.
+- **Faked:** every donor and check is invented sample data from the Impact Lab. The check images in `dummy-checks/` are drawn from those fields for camera testing, never real checks.
 - **Real:** the matching rules, the name masking (every word that appears in a donor name or the payer line is replaced with `[NAME]`), the review flow and the CSV export.
 - **Not built yet:** the Claude call itself (the `claude` field is null in the mock), and camera scanning (in progress).
 - **Known limit:** a name in a handwritten note that is in neither the donor file nor the payer line would not be masked.
