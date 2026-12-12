@@ -23,3 +23,7 @@ tools/out/
 
 # Checks scanned in the app: real donor names and check images, never committed
 /scans/
+
+# Sample data is no longer committed: the app starts empty and fills from scans/
+/frontend/public/data/
+/output/

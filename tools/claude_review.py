@@ -1,12 +1,12 @@
 """Ask Claude to review each check, using only the no-names packet.
 
-Reads frontend/public/data/checks_review.json (written by make_mock_data.py),
+Reads scans/review/checks_review.json (written by make_mock_data.py),
 sends each check's `claude_packet` to Claude in batches, and writes Claude's
 answer into the `claude` field the review screen already shows.
 
 Privacy: before each send, a guard checks the outgoing text against every word
 in the donor file's names and the checks' payer lines. If any appears, nothing
-is sent. Everything sent is saved to output/sent_to_claude.json for audit.
+is sent. Everything sent is saved to scans/sent_to_claude.json for audit.
 
 Caution only: Claude can move a check to a stricter lane (ready -> check ->
 person), never to a looser one. A person still approves every match.
@@ -28,8 +28,8 @@ from pydantic import BaseModel
 
 MODEL = "claude-opus-5-5"
 ROOT = Path(__file__).resolve().parent.parent
-REVIEW = ROOT / "frontend" / "public" / "data" / "checks_review.json"
-LOG = ROOT / "output" / "sent_to_claude.json"
+REVIEW = ROOT / "scans" / "review" / "checks_review.json"
+LOG = ROOT / "scans" / "sent_to_claude.json"
 BATCH = 20
 
 SYSTEM = """You help a food bank's Development Coordinator enter mailed donation checks.

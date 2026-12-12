@@ -153,20 +153,15 @@ export function checkReaderPlugin(): Plugin {
       const fileEnv = { ...loadEnv(config.mode, root, ['ANTHROPIC_', 'MCFB_']), ...loadEnv(config.mode, envDir, ['ANTHROPIC_', 'MCFB_']) }
       const env = (k: string) => process.env[k] || fileEnv[k] || undefined
       apiKey = env('ANTHROPIC_API_KEY')
-      paths = {
-        root,
-        dataDir: path.resolve(root, env('MCFB_DATA_DIR') ?? '../impact-labs-december-2026/data'),
-        outDir: path.join(config.root, 'public', 'data'),
-        scansOnly: env('MCFB_SCANS_ONLY') === '1',
-      }
+      paths = { root, dataDir: path.resolve(root, env('MCFB_DATA_DIR') ?? '../impact-labs-december-2026/data') }
       config.logger.info(`  check-reader: Claude key ${apiKey ? 'found' : 'not found; set ANTHROPIC_API_KEY in .env or run ant auth login'}`)
-      config.logger.info(`  check-reader: donor data ${paths.dataDir}${paths.scansOnly ? ' (scanned checks only)' : ''}`)
+      config.logger.info(`  check-reader: donor file from ${paths.dataDir}`)
     },
     configureServer(server) {
       server.middlewares.use('/api/read-check', (req, res) => void handle(req, res, 'read-check', (b) => readEndpoint(b, getClient())))
       server.middlewares.use('/api/scans', (req, res) => void handle(req, res, 'save-scan', (b) => saveEndpoint(b, paths)))
       server.middlewares.use('/check-images', (req, res) => void serveImage(paths, req, res))
-      server.middlewares.use('/data/checks_review.json', (_req, res, next) => void serveReview(paths, res, next))
+      server.middlewares.use('/data/checks_review.json', (_req, res) => void serveReview(paths, res))
     },
   }
 }

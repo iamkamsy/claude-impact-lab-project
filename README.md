@@ -2,7 +2,7 @@
 
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
-**Live demo:** _[add the hosted link]_ · Sample data only: every donor and check is invented.
+**Demo:** runs locally (see *How to try it*) and starts empty; we scan the printed dummy checks live. Every donor and check is invented.
 
 ## In one line
 
@@ -27,31 +27,28 @@ In the holiday season the mail brings dozens of checks a day, and one mailing br
 
 ## How to try it
 
-**Hosted:** open the live demo link above. Decisions stay in your browser.
-
-**Locally** (Python 3.11+ and Node 20+):
+The app starts with **no checks**. You fill it by scanning: the printed dummy checks in `dummy-checks/images/` are what we scan for the demo. It runs on your computer (Python 3.11+ and Node 20+), because reading and matching happen in the dev server:
 
 ```bash
-# 1. Get the sample data (the Impact Lab repo) next to this one
+# 1. Get the Impact Lab repo next to this one (it holds the donor file the matcher uses)
 git clone https://github.com/Houston-Claude-Community/impact-labs-december-2026 ../impact-labs-december-2026
 
-# 2. Optional: rebuild the data. The JSON is already committed, so the screen works without this.
-#    Note: --no-claude rewrites the file without Claude's reviews. Use the full run to keep them.
-python3 -m venv .venv                                                     # a private Python for this project (git-ignored)
-.venv/bin/pip install anthropic pydantic                                  # only needed for the Claude step
-[ -f .env ] && set -a && . ./.env && set +a                               # loads ANTHROPIC_API_KEY from a git-ignored .env, if you made one
-.venv/bin/python tools/run_all.py ../impact-labs-december-2026/data               # match + Claude review + score
-.venv/bin/python tools/run_all.py ../impact-labs-december-2026/data --no-claude   # match + score only
+# 2. Put ANTHROPIC_API_KEY in a git-ignored .env at the repo root (or run: ant auth login)
 
-# 3. Start the screen
+# 3. Start the app
 cd frontend
 npm install
 npm run dev
+
+# Optional: add Claude's second-opinion review to the scanned checks
+python3 -m venv .venv && .venv/bin/pip install anthropic pydantic
+[ -f .env ] && set -a && . ./.env && set +a
+.venv/bin/python tools/run_all.py ../impact-labs-december-2026/data
 ```
 
 Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` undo. They can be turned off in Settings. On a phone, tap a check, then use the buttons.
 
-**A 2-minute path:** batch B1 → **Ready to enter** → approve a check → **Needs a person** → open a check, then expand **What Claude sees** → **Approved CSV**.
+**A 2-minute path:** **Scan checks** → add batch B1 → photograph a dummy check and its slip → **Read with Claude** → confirm → **Save** → **Back to review** → open the check in its lane → approve → **Approved CSV**.
 
 ## Scanning checks with a phone
 
@@ -61,10 +58,10 @@ Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` un
 2. Photograph the check and its reply slip (or tick "No reply slip"). **Read with Claude** fills in every field.
 3. Fix anything highlighted, tick that you checked the amount, and **Save**. The check gets the next `SCAN-xxxx` number, the matcher runs, and it lands in its lane on the review screen with its photos.
 
-The review screen shows the check and slip photos for every check (the sample checks use `dummy-checks/images/`).
+The review screen shows the check and slip photos for every check.
 
-- **Where scans go:** `scans/` at the repo root, gitignored because real scans hold names and check images. `scans.json` is the record, `scanned_checks.csv` has the `p4b_check_scans.csv` columns, `images/` holds the photos, and `review/checks_review.json` is what the review screen shows once anything is scanned. The committed sample file is never rewritten. Delete `scans/` to start over.
-- **Settings** (shell or `.env`): `ANTHROPIC_API_KEY` (or `ant auth login`); `MCFB_DATA_DIR`, the folder with the donor file (default `../impact-labs-december-2026/data`); `MCFB_SCANS_ONLY=1` to leave out the 120 sample checks and start from an empty list, numbered from `SCAN-0001`; `CLAUDE_MODEL` (default `claude-opus-5-5`). Restart `npm run dev` after changing them.
+- **Where scans go:** `scans/` at the repo root, gitignored because real scans hold names and check images. `scans.json` is the record, `scanned_checks.csv` has the `p4b_check_scans.csv` columns, `images/` holds the photos, and `review/checks_review.json` is what the review screen shows. Delete `scans/` to start over from `SCAN-0001`.
+- **Settings** (shell or `.env`): `ANTHROPIC_API_KEY` (or `ant auth login`); `MCFB_DATA_DIR`, the folder with the donor file (default `../impact-labs-december-2026/data`); `CLAUDE_MODEL` (default `claude-opus-5-5`). Restart `npm run dev` after changing them.
 - The key stays in the dev server process (`frontend/server/`), never in the browser.
 - On a phone: run `npm run dev -- --host`, then open the Network URL Vite prints, on the same Wi-Fi. The photo button opens the back camera.
 - To try it without a camera, choose images from `dummy-checks/images/`.
@@ -73,9 +70,9 @@ This assumes, as agreed at the Impact Lab, that check images may go to Claude.
 
 ## What's real and what's faked
 
-- **Faked:** every donor and check is invented Impact Lab sample data. The scans are made-up fields, not real check images. The images in `dummy-checks/` are drawn from those fields for camera testing.
+- **Faked:** every donor and check is invented Impact Lab sample data. The checks we scan are the printed images in `dummy-checks/`, drawn from the Impact Lab's sample check fields. No check data is committed: the app starts empty.
 - **Real:** the matching rules, the name masking, the privacy guards, the review flow and the CSV export. It's all tested end to end in a headless browser.
-- **Real Claude output:** `claude-opus-5-5` reviewed **all 120 checks** through `tools/claude_review.py`, run by `tools/run_all.py` on the current matcher. `output/sent_to_claude.json` is exactly what was sent, and it contains no names.
+- **Real Claude output:** `claude-opus-5-5` reviewed **all 120 sample checks** through `tools/claude_review.py` (the results in *How well it matches*). `tools/run_all.py` now runs the same review over scanned checks and logs exactly what was sent to `scans/sent_to_claude.json`, with no names.
 - **Camera scanning** (`/#scan`) is built and tested end to end with the live API on the dummy checks. It sends check photos to Claude, on the assumption agreed at the Impact Lab (see *Scanning checks with a phone*). The CSV columns haven't been checked against Raiser's Edge's import format yet.
 - **Known limit:** a name written in a note that appears in neither the donor file nor the payer line would not be masked. The name scan before sending catches names from the donor file, not every name in the world.
 
@@ -108,7 +105,7 @@ Scored against the Impact Lab's answer key for all 120 sample checks, after the 
 
 Claude's lane choices vary a little between runs (a fresh-clone run gave Check quickly 51 and Needs a person 38). The 105 right and 0 wrong outside *Needs a person* held on every run.
 
-Re-run: `python3 tools/score.py ../impact-labs-december-2026/data`. The answer key isn't in this repo.
+Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-december-2026/data <out folder>`, then `python3 tools/score.py ../impact-labs-december-2026/data <out folder>`. Scanned checks get their own SCAN numbers, so they can't be scored this way. The answer key isn't in this repo.
 
 ## Accessibility and phones
 
@@ -143,14 +140,14 @@ Re-run: `python3 tools/score.py ../impact-labs-december-2026/data`. The answer k
 
 ## For developers
 
-- **Data contract:** `frontend/src/lib/types.ts`. Anything that writes `frontend/public/data/checks_review.json` in that shape works.
+- **Data contract:** `frontend/src/lib/types.ts`. The dev server serves `scans/review/checks_review.json` in that shape (an empty list before the first scan).
 - **`tools/ask_claude.py`:**
   - `--dry-run` prints exactly what would be sent, with no key and no network.
   - `--verify-log` checks the hash-chained audit log.
   - `--lanes` and `--limit` narrow the run.
   - `--model` sets the model, default `claude-sonnet-5-5`.
 - **The Claude Code privacy hook** runs `tools/hooks/guard_raw_files.py` with whichever of `python3`, `python` or `py` works, including on Windows. If no Python is found, it blocks the tool call rather than letting it through.
-- **Hosting:** `cd frontend && npm run build` writes a static site to `frontend/dist/` that works from any URL or subfolder.
+- **Hosting:** `cd frontend && npm run build` writes a static site to `frontend/dist/`, but it has no checks and can't scan: reading, saving and matching need the `npm run dev` server.
 
 ## Rules we built inside
 

@@ -1,8 +1,10 @@
 """Score the review screen's data against the Impact Lab answer key.
 
-    python tools/score.py ../impact-labs-december-2026/data
+    python tools/make_mock_data.py ../impact-labs-december-2026/data <out folder>
+    python tools/score.py ../impact-labs-december-2026/data <out folder>
 
-Reads frontend/public/data/checks_review.json and
+Scores a matcher run over the Impact Lab sample checks (scanned checks get their own
+SCAN numbers, so they can't be scored). Reads <out folder>/checks_review.json and
 <data>/answer-keys/p4b_ANSWER_KEY_check_matches.csv. The answer key is never
 copied into this repo. Standard library only.
 
@@ -15,15 +17,14 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REVIEW = ROOT / "frontend" / "public" / "data" / "checks_review.json"
 KEY = Path("answer-keys") / "p4b_ANSWER_KEY_check_matches.csv"
 LANES = [("ready", "Ready to enter"), ("check", "Check quickly"), ("person", "Needs a person")]
 
 
-def score(data_dir):
+def score(data_dir, out_dir):
     with open(Path(data_dir) / KEY, newline="", encoding="utf-8-sig") as f:
         key = {r["scan_id"]: r for r in csv.DictReader(f)}
-    checks = json.loads(REVIEW.read_text(encoding="utf-8"))["checks"]
+    checks = json.loads((Path(out_dir) / "checks_review.json").read_text(encoding="utf-8"))["checks"]
 
     right, total = Counter(), Counter()
     appeal = amount = 0
@@ -53,6 +54,6 @@ def score(data_dir):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 3:
         raise SystemExit(__doc__)
-    sys.exit(1 if score(sys.argv[1]) else 0)
+    sys.exit(1 if score(sys.argv[1], sys.argv[2]) else 0)
