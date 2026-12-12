@@ -132,9 +132,9 @@ def log_sent(scan_id, payload):
 
 def respond(status, body):
     return {"statusCode": status,
-            "headers": {"content-type": "application/json",
-                        "access-control-allow-origin": os.environ.get("ALLOWED_ORIGIN", "null"),
-                        "access-control-allow-headers": "content-type"},
+            # CORS headers come from the Function URL's own Cors setting. Adding them here
+            # too sends each header twice, and browsers reject that.
+            "headers": {"content-type": "application/json"},
             "body": json.dumps(body)}
 
 
