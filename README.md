@@ -38,7 +38,6 @@ The app starts with **no checks**. You fill it by scanning: the printed dummy ch
 #    ANTHROPIC_API_KEY=...
 #    SUPABASE_URL=https://<project>.supabase.co
 #    SUPABASE_SECRET_KEY=sb_secret_...   (Supabase dashboard: Project Settings > API Keys > Secret keys)
-#    MCFB_PASSCODE=...                   (a long passcode staff type once per device)
 
 # 2. Load the donor file into Supabase: once, and again whenever a new export comes in
 git clone https://github.com/Houston-Claude-Community/impact-labs-december-2026 ../impact-labs-december-2026
@@ -50,7 +49,7 @@ npm install
 npm run dev
 ```
 
-**Hosting:** a Vercel project with Root Directory `frontend` (Vite, detected), and the same four settings as Vercel environment variables. `frontend/api/` holds the server functions. The database schema is `supabase/schema.sql`. Everything except the sign-in needs the staff passcode.
+**Hosting** uses a Vercel project with Root Directory `frontend` and the same three environment variables. The server functions live in `frontend/api/` and the database schema is `supabase/schema.sql`. Anyone who can reach the demo can use it, so only load sample data.
 
 Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` undo. They can be turned off in Settings. On a phone, tap a check, then use the buttons.
 
@@ -66,8 +65,8 @@ Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` un
 
 The review screen shows the check and slip photos for every check.
 
-- **Where scans go:** Supabase. Table `scans` is the record, in the `p4b_check_scans.csv` columns, and the private bucket `check-images` holds the photos. Nothing is public: the tables only answer the server's secret key, and the app only answers after the staff passcode. Matching runs each time the review screen loads (`frontend/server/match.ts`), so a new donor export applies at once. To start over from `SCAN-0001`, empty the table and bucket and run `truncate scans restart identity` in the SQL editor.
-- **Settings** (Vercel environment variables, or `.env` for `npm run dev`): the four above, plus `CLAUDE_MODEL` (default `claude-opus-5-5`). Restart `npm run dev` after changing them.
+- **Where scans go.** The Supabase `scans` table stores the `p4b_check_scans.csv` fields, and the private `check-images` bucket holds photos. The app API reads both with the server's Supabase key. Matching runs each time the review screen loads (`frontend/server/match.ts`), so a new donor export applies at once. To start over from `SCAN-0001`, empty the table and bucket and run `truncate scans restart identity` in the SQL editor.
+- **Settings** include the three variables above and `CLAUDE_MODEL` (default `claude-opus-5-5`). Set them in Vercel or in `.env` for local development. Restart `npm run dev` after changing them.
 - The keys stay on the server (`frontend/api/`, `frontend/server/`), never in the browser.
 - On a phone: open the Vercel address, or run `npm run dev -- --host` and open the Network URL Vite prints, on the same Wi-Fi. The photo button opens the back camera.
 - To try it without a camera, choose images from `dummy-checks/images/`.

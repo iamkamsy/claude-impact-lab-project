@@ -48,6 +48,6 @@ alter table public.donors enable row level security;
 alter table public.gifts enable row level security;
 alter table public.appeals enable row level security;
 
--- Check photos: private bucket, JPEG only, served through the API after the staff passcode.
+-- Check photos: private bucket, JPEG only, served through the app API.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('check-images', 'check-images', false, 5242880, array['image/jpeg']);
