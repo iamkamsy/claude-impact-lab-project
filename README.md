@@ -2,7 +2,7 @@
 
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
-**Live demo:** _[add the hosted link]_ · Sample data only: every donor and check is invented.
+**Live demo:** https://mcfb-mailed-checks.netlify.app · Sample data only: every donor and check is invented.
 
 ## In one line
 
@@ -51,7 +51,9 @@ npm run dev
 
 Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` undo. They can be turned off in Settings. On a phone, tap a check, then use the buttons.
 
-**A 2-minute path:** batch B1 → **Ready to enter** → approve a check → **Needs a person** → open a check, then expand **What Claude sees** → **Approved CSV**.
+**A 2-minute path:** batch B1 → **Ready to enter** → approve a check → **Needs a person** → open a check, then expand **What Claude sees** → **Approved CSV**. **Start over** (right end of the totals line) clears every decision, for a fresh demo.
+
+The totals line reconciles for Accounting: approved + new donors + left adds up to the batch total. A skipped check stays in its tab until someone decides.
 
 ## What's real and what's faked
 

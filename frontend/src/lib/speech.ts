@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Check, MatchMethod } from './types'
+import { matchConfidence } from './data'
 
 /**
  * Read aloud with the browser's built-in speech. Only on-device voices are offered:
@@ -74,14 +75,14 @@ export function checkSummary(c: Check, showNames: boolean) {
     parts.push(`Warning: the number box says ${dollars(c.amount_numeric)}, but the written amount says ${dollars(c.amount_written)}.`)
   }
   if (c.appeal_name) parts.push(`Appeal: ${c.appeal_name}.`)
-  const conf = c.claude?.confidence ?? c.confidence
+  const conf = matchConfidence(c)
   if (c.match) {
     const who = showNames ? `${c.match.display_name}, donor ID ${spell(c.match.constituent_id)}` : `donor ID ${spell(c.match.constituent_id)}`
     parts.push(`Proposed donor: ${who}, matched ${METHOD_SPOKEN[c.method]}.`)
   } else {
     parts.push('No close match in the donor file. This may be a first-time donor.')
   }
-  if (conf) parts.push(`${conf} confidence.`)
+  parts.push(`Match confidence: ${conf}.`)
   const why = c.claude?.reason ? [c.claude.reason] : c.reasons
   if (why.length) parts.push(`Why a person should look: ${why.join(' ')}`)
   if (c.notes.length) parts.push(`Follow-ups: ${c.notes.map((n) => n.label).join('. ')}.`)

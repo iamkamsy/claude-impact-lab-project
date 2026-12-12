@@ -4,7 +4,7 @@ For whoever records the video and fills in the form. Uses the organizers' shape 
 
 ## Before recording
 
-- Open the app (hosted link or `npm run dev`). In Settings, choose **Reset to defaults**, and clear old decisions with a fresh browser profile or a private window.
+- Open the app (hosted link or `npm run dev`). Click **Start over** (right end of the totals line) to clear old decisions. In Settings, choose **Reset to defaults**. The "How it works" strip shows on a first visit: leave it up for the opening shot, it tells the story in three steps.
 - Pick batch **B1**. Names show by default. At the "What Claude sees" step, point out that the names on screen are **not** in what Claude sees.
 - Keep the answer-key table from the README ready to show, or just say the number.
 
