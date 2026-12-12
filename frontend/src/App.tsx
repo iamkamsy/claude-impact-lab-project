@@ -9,7 +9,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Toaster } from '@/components/ui/sonner'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { approvedCsv, download, isFinal, money, newDonorCsv, plural, useChecks, useDecisions } from '@/lib/data'
+import { approvedCsv, decisionsWorkbook, download, isFinal, money, newDonorCsv, plural, useChecks, useDecisions } from '@/lib/data'
 import { isTypingTarget, useSettings } from '@/lib/settings'
 import { checkSummary, useSpeech } from '@/lib/speech'
 import type { Check, ChecksReview, DecisionKind } from '@/lib/types'
@@ -166,6 +166,12 @@ function Review({ data }: { data: ChecksReview }) {
     download(`checks-new-donors-${scope}.csv`, csv)
     toast.success(`Downloaded ${plural(count, 'check')} that ${count === 1 ? 'needs' : 'need'} a new donor record.`)
   }
+  const exportExcel = () => {
+    const { blob, count } = decisionsWorkbook(inBatch, decisions)
+    if (!blob) return toast.info('Nothing approved or marked as a new donor yet in this batch.')
+    download(`checks-${scope}.xlsx`, blob)
+    toast.success(`Downloaded ${plural(count, 'check')} in Excel. Donor IDs only, no names.`)
+  }
 
   return (
     <div className="flex h-svh flex-col">
@@ -207,6 +213,9 @@ function Review({ data }: { data: ChecksReview }) {
         </Button>
         <Button className="size-9 sm:h-8 sm:w-auto" onClick={exportApproved} aria-label="Download approved CSV">
           <DownloadIcon /> <span className="hidden sm:inline">Approved CSV</span>
+        </Button>
+        <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={exportExcel} aria-label="Download Excel workbook">
+          <DownloadIcon /> <span className="hidden sm:inline">Excel</span>
         </Button>
         <SettingsSheet speech={speech} />
       </div>
