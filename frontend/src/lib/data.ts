@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Check, ChecksReview, Decision } from './types'
+import { buildXlsx, type Sheet } from './xlsx'
 
 type Loaded = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: ChecksReview }
 
@@ -68,7 +69,7 @@ function toCsv(header: string[], rows: unknown[][]) {
   return [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n') + '\r\n'
 }
 
-export function approvedCsv(checks: Check[], decisions: Record<string, Decision>) {
+export function approvedTable(checks: Check[], decisions: Record<string, Decision>) {
   const header = [
     'scan_id', 'deposit_batch', 'deposit_date', 'check_number', 'check_date', 'amount', 'appeal_code',
     'constituent_id', 'match_method', 'confidence', 'changed_from_proposed', 'follow_ups', 'reviewer_note', 'approved_at',
@@ -83,10 +84,15 @@ export function approvedCsv(checks: Check[], decisions: Record<string, Decision>
         c.notes.map((n) => n.label).join('; '), d.note, d.decided_at,
       ]
     })
+  return { header, rows }
+}
+
+export function approvedCsv(checks: Check[], decisions: Record<string, Decision>) {
+  const { header, rows } = approvedTable(checks, decisions)
   return { csv: toCsv(header, rows), count: rows.length }
 }
 
-export function newDonorCsv(checks: Check[], decisions: Record<string, Decision>) {
+export function newDonorTable(checks: Check[], decisions: Record<string, Decision>) {
   const header = ['scan_id', 'deposit_batch', 'deposit_date', 'check_number', 'check_date', 'amount', 'appeal_code', 'payer_zip', 'follow_ups', 'reviewer_note']
   const rows = checks
     .filter((c) => decisions[c.scan_id]?.kind === 'new_donor')
@@ -94,11 +100,35 @@ export function newDonorCsv(checks: Check[], decisions: Record<string, Decision>
       c.scan_id, c.batch, c.deposit_date, c.check_number, c.check_date, c.amount_to_record?.toFixed(2), c.appeal_code, c.payer_zip,
       c.notes.map((n) => n.label).join('; '), decisions[c.scan_id].note,
     ])
+  return { header, rows }
+}
+
+export function newDonorCsv(checks: Check[], decisions: Record<string, Decision>) {
+  const { header, rows } = newDonorTable(checks, decisions)
   return { csv: toCsv(header, rows), count: rows.length }
+}
+
+/** One Excel workbook with the same two tables as the CSV files: donor IDs only, never names. */
+export function decisionsWorkbook(checks: Check[], decisions: Record<string, Decision>) {
+  const a = approvedTable(checks, decisions)
+  const n = newDonorTable(checks, decisions)
+  const sheets: Sheet[] = []
+  if (a.rows.length) sheets.push({ name: 'Approved', header: a.header, rows: a.rows, numericCols: [5] })
+  if (n.rows.length) sheets.push({ name: 'New donors', header: n.header, rows: n.rows, numericCols: [5] })
+  return { blob: sheets.length ? buildXlsx(sheets) : null, approved: a.rows.length, newDonors: n.rows.length }
 }
 
 export function download(filename: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
+export function downloadBlob(filename: string, blob: Blob) {
+  const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
   a.download = filename

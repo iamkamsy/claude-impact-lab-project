@@ -8,7 +8,7 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Toaster } from '@/components/ui/sonner'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { approvedCsv, download, money, newDonorCsv, useChecks, useDecisions } from '@/lib/data'
+import { approvedCsv, decisionsWorkbook, download, downloadBlob, money, newDonorCsv, useChecks, useDecisions } from '@/lib/data'
 import type { Check, ChecksReview, DecisionKind } from '@/lib/types'
 
 type Tab = 'ready' | 'check' | 'person' | 'done'
@@ -111,6 +111,13 @@ function Review({ data }: { data: ChecksReview }) {
     toast.success(`Downloaded ${count} checks that need a new donor record.`)
   }
 
+  const exportExcel = () => {
+    const { blob, approved, newDonors } = decisionsWorkbook(inBatch, decisions)
+    if (!blob) return toast.info('Nothing approved or marked as a new donor yet in this batch.')
+    downloadBlob(`checks-${scope}.xlsx`, blob)
+    toast.success(`Downloaded Excel file: ${approved} approved, ${newDonors} new donors. Donor IDs only, no names.`)
+  }
+
   return (
     <div className="flex h-svh flex-col">
       {data.is_mock && (
@@ -138,6 +145,7 @@ function Review({ data }: { data: ChecksReview }) {
         </Button>
         <Button variant="outline" onClick={exportNew}><DownloadIcon /> New donors CSV</Button>
         <Button onClick={exportApproved}><DownloadIcon /> Approved CSV</Button>
+        <Button variant="outline" onClick={exportExcel}><DownloadIcon /> Excel</Button>
       </header>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-1 border-b bg-muted/40 px-4 py-2 text-sm">
