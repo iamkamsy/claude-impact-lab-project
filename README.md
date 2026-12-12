@@ -37,8 +37,10 @@ git clone https://github.com/Houston-Claude-Community/impact-labs-december-2026 
 
 # 2. Optional: rebuild the data. The JSON is already committed, so the screen works without this.
 #    Note: --no-claude rewrites the file without Claude's reviews. Use the full run to keep them.
-python tools/run_all.py ../impact-labs-december-2026/data --no-claude   # match + score
-python tools/run_all.py ../impact-labs-december-2026/data               # match + Claude review + score (needs ANTHROPIC_API_KEY)
+pip install anthropic pydantic                                            # only for the Claude step
+set -a; . ./.env; set +a                                                  # if your ANTHROPIC_API_KEY is in a git-ignored .env
+python3 tools/run_all.py ../impact-labs-december-2026/data               # match + Claude review + score
+python3 tools/run_all.py ../impact-labs-december-2026/data --no-claude   # match + score only
 
 # 3. Start the screen
 cd frontend
@@ -54,7 +56,7 @@ Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` un
 
 - **Faked:** every donor and check is invented Impact Lab sample data. The scans are made-up fields, not real check images. The images in `dummy-checks/` are drawn from those fields for camera testing.
 - **Real:** the matching rules, the name masking, the privacy guards, the review flow and the CSV export. It's all tested end to end in a headless browser.
-- **Real Claude output:** `claude-opus-5-5` reviewed the checks through `tools/claude_review.py`. **61 of 120 checks carry that review.** The rest were changed by our later, stricter matcher and need a rerun of `tools/run_all.py` with a key. Until then, those checks show the rule-based reasons.
+- **Real Claude output:** `claude-opus-5-5` reviewed **all 120 checks** through `tools/claude_review.py`, run by `tools/run_all.py` on the current matcher. `output/sent_to_claude.json` is exactly what was sent, and it contains no names.
 - **Not built:** camera scanning of real checks and slips (see *What we'd build next*). The CSV columns haven't been checked against Raiser's Edge's import format yet.
 - **Known limit:** a name written in a note that appears in neither the donor file nor the payer line would not be masked. The name scan before sending catches names from the donor file, not every name in the world.
 
@@ -65,27 +67,27 @@ Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` un
    - A different ZIP code, or two donors with the same name, goes to a person.
    - A name that's only *spelled* similarly is listed as a near miss, never proposed.
 2. **No-names packets:** for each check it builds a small packet holding candidate donor IDs, name similarity scores, yes/no facts, and slip and memo notes with every donor-name word replaced by `[NAME]`.
-3. **Claude review** (`tools/claude_review.py`, or the standard-library `tools/ask_claude.py`). Before every send, a guard checks the packet against every word in every donor name and printed payer name. **If one appears, nothing is sent.** Claude returns a confidence, a one-sentence reason and suggested follow-up actions. Every packet sent is logged for audit.
+3. **Claude review** (`tools/claude_review.py`, called by `tools/run_all.py`). It sends packets in batches of 20 and gets structured answers back. Before every send, a guard checks the packet against every word in every donor name and printed payer name. **If one appears, nothing is sent.** Claude returns a confidence, a one-sentence reason and suggested follow-up actions. Every packet sent is logged for audit. `tools/ask_claude.py` is a standard-library alternative with two extra layers: a field allowlist and a tamper-evident (hash-chained) log. In its first live test it answered 4 of 5 checks, so `claude_review.py` is the one we run today.
 4. **Review screen** (`frontend/`, React): a person makes every decision. The export holds donor IDs only.
 5. **A guard on Claude Code itself:** `.claude/settings.json` stops Claude Code from opening the files that hold names, so even the developers' AI assistant works from the no-names packets.
 
 ## How well it matches
 
-Scored against the Impact Lab's answer key for all 120 sample checks, after the build:
+Scored against the Impact Lab's answer key for all 120 sample checks, after the matcher and Claude's review:
 
 | Confidence | Lane | Checks | Handled right |
 |---|---|---|---|
-| High | Ready to enter | 35 | **35**: right donor |
-| Medium | Check quickly | 50 | **50**: right donor |
-| Low | Needs a person | 35 | 20: 6 right donor, plus 14 first-time donors correctly shown as "no match" |
+| High | Ready to enter | 31 | **31**: right donor |
+| Medium | Check quickly | 53 | **53**: right donor |
+| Low | Needs a person | 36 | 21: 7 right donor, plus 14 first-time donors correctly shown as "no match" |
 | **All** | | **120** | **105 (88%)** |
 
-- **Every check the tool rated High or Medium was right (85 of 85).** All 15 mistakes land in *Needs a person*, and in 9 of them the right donor is already on screen, one click away.
-- `tools/score.py` reports **91/120** "right donor proposed". That's the same result, counted differently: it doesn't credit the 14 first-time donors the tool correctly left unmatched (91 + 14 = 105).
+- **Every check in Ready or Check quickly was right (84 of 84).** All 15 mistakes land in *Needs a person*.
+- Claude can only make a check more cautious. It moved a few correct checks to a stricter lane, and none the other way.
 - The amount and appeal were right on all 120.
 - The first version scored 91/120 because it matched first-time donors to lookalikes. The fix was the general "same words" rule above, not a fit to the answer key.
 
-Re-run: `python tools/score.py ../impact-labs-december-2026/data`, or `python tools/score_against_answer_key.py <key.csv> frontend/public/data/checks_review.json -v` for every miss. The answer key isn't in this repo.
+Re-run: `python3 tools/score.py ../impact-labs-december-2026/data`. The answer key isn't in this repo.
 
 ## Accessibility and phones
 
@@ -100,13 +102,14 @@ Re-run: `python tools/score.py ../impact-labs-december-2026/data`, or `python to
 - **Two exports:** the donor file from Raiser's Edge (ID, name, ZIP code, gift history) refreshed before each mail season, and the scanned check fields from whatever scanner the bank uses. **No check images and no bank numbers.**
 - **A named owner** in Development, and someone in Accounting to reconcile batch totals.
 - **The Raiser's Edge gift import format,** so the approved CSV's columns match it exactly. Today it's meant to be keyed in, or mapped once in RE's import tool.
-- **A Claude API key under the food bank's own account,** kept in an environment variable. The screen also works without it, using rule-based reasons only.
+- **A Claude API key under the food bank's own account,** kept in an environment variable or a git-ignored `.env` file. The screen also works without it, using rule-based reasons only.
 
 ## What we'd build next
 
 1. **Pilot on one real deposit batch** with the food bank's agreed data list. Measure the minutes saved and the matches staff overrode (`changed_from_proposed` in the export).
 2. **Scanning the reply slip on the device:** read the barcode (donor ID plus appeal code) with the camera, in the browser, with the image never leaving the device. That's the most reliable signal, and it needs no names at all.
 3. **A Raiser's Edge import template** generated straight from the approved CSV.
+4. **One Claude script:** `ask_claude.py`'s allowlist and tamper-evident log inside `claude_review.py`'s batching.
 
 ## Team
 
@@ -133,5 +136,5 @@ Re-run: `python tools/score.py ../impact-labs-december-2026/data`, or `python to
 - A person approves every match. Bulk approval asks for confirmation first.
 - Exports carry donor IDs, never names. Names appear only on the staff member's screen, behind a "Show names" toggle.
 - No check images and no bank numbers anywhere.
-- No API keys in the repo. Use an environment variable.
+- No API keys in the repo. Use an environment variable or a git-ignored `.env`.
 - The Impact Lab answer keys are not in this repo.
