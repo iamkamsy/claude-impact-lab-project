@@ -94,6 +94,7 @@ This assumes, as agreed at the Impact Lab, that check images may go to Claude.
 
    Claude returns a confidence, a one-sentence reason and suggested follow-up actions. The allowlist and the log live in `tools/ask_claude.py`, a standalone standard-library version of the same step, and `claude_review.py` imports them. One pipeline, one set of guards.
 4. **Review screen** (`frontend/`, React): a person makes every decision. The export holds donor IDs only.
+   - **Ask Claude** (for a check with no Claude review yet, such as a new scan): the browser first checks the packet for any word from the names on that check (payer, proposed donor, look-alikes) and blocks it if one appears. Then it sends only the packet to the team's AWS Lambda (`backend/lambda_handler.py`). The Lambda accepts only the allowed fields in their fixed formats, logs a hash of the packet to a tamper-evident table (`backend/schema.sql`), then asks Claude. Claude's answer is advice: it doesn't move the check, and the screen warns when Claude is less sure than the tab. The answer is kept in the browser and included in the export's `claude_confidence` column.
 5. **A guard on Claude Code itself:** `.claude/settings.json` stops Claude Code from opening the files that hold names, so even the developers' AI assistant works from the no-names packets.
 
 ## How well it matches
@@ -134,9 +135,9 @@ Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-dec
 ## What we'd build next
 
 1. **Pilot on one real deposit batch** with the food bank's agreed data list. Measure the minutes saved and the matches staff overrode (`changed_from_proposed` in the export).
-2. **Scanning on real mail:** the camera flow is built for dummy checks. Next is a real deposit batch, Claude's review of scanned checks, and editing or removing a saved scan.
+2. **Scanning on real mail:** the camera flow is built for dummy checks. Next is a real deposit batch, Claude's review of every scanned check without a button press, and editing or removing a saved scan.
 3. **A Raiser's Edge import template** generated straight from the approved CSV.
-4. **A hosted version** so staff don't need Python. A draft AWS Lambda (same allowlist and audit log) and a database schema are on the `feat/claude-review-no-names` branch. They're not deployed. The donor-name scan would stay on the staff computer.
+4. **A hosted version** so staff don't need Python. The AWS Lambda in `backend/` (allowlist, field formats, audit log) already answers the Ask Claude button. Before it runs for real: put a login or a rate limit in front of it (its address is public), cap its concurrency, add a budget alert and rotate the key after today. The donor-name scan stays on the staff computer.
 
 ## Team
 
