@@ -1,5 +1,7 @@
 # Mailed checks review: Montgomery County Food Bank
 
+![Mailed checks review for the Montgomery County Food Bank: match each mailed check to a donor ID, with Claude double-checking without seeing donor names](docs/banner.png)
+
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
 **Live demo:** https://donor-check-matchmaker.lovable.app · the review screen with the 120 sample checks already loaded. Every donor and check is invented.
