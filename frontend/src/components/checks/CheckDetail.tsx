@@ -33,7 +33,7 @@ function Field({ label, children, warn }: { label: string; children: ReactNode; 
   )
 }
 
-/** The scanned check (front and back) and reply slip, from /check-images. A photo that isn't there is left out. */
+/** The scanned check (front and back) and reply slip, from /api/check-image. A photo that isn't there is left out. */
 function CheckPhotos({ id, slip }: { id: string; slip: boolean }) {
   const [missing, setMissing] = useState<string[]>([])
   const shots = [{ kind: 'check', label: 'Check' }, { kind: 'back', label: 'Back of check' }, ...(slip ? [{ kind: 'slip', label: 'Reply slip' }] : [])].filter((s) => !missing.includes(s.kind))
@@ -41,7 +41,7 @@ function CheckPhotos({ id, slip }: { id: string; slip: boolean }) {
   return (
     <div className={cn('grid gap-2', shots.length > 1 && 'sm:grid-cols-2')}>
       {shots.map((s) => {
-        const src = `/check-images/${id}-${s.kind}.jpg`
+        const src = `/api/check-image?name=${id}-${s.kind}.jpg`
         return (
           <a key={s.kind} href={src} target="_blank" rel="noreferrer" className="block rounded-lg border bg-muted p-1 hover:border-ring" title="Open full size">
             <img src={src} alt={`${s.label} for ${id}`} className="max-h-64 w-full object-contain" loading="lazy"

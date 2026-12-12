@@ -1,33 +1,29 @@
 /**
- * Scanned checks are the only checks: the app starts empty and fills as checks are scanned.
- * Everything lives in scans/ on this computer (gitignored: real scans hold names and check images):
+ * Scanned checks live in Supabase (see supabase/schema.sql):
  *
- *   scans/scans.json                   every saved scan (the record)
- *   scans/scanned_checks.csv           the same rows in p4b_check_scans.csv columns, for the matcher
- *   scans/images/SCAN-xxxx-check.jpg, SCAN-xxxx-back.jpg, SCAN-xxxx-slip.jpg
- *   scans/review/checks_review.json    the matcher's output, which the review screen shows
+ *   table scans                  every saved scan, in the p4b_check_scans.csv columns; scan_id comes from the database
+ *   tables donors, gifts, appeals the donor file the matcher reads (tools/load_donors.py fills them)
+ *   bucket check-images          SCAN-xxxx-check.jpg, SCAN-xxxx-back.jpg, SCAN-xxxx-slip.jpg (private)
  *
- * Delete scans/ to start again from SCAN-0001.
+ * Only the server touches it, with SUPABASE_SECRET_KEY; the tables have RLS on and no policies.
  */
-import { execFile } from 'node:child_process'
-import fs from 'node:fs/promises'
-import type { IncomingMessage, ServerResponse } from 'node:http'
-import path from 'node:path'
-import { promisify } from 'node:util'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
-import { CSV_COLUMNS, FIELDS, ScanFields } from '../src/lib/scanFields.ts'
+import { FIELDS, ScanFields } from '../src/lib/scanFields.js'
+import { HttpError } from './http.js'
+import type { DonorFile, ScanRow } from './match.js'
 
-export type Paths = {
-  root: string // repo root
-  dataDir: string // Impact Lab data folder (donor file etc.)
-}
-
-type Row = Record<(typeof CSV_COLUMNS)[number], string>
-type ReviewCheck = { scan_id: string; lane: string; claude: unknown }
-
-const run = promisify(execFile)
-const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
+const BUCKET = 'check-images'
 const IMAGE_NAME = /^SCAN-\d{4,}-(check|back|slip)\.jpg$/
+const SCAN_COLUMNS = ['scan_id', 'deposit_batch', 'deposit_date', ...FIELDS].join(',')
+
+let client: SupabaseClient | undefined
+function db() {
+  const url = process.env.SUPABASE_URL
+  const key = process.env.SUPABASE_SECRET_KEY
+  if (!url || !key) throw new HttpError(500, 'Set SUPABASE_URL and SUPABASE_SECRET_KEY on the server.')
+  return (client ??= createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } }))
+}
 
 export const SaveRequest = z.object({
   deposit_batch: z.string().regex(/^[A-Za-z0-9_-]{1,30}$/, 'Batch names use letters, numbers, - and _ only.'),
@@ -37,90 +33,55 @@ export const SaveRequest = z.object({
   back: z.string({ error: 'Add a photo of the back of the check.' }),
   slip: z.string().nullish(),
 })
+export type SaveRequest = z.infer<typeof SaveRequest>
 
-async function readJson<T>(file: string, fallback: T): Promise<T> {
-  try {
-    return JSON.parse(await fs.readFile(file, 'utf8'))
-  } catch {
-    return fallback
+/** Save one scan and its photos. Returns the saved row. All or nothing: a failed photo undoes the row. */
+export async function saveScan(req: SaveRequest, photos: { check: Buffer; back: Buffer; slip: Buffer | null }): Promise<ScanRow> {
+  // req.fields holds exactly the FIELDS columns: zod drops any other key.
+  const row = { deposit_batch: req.deposit_batch, deposit_date: req.deposit_date, ...req.fields }
+  const { data, error } = await db().from('scans').insert(row).select(SCAN_COLUMNS).single()
+  if (error) throw new Error(`Couldn't save the scan: ${error.message}`)
+  const saved = data as unknown as ScanRow
+
+  const names = Object.entries(photos).filter(([, b]) => b).map(([kind, b]) => [`${saved.scan_id}-${kind}.jpg`, b!] as const)
+  const results = await Promise.all(names.map(([name, b]) => db().storage.from(BUCKET).upload(name, b, { contentType: 'image/jpeg' })))
+  const failed = results.find((r) => r.error)?.error
+  if (failed) {
+    await db().storage.from(BUCKET).remove(names.map(([name]) => name))
+    await db().from('scans').delete().eq('scan_id', saved.scan_id)
+    throw new Error(`Couldn't save the photos (${failed.message}). Nothing was saved; try again.`)
+  }
+  return saved
+}
+
+/** Every row of a table, 1000 at a time (Supabase returns at most 1000 per request). */
+async function all<T>(table: string, columns: string, order: string): Promise<T[]> {
+  const out: T[] = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await db().from(table).select(columns).order(order).range(from, from + 999)
+    if (error) throw new Error(`Couldn't read ${table}: ${error.message}`)
+    out.push(...(data as T[]))
+    if (data.length < 1000) return out
   }
 }
 
-const cell = (v: string) => (/[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
-const toCsv = (rows: Row[]) => [CSV_COLUMNS.join(','), ...rows.map((r) => CSV_COLUMNS.map((c) => cell(r[c] ?? '')).join(','))].join('\r\n') + '\r\n'
+/** Every saved scan, oldest first. */
+export const loadScans = () => all<ScanRow>('scans', SCAN_COLUMNS, 'n')
 
-const reviewPath = (p: Paths) => path.join(p.root, 'scans', 'review', 'checks_review.json')
-
-// One save at a time, so two quick saves can't take the same SCAN number.
-let queue: Promise<unknown> = Promise.resolve()
-export function saveScan(p: Paths, req: z.infer<typeof SaveRequest>, check: Buffer, back: Buffer, slip: Buffer | null) {
-  const job = queue.then(() => save(p, req, check, back, slip))
-  queue = job.catch(() => {})
-  return job
+export async function loadDonorFile(): Promise<DonorFile> {
+  const [donors, gifts, appeals] = await Promise.all([
+    all<DonorFile['donors'][number]>('donors', 'constituent_id,display_name,constituent_type,zip,do_not_solicit', 'constituent_id'),
+    all<DonorFile['gifts'][number]>('gifts', 'constituent_id,amount,appeal_code', 'gift_id'),
+    all<DonorFile['appeals'][number]>('appeals', 'appeal_code,appeal_name', 'appeal_code'),
+  ])
+  if (!donors.length) throw new Error('The donor file is empty. Load it with: python tools/load_donors.py <data folder>')
+  return { donors, gifts, appeals }
 }
 
-async function save(p: Paths, req: z.infer<typeof SaveRequest>, check: Buffer, back: Buffer, slip: Buffer | null) {
-  const dir = path.join(p.root, 'scans')
-  const images = path.join(dir, 'images')
-  const storeFile = path.join(dir, 'scans.json')
-  const csvFile = path.join(dir, 'scanned_checks.csv')
-  const reviewFile = reviewPath(p)
-  await fs.mkdir(images, { recursive: true })
-
-  const store = await readJson<Row[]>(storeFile, [])
-  const before = await readJson<{ checks: ReviewCheck[] }>(reviewFile, { checks: [] })
-  // Next number after every scan we know of.
-  const last = Math.max(0, ...[...store, ...before.checks].map((r) => Number(/^SCAN-(\d+)$/.exec(r.scan_id)?.[1] ?? 0)))
-  const scan_id = `SCAN-${String(last + 1).padStart(4, '0')}`
-
-  await fs.writeFile(path.join(images, `${scan_id}-check.jpg`), check)
-  await fs.writeFile(path.join(images, `${scan_id}-back.jpg`), back)
-  if (slip) await fs.writeFile(path.join(images, `${scan_id}-slip.jpg`), slip)
-  const row = { scan_id, deposit_batch: req.deposit_batch, deposit_date: req.deposit_date } as Row
-  for (const f of FIELDS) row[f] = req.fields[f]
-  store.push(row)
-  await fs.writeFile(storeFile, JSON.stringify(store, null, 2))
-  await fs.writeFile(csvFile, toCsv(store))
-
-  // Re-run the matcher on the scanned checks so the new one lands in a lane on the review screen.
-  try {
-    const args = [path.join(p.root, 'tools', 'make_mock_data.py'), p.dataDir, path.dirname(reviewFile), '--scans', csvFile, '--only-scans']
-    await run(PYTHON, args, { cwd: p.root })
-  } catch (e) {
-    const why = (e as { stderr?: string }).stderr?.trim().split('\n').pop() || (e as Error).message
-    return { scan_id, lane: null, warning: `Saved, but matching couldn't run (${why}). Check MCFB_DATA_DIR and Python.` }
-  }
-
-  // The matcher rebuilds every check; keep Claude's earlier reviews (and the lanes they set).
-  const reviewed = new Map(before.checks.filter((c) => c.claude).map((c) => [c.scan_id, c]))
-  const after = await readJson<{ checks: ReviewCheck[] }>(reviewFile, { checks: [] })
-  if (reviewed.size) {
-    after.checks = after.checks.map((c) => reviewed.get(c.scan_id) ?? c)
-    await fs.writeFile(reviewFile, JSON.stringify(after, null, 2))
-  }
-  return { scan_id, lane: after.checks.find((c) => c.scan_id === scan_id)?.lane ?? null, warning: null }
-}
-
-/** GET /check-images/SCAN-0026-check.jpg: a saved scan's photo. */
-export async function serveImage(p: Paths, req: IncomingMessage, res: ServerResponse) {
-  const name = decodeURIComponent((req.url ?? '').replace(/^\//, '').split('?')[0])
-  try {
-    if (!IMAGE_NAME.test(name)) throw new Error('bad name')
-    const img = await fs.readFile(path.join(p.root, 'scans', 'images', name))
-    res.setHeader('Content-Type', 'image/jpeg')
-    res.setHeader('Cache-Control', 'no-store')
-    res.end(img)
-  } catch {
-    res.statusCode = 404
-    res.end()
-  }
-}
-
-/** The review screen's data: the scanned checks, matched. An empty list before the first scan. */
-export async function serveReview(p: Paths, res: ServerResponse) {
-  const empty = JSON.stringify({ generated_at: '', is_mock: true, batches: [], checks: [] })
-  const json = await fs.readFile(reviewPath(p)).catch(() => empty)
-  res.setHeader('Content-Type', 'application/json')
-  res.setHeader('Cache-Control', 'no-store')
-  res.end(json)
+/** GET /api/check-image?name=SCAN-0026-check.jpg: a saved scan's photo. */
+export async function photo(name: string | null) {
+  if (!name || !IMAGE_NAME.test(name)) throw new HttpError(404, 'No such photo.')
+  const { data, error } = await db().storage.from(BUCKET).download(name)
+  if (error) throw new HttpError(404, 'No such photo.')
+  return new Response(data, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, no-store' } })
 }
