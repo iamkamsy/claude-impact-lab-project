@@ -1,5 +1,5 @@
 /**
- * Read a check (and its reply slip) from photos with Claude.
+ * Read a check (front, back, and its reply slip) from photos with Claude.
  *
  * readCheck() is the reading step; checkReaderPlugin() exposes it to the scan page as
  * POST /api/read-check on the Vite dev server, so the API key stays on this computer's
@@ -33,6 +33,8 @@ Check:
 - memo_line: the handwritten memo, as written. Empty if blank.
 Leave out bank routing and account numbers. Ignore watermarks such as SAMPLE.
 
+Back of the check: nothing to copy, but add a flag if the endorsement area is blank (no deposit stamp or signature), endorsed to someone other than the food bank, or the photo shows a different check from the front.
+
 Reply slip (only when a slip photo is given; otherwise reply_slip_present is "no" and the other slip fields are empty):
 - reply_slip_appeal_code: the appeal code.
 - reply_slip_id_printed: the donor ID printed on the slip, if any.
@@ -42,10 +44,12 @@ Reply slip (only when a slip photo is given; otherwise reply_slip_present is "no
 unsure: every field that was hard to read or partly guessed.
 flags: short plain sentences on anything a person should check, for example the box and the words disagree, the payee isn't the food bank, there's no signature, or the date is far from the deposit. Empty if nothing.`
 
-export async function readCheck(client: Anthropic, check: ImageIn, slip?: ImageIn) {
+export async function readCheck(client: Anthropic, check: ImageIn, back: ImageIn, slip?: ImageIn) {
   const content: Anthropic.Beta.BetaContentBlockParam[] = [
-    { type: 'text', text: 'Photo of the check:' },
+    { type: 'text', text: 'Photo of the front of the check:' },
     { type: 'image', source: { type: 'base64', ...check } },
+    { type: 'text', text: 'Photo of the back of the check:' },
+    { type: 'image', source: { type: 'base64', ...back } },
   ]
   if (slip) content.push({ type: 'text', text: 'Photo of the reply slip:' }, { type: 'image', source: { type: 'base64', ...slip } })
   else content.push({ type: 'text', text: 'No reply slip came with this check.' })
@@ -79,7 +83,7 @@ class HttpError extends Error {
   }
 }
 
-const MAX_BODY = 25 * 1024 * 1024 // two phone photos, already shrunk by the scan page
+const MAX_BODY = 25 * 1024 * 1024 // three phone photos, already shrunk by the scan page
 
 async function readJson(req: IncomingMessage) {
   const chunks: Buffer[] = []
@@ -124,17 +128,17 @@ async function handle(req: IncomingMessage, res: ServerResponse, name: string, f
 }
 
 async function readEndpoint(body: unknown, client: Anthropic) {
-  const { check, slip } = (body ?? {}) as { check?: unknown; slip?: unknown }
-  return readCheck(client, parseDataUrl(check), slip ? parseDataUrl(slip) : undefined)
+  const { check, back, slip } = (body ?? {}) as { check?: unknown; back?: unknown; slip?: unknown }
+  return readCheck(client, parseDataUrl(check), parseDataUrl(back), slip ? parseDataUrl(slip) : undefined)
 }
 
 async function saveEndpoint(body: unknown, paths: Paths) {
   const parsed = SaveRequest.safeParse(body)
   if (!parsed.success) throw new HttpError(400, parsed.error.issues.map((i) => i.message).join(' '))
-  const check = parseDataUrl(parsed.data.check)
-  const slip = parsed.data.slip ? parseDataUrl(parsed.data.slip) : null
-  if (check.media_type !== 'image/jpeg' || (slip && slip.media_type !== 'image/jpeg')) throw new HttpError(400, 'Save photos as JPEG.')
-  return saveScan(paths, parsed.data, Buffer.from(check.data, 'base64'), slip && Buffer.from(slip.data, 'base64'))
+  const photos = [parsed.data.check, parsed.data.back, parsed.data.slip].map((u) => (u ? parseDataUrl(u) : null))
+  if (photos.some((p) => p && p.media_type !== 'image/jpeg')) throw new HttpError(400, 'Save photos as JPEG.')
+  const [check, back, slip] = photos.map((p) => p && Buffer.from(p.data, 'base64'))
+  return saveScan(paths, parsed.data, check!, back!, slip)
 }
 
 export function checkReaderPlugin(): Plugin {

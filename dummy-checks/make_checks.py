@@ -174,6 +174,52 @@ def draw_check(row, town, rng):
     return finish(img, rng)
 
 
+def draw_back(sid):
+    """Back of the check: endorsement area on the left, bank-use area and security notice on the right.
+    Most carry the food bank's deposit stamp; some arrive unendorsed."""
+    front = random.Random(sid).choice(PAPERS)  # same paper as the front (its first rng draw)
+    rng = random.Random(sid + "-back")  # own rng, so fronts and slips render as before
+    W, H = int(6 * DPI), int(2.75 * DPI)
+    img, d = paper(W, H, rng, front)
+    dark, small = (35, 45, 60), font("arial.ttf", 15)
+    d.rounded_rectangle((10, 10, W - 11, H - 11), 14, outline=(90, 110, 130), width=3)
+
+    # endorsement area: left 1.5 inches
+    ex = int(1.5 * DPI)
+    d.rectangle((24, 24, ex, H - 24), fill=(255, 255, 255, 120))
+    d.text((40, 36), "ENDORSE HERE", font=font("arialbd.ttf", 22), fill=dark)
+    for yy in (110, 170, 230):
+        d.line((40, yy, ex - 16, yy), fill=dark, width=2)
+    d.line((24, 300, ex, 300), fill=dark, width=3)
+    d.text((40, 308), "DO NOT WRITE, STAMP OR SIGN BELOW THIS LINE", font=font("arialbd.ttf", 11), fill=dark)
+    d.text((40, 326), "RESERVED FOR FINANCIAL INSTITUTION USE *", font=font("arial.ttf", 11), fill=dark)
+
+    if rng.random() < 0.8:  # deposit stamp, slightly crooked, uneven ink
+        stamp = Image.new("RGBA", (ex - 40, 190), (0, 0, 0, 0))
+        s = ImageDraw.Draw(stamp)
+        ink = rng.choice([(90, 40, 140), (25, 60, 150), (160, 30, 40)]) + (rng.randint(170, 220),)
+        s.rectangle((2, 2, ex - 43, 187), outline=ink, width=3)
+        for i, (text, f) in enumerate([("FOR DEPOSIT ONLY", font("arialbd.ttf", 26)),
+                                       ("MONTGOMERY COUNTY", font("arialbd.ttf", 22)),
+                                       ("FOOD BANK", font("arialbd.ttf", 22)),
+                                       ("SAMPLE ACCOUNT · TESTING", font("arial.ttf", 16))]):
+            s.text(((ex - 40) // 2, 30 + i * 42), text, font=f, fill=ink, anchor="mm")
+        stamp = stamp.rotate(rng.uniform(-6, 6), resample=Image.BICUBIC, expand=True)
+        img.alpha_composite(stamp, (rng.randint(24, 40), rng.randint(60, 100)))
+
+    # right side: security notice
+    x0 = ex + 60
+    d.rectangle((x0, 60, W - 60, 230), outline=dark, width=2)
+    d.text((x0 + 20, 75), "SECURITY FEATURES INCLUDED", font=font("arialbd.ttf", 22), fill=dark)
+    for i, line in enumerate(["This sample check has a colored background pattern, a SAMPLE mark",
+                              "and a routing number that fails the bank checksum. It is invented",
+                              "test data and cannot be deposited."]):
+        d.text((x0 + 20, 115 + i * 30), line, font=font("arial.ttf", 19), fill=dark)
+    d.text((x0, H - 60), "* Federal Reserve Board of Governors Reg. CC (sample text for testing)", font=small,
+           fill=dark)
+    return finish(img, rng)
+
+
 def barcode_image(text):
     return Code128(text, writer=ImageWriter()).render(
         {"module_width": 0.33, "module_height": 12, "quiet_zone": 4, "dpi": DPI, "write_text": False})
@@ -246,6 +292,7 @@ def main(data_dir, out_dir):
         rng = random.Random(row["scan_id"])  # same look every run
         sid = row["scan_id"]
         draw_check(row, towns.get(row["payer_zip"], "Conroe"), rng).save(out / f"{sid}-check.jpg", quality=82, optimize=True)
+        draw_back(sid).save(out / f"{sid}-back.jpg", quality=82, optimize=True)
         if row["reply_slip_present"] == "yes":
             draw_slip(row, rng).save(out / f"{sid}-slip.jpg", quality=82, optimize=True)
     print(f"wrote {len(rows)} checks to {out}")
