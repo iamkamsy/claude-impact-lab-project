@@ -8,6 +8,9 @@ Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed 
 
 **Demo video (63 s):** [watch on Google Drive](https://drive.google.com/file/d/1ODgzDGPouFQhfs6WAE-jVIbW_R4ddOO0/view?usp=drive_link) (copy in the repo: [docs/demo/mcfb_camera_demo.mp4](docs/demo/mcfb_camera_demo.mp4)) · one dummy check photographed on a phone, read by Claude, matched to the right donor and approved. Subtitles and narration are next to it. Recorded on the local app with invented sample data; the voice is generated.
 
+**LinkedIn:**
+www.linkedin.com/in/adairrivera
+
 **Camera scanning** runs locally (see *How to try it*): that version starts empty, and we scan the printed dummy checks live.
 
 ## In one line
