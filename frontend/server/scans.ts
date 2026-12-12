@@ -4,7 +4,7 @@
  *
  *   scans/scans.json                   every saved scan (the record)
  *   scans/scanned_checks.csv           the same rows in p4b_check_scans.csv columns, for the matcher
- *   scans/images/SCAN-xxxx-check.jpg, SCAN-xxxx-slip.jpg
+ *   scans/images/SCAN-xxxx-check.jpg, SCAN-xxxx-back.jpg, SCAN-xxxx-slip.jpg
  *   scans/review/checks_review.json    the matcher's output, which the review screen shows
  *
  * Delete scans/ to start again from SCAN-0001.
@@ -27,13 +27,14 @@ type ReviewCheck = { scan_id: string; lane: string; claude: unknown }
 
 const run = promisify(execFile)
 const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3')
-const IMAGE_NAME = /^SCAN-\d{4,}-(check|slip)\.jpg$/
+const IMAGE_NAME = /^SCAN-\d{4,}-(check|back|slip)\.jpg$/
 
 export const SaveRequest = z.object({
   deposit_batch: z.string().regex(/^[A-Za-z0-9_-]{1,30}$/, 'Batch names use letters, numbers, - and _ only.'),
   deposit_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Deposit date must be YYYY-MM-DD.'),
   fields: ScanFields.omit({ unsure: true, flags: true }),
   check: z.string(),
+  back: z.string({ error: 'Add a photo of the back of the check.' }),
   slip: z.string().nullish(),
 })
 
@@ -52,13 +53,13 @@ const reviewPath = (p: Paths) => path.join(p.root, 'scans', 'review', 'checks_re
 
 // One save at a time, so two quick saves can't take the same SCAN number.
 let queue: Promise<unknown> = Promise.resolve()
-export function saveScan(p: Paths, req: z.infer<typeof SaveRequest>, check: Buffer, slip: Buffer | null) {
-  const job = queue.then(() => save(p, req, check, slip))
+export function saveScan(p: Paths, req: z.infer<typeof SaveRequest>, check: Buffer, back: Buffer, slip: Buffer | null) {
+  const job = queue.then(() => save(p, req, check, back, slip))
   queue = job.catch(() => {})
   return job
 }
 
-async function save(p: Paths, req: z.infer<typeof SaveRequest>, check: Buffer, slip: Buffer | null) {
+async function save(p: Paths, req: z.infer<typeof SaveRequest>, check: Buffer, back: Buffer, slip: Buffer | null) {
   const dir = path.join(p.root, 'scans')
   const images = path.join(dir, 'images')
   const storeFile = path.join(dir, 'scans.json')
@@ -73,6 +74,7 @@ async function save(p: Paths, req: z.infer<typeof SaveRequest>, check: Buffer, s
   const scan_id = `SCAN-${String(last + 1).padStart(4, '0')}`
 
   await fs.writeFile(path.join(images, `${scan_id}-check.jpg`), check)
+  await fs.writeFile(path.join(images, `${scan_id}-back.jpg`), back)
   if (slip) await fs.writeFile(path.join(images, `${scan_id}-slip.jpg`), slip)
   const row = { scan_id, deposit_batch: req.deposit_batch, deposit_date: req.deposit_date } as Row
   for (const f of FIELDS) row[f] = req.fields[f]

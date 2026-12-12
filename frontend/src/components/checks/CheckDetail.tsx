@@ -37,10 +37,10 @@ function Field({ label, children, warn }: { label: string; children: ReactNode; 
   )
 }
 
-/** The scanned check and reply slip, from /check-images. A photo that isn't there is left out. */
+/** The scanned check (front and back) and reply slip, from /check-images. A photo that isn't there is left out. */
 function CheckPhotos({ id, slip }: { id: string; slip: boolean }) {
   const [missing, setMissing] = useState<string[]>([])
-  const shots = [{ kind: 'check', label: 'Check' }, ...(slip ? [{ kind: 'slip', label: 'Reply slip' }] : [])].filter((s) => !missing.includes(s.kind))
+  const shots = [{ kind: 'check', label: 'Check' }, { kind: 'back', label: 'Back of check' }, ...(slip ? [{ kind: 'slip', label: 'Reply slip' }] : [])].filter((s) => !missing.includes(s.kind))
   if (!shots.length) return null
   return (
     <div className={cn('grid gap-2', shots.length > 1 && 'sm:grid-cols-2')}>

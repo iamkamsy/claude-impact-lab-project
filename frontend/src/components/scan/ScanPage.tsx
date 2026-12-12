@@ -83,6 +83,7 @@ export function ScanPage({ batches, onSaved }: { batches: Batch[]; onSaved: () =
   const [choice, setChoice] = useState(() => localStorage.getItem(CHOICE_KEY) ?? NEW)
   const [newBatch, setNewBatch] = useState(() => ({ id: '', date: today() }))
   const [check, setCheck] = useState<string | null>(null)
+  const [back, setBack] = useState<string | null>(null)
   const [slip, setSlip] = useState<string | null>(null)
   const [noSlip, setNoSlip] = useState(false)
   const [busy, setBusy] = useState<'reading' | 'saving' | null>(null)
@@ -104,13 +105,13 @@ export function ScanPage({ batches, onSaved }: { batches: Batch[]; onSaved: () =
   }
 
   const reset = () => {
-    setCheck(null); setSlip(null); setNoSlip(false); setFields(null); setError(''); setAmountOk(false)
+    setCheck(null); setBack(null); setSlip(null); setNoSlip(false); setFields(null); setError(''); setAmountOk(false)
   }
 
   async function read() {
     setBusy('reading'); setError(''); setFields(null); setAmountOk(false)
     try {
-      const r = await post<{ fields: ScanFields }>('/api/read-check', { check, slip: noSlip ? null : slip })
+      const r = await post<{ fields: ScanFields }>('/api/read-check', { check, back, slip: noSlip ? null : slip })
       setFields(r.fields)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
@@ -120,11 +121,11 @@ export function ScanPage({ batches, onSaved }: { batches: Batch[]; onSaved: () =
   }
 
   async function save() {
-    if (!fields || !check) return
+    if (!fields || !check || !back) return
     setBusy('saving'); setError('')
     try {
       const r = await post<{ scan_id: string; lane: string | null; warning: string | null }>('/api/scans', {
-        deposit_batch: deposit.id, deposit_date: deposit.date, fields, check, slip: noSlip ? null : slip,
+        deposit_batch: deposit.id, deposit_date: deposit.date, fields, check, back, slip: noSlip ? null : slip,
       })
       setSaved((s) => [{ scan_id: r.scan_id, batch: deposit.id, check_number: fields.check_number, amount: fields.amount_written, lane: r.lane }, ...s])
       if (r.warning) toast.warning(r.warning)
@@ -142,14 +143,14 @@ export function ScanPage({ batches, onSaved }: { batches: Batch[]; onSaved: () =
 
   const set = (f: Field, v: string) => setFields((x) => (x ? { ...x, [f]: v } : x))
   const disagree = fields && Number(fields.amount_numeric) !== Number(fields.amount_written)
-  const ready = check && (slip || noSlip)
+  const ready = check && back && (slip || noSlip)
 
   return (
     <div className="mx-auto flex min-h-svh max-w-3xl flex-col gap-6 p-4 sm:p-6">
       <header className="flex flex-wrap items-center gap-3">
         <div className="mr-auto">
           <h1 className="text-lg font-semibold">Scan checks</h1>
-          <p className="text-xs text-muted-foreground">Photograph each check and its reply slip. Claude reads the fields; you confirm them.</p>
+          <p className="text-xs text-muted-foreground">Photograph each check, front and back, and its reply slip. Claude reads the fields; you confirm them.</p>
         </div>
         <Button asChild variant="outline" className="h-10">
           <a href="#"><ArrowLeftIcon /> Back to review</a>
@@ -184,10 +185,11 @@ export function ScanPage({ batches, onSaved }: { batches: Batch[]; onSaved: () =
       <section aria-labelledby="photos-h" className="flex flex-col gap-4 rounded-xl border p-4">
         <h2 id="photos-h" className="font-medium">Next check, into batch {deposit.id}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          <PhotoPicker label="1. The check" photo={check} onPhoto={(u) => { setCheck(u); setFields(null) }} />
+          <PhotoPicker label="1. Front of the check" photo={check} onPhoto={(u) => { setCheck(u); setFields(null) }} />
+          <PhotoPicker label="2. Back of the check" photo={back} onPhoto={(u) => { setBack(u); setFields(null) }} />
           <div className="flex flex-col gap-2">
-            {!noSlip && <PhotoPicker label="2. The reply slip" photo={slip} onPhoto={(u) => { setSlip(u); setFields(null) }} />}
-            {noSlip && <p className="text-sm font-medium">2. No reply slip</p>}
+            {!noSlip && <PhotoPicker label="3. The reply slip" photo={slip} onPhoto={(u) => { setSlip(u); setFields(null) }} />}
+            {noSlip && <p className="text-sm font-medium">3. No reply slip</p>}
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" className="size-4" checked={noSlip}
                 onChange={(e) => { setNoSlip(e.target.checked); setSlip(null); setFields(null) }} />
