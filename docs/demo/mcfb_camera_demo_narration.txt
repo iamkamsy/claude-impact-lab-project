@@ -1,0 +1,8 @@
+Problem 4, Track B: mailed checks for the Montgomery County Food Bank.
+In December, the Development Coordinator matches dozens of mailed checks a day to donors by hand, and types each one into Raiser's Edge.
+Now they pick up a phone, and photograph the front of the check, the back, and the reply slip.
+Claude reads the fields from the photos: the check number, the date, both amounts, the appeal code, and the donor ID on the slip.
+A person confirms what Claude read, ticks that the amount matches the paper check, and saves it to the deposit batch.
+Back on the review screen, the check is matched to a donor ID on the coordinator's own computer, and lands in its lane, with the evidence in plain words.
+These are invented sample checks. In the double-check that follows, Claude sees donor IDs and yes or no facts, never the donor file, and a person approves every match.
+Next: a pilot on one real deposit. For the coordinator, December goes from typing every check by hand, to a photo and a click.
