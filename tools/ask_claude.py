@@ -1,5 +1,10 @@
 """Ask Claude to review each check, sending IDs and scores only. Never a name.
 
+Standalone, standard-library version. The pipeline (tools/run_all.py) runs
+tools/claude_review.py, which imports this file's allowlist (PACKET_KEYS,
+CANDIDATE_KEYS) and tamper-evident log (log_sent), so both scripts share them.
+Use this one for --dry-run, --verify-log, or a machine without the anthropic package.
+
 Reads frontend/public/data/checks_review.json (written by make_mock_data.py),
 sends each check's `claude_packet` to Claude, and writes Claude's answer into
 the check's `claude` field: {confidence, reason, note_actions, model}.
