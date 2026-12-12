@@ -2,7 +2,7 @@
 
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
-**Live demo:** _[add the hosted link]_ · Sample data only: every donor and check is invented.
+**Live demo:** https://mcfb-mailed-checks.netlify.app · Sample data only: every donor and check is invented.
 
 ## In one line
 
