@@ -4,7 +4,7 @@
 
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
-**Live demo:** https://donor-check-matchmaker.lovable.app · the review screen with the 120 sample checks already loaded. Every donor and check is invented.
+**Live demo:** [https://donor-check-matchmaker.lovable.app](https://claude-impact-lab-project.vercel.app/) · the review screen with the 120 sample checks already loaded. Every donor and check is invented.
 
 **Demo video (63 s):** [watch on Google Drive](https://drive.google.com/file/d/1ODgzDGPouFQhfs6WAE-jVIbW_R4ddOO0/view?usp=drive_link) (copy in the repo: [docs/demo/mcfb_camera_demo.mp4](docs/demo/mcfb_camera_demo.mp4)) · one dummy check photographed on a phone, read by Claude, matched to the right donor and approved. Subtitles and narration are next to it. Recorded on the local app with invented sample data; the voice is generated.
 
