@@ -29,7 +29,8 @@ def score(data_dir):
     appeal = amount = 0
     for c in checks:
         k = key[c["scan_id"]]
-        proposed = (c.get("match") or {}).get("constituent_id", "")
+        # No match proposed is right when the answer key says it's a first-time donor.
+        proposed = (c.get("match") or {}).get("constituent_id") or "NEW"
         total[c["lane"]] += 1
         right[c["lane"]] += proposed == k["true_constituent_id"]
         appeal += (c.get("appeal_code") or "") == (k["appeal_code"] or "")
