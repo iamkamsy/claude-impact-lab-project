@@ -37,10 +37,11 @@ git clone https://github.com/Houston-Claude-Community/impact-labs-december-2026 
 
 # 2. Optional: rebuild the data. The JSON is already committed, so the screen works without this.
 #    Note: --no-claude rewrites the file without Claude's reviews. Use the full run to keep them.
-pip install anthropic pydantic                                            # only for the Claude step
-set -a; . ./.env; set +a                                                  # if your ANTHROPIC_API_KEY is in a git-ignored .env
-python3 tools/run_all.py ../impact-labs-december-2026/data               # match + Claude review + score
-python3 tools/run_all.py ../impact-labs-december-2026/data --no-claude   # match + score only
+python3 -m venv .venv                                                     # a private Python for this project (git-ignored)
+.venv/bin/pip install anthropic pydantic                                  # only needed for the Claude step
+[ -f .env ] && set -a && . ./.env && set +a                               # loads ANTHROPIC_API_KEY from a git-ignored .env, if you made one
+.venv/bin/python tools/run_all.py ../impact-labs-december-2026/data               # match + Claude review + score
+.venv/bin/python tools/run_all.py ../impact-labs-december-2026/data --no-claude   # match + score only
 
 # 3. Start the screen
 cd frontend
@@ -86,6 +87,8 @@ Scored against the Impact Lab's answer key for all 120 sample checks, after the 
 - Claude can only make a check more cautious. It moved a few correct checks to a stricter lane, and none the other way.
 - The amount and appeal were right on all 120.
 - The first version scored 91/120 because it matched first-time donors to lookalikes. The fix was the general "same words" rule above, not a fit to the answer key.
+
+Claude's lane choices vary a little between runs (a fresh-clone run gave Check quickly 51 and Needs a person 38). The 105 right and 0 wrong outside *Needs a person* held on every run.
 
 Re-run: `python3 tools/score.py ../impact-labs-december-2026/data`. The answer key isn't in this repo.
 

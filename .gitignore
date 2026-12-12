@@ -2,6 +2,7 @@
 node_modules/
 dist/
 __pycache__/
+.venv/
 *.pyc
 
 # Secrets: never commit API keys
