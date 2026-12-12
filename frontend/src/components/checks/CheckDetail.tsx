@@ -207,7 +207,8 @@ export function CheckDetail({
           </Button>
         </div>
       ) : (
-        <div className="space-y-2">
+        // A fragment, not a wrapper: a sticky bar only pins within its parent, so its parent must be the whole panel.
+        <>
           <Textarea placeholder="Note for the record (optional)" value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
           {/* Pinned to the bottom of the screen so the actions are always in reach on a phone. */}
           <div className="sticky bottom-0 -mx-3 flex gap-2 border-t bg-background/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
@@ -221,7 +222,7 @@ export function CheckDetail({
               <SkipForwardIcon /> Skip {shortcuts && <kbd className="text-xs text-muted-foreground">S</kbd>}
             </Button>
           </div>
-        </div>
+        </>
       )}
     </div>
   )
