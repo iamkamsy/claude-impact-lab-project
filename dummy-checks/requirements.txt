@@ -1,0 +1,2 @@
+Pillow>=10.1
+python-barcode>=0.15

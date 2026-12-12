@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { AlertTriangleIcon, CheckIcon, CircleCheckIcon, CircleXIcon, ListTodoIcon, SkipForwardIcon, Undo2Icon, UserPlusIcon } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { AlertTriangleIcon, CheckIcon, CircleCheckIcon, CircleXIcon, ListTodoIcon, SkipForwardIcon, SquareIcon, Undo2Icon, UserPlusIcon, Volume2Icon } from 'lucide-react'
 import { ClaudePacket } from './ClaudePacket'
 import { ConfidenceBadge } from './ConfidenceBadge'
 import { Badge } from '@/components/ui/badge'
@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
 import { money } from '@/lib/data'
+import { isTypingTarget } from '@/lib/settings'
 import type { Check, Decision, DecisionKind, MatchMethod } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -42,19 +43,42 @@ export function CheckDetail({
   showNames,
   onDecide,
   onUndo,
+  shortcuts,
+  canRead,
+  speaking,
+  onRead,
+  onStopReading,
+  takeFocusRef,
 }: {
   check: Check
   decision?: Decision
   showNames: boolean
   onDecide: (kind: DecisionKind, constituentId: string | null, note: string) => void
   onUndo: () => void
+  shortcuts: boolean
+  canRead: boolean
+  speaking: boolean
+  onRead: () => void
+  onStopReading: () => void
+  takeFocusRef: RefObject<boolean>
 }) {
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  // After a decision, focus lands on this check's heading instead of being lost.
+  useEffect(() => {
+    // A new check starts at the top, not wherever the last one was scrolled to.
+    headingRef.current?.scrollIntoView({ block: 'nearest' })
+    if (takeFocusRef.current) {
+      takeFocusRef.current = false
+      headingRef.current?.focus()
+    }
+  }, [takeFocusRef])
+
   const [note, setNote] = useState(decision?.note ?? '')
   // Keyboard: A approve, N new donor, S skip, U undo. Ignored while typing.
   useEffect(() => {
+    if (!shortcuts) return
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement
-      if (e.ctrlKey || e.metaKey || e.altKey || t.closest('input, textarea, select, [contenteditable]')) return
+      if (isTypingTarget(e)) return
       const k = e.key.toLowerCase()
       if (decision) {
         if (k === 'u') onUndo()
@@ -66,24 +90,30 @@ export function CheckDetail({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [c, decision, note, onDecide, onUndo])
+  }, [c, decision, note, onDecide, onUndo, shortcuts])
 
   const amountsDisagree = c.amount_numeric != null && c.amount_written != null && c.amount_numeric !== c.amount_written
 
   return (
-    <div className="space-y-4 p-4">
+    <div className="space-y-4 p-3 sm:p-4">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h2 className="font-mono text-lg font-semibold">{c.scan_id}</h2>
+        <h2 ref={headingRef} tabIndex={-1} className="font-mono text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring">{c.scan_id}</h2>
         <span className="text-2xl font-semibold tabular-nums">{money(c.amount_to_record)}</span>
         <ConfidenceBadge value={c.claude?.confidence ?? c.confidence} />
         <span className="text-sm text-muted-foreground">
           Batch {c.batch} · check #{c.check_number} dated {c.check_date}
         </span>
+        {canRead && (
+          <Button size="sm" variant="outline" className="ml-auto h-9 sm:h-7" onClick={speaking ? onStopReading : onRead}>
+            {speaking ? <SquareIcon /> : <Volume2Icon />} {speaking ? 'Stop' : 'Read aloud'}
+            {shortcuts && !speaking && <kbd className="text-xs text-muted-foreground">R</kbd>}
+          </Button>
+        )}
       </div>
 
       <dl className="grid grid-cols-2 gap-3 rounded-lg border p-3 sm:grid-cols-3">
-        <Field label="Amount in numbers" warn={amountsDisagree}>{money(c.amount_numeric)}</Field>
-        <Field label="Amount in words" warn={amountsDisagree}>{money(c.amount_written)}</Field>
+        <Field label="Amount in numbers" warn={amountsDisagree}>{money(c.amount_numeric)}{amountsDisagree && ' (doesn’t match)'}</Field>
+        <Field label="Amount in words" warn={amountsDisagree}>{money(c.amount_written)}{amountsDisagree && ' (record this one)'}</Field>
         <Field label="Appeal">{c.appeal_code ? `${c.appeal_code} · ${c.appeal_name ?? ''}` : 'No reply slip code'}</Field>
         <Field label="Name printed on check">{showNames ? c.payer_name_printed : <Hidden />}</Field>
         <Field label="Payer ZIP">{c.payer_zip}</Field>
@@ -119,7 +149,7 @@ export function CheckDetail({
           </div>
         </section>
       ) : (
-        <p className="rounded-lg border border-dashed p-3 text-sm">No donor in the file looks like this payer.</p>
+        <p className="rounded-lg border border-dashed p-3 text-sm">No close match in the donor file. This may be a first-time donor: use <span className="font-medium">New donor</span>, or pick one of the closest names below if it's the same person.</p>
       )}
 
       {c.reasons.length > 0 && (
@@ -133,13 +163,13 @@ export function CheckDetail({
 
       {c.alternatives.length > 0 && (
         <section className="space-y-1.5">
-          <h3 className="text-sm font-medium">Other donors who look similar</h3>
+          <h3 className="text-sm font-medium">{c.match ? 'Other donors who look similar' : 'Closest names in the donor file'}</h3>
           {c.alternatives.map((a) => (
-            <div key={a.constituent_id} className="flex items-center gap-3 rounded-lg border px-3 py-1.5 text-sm">
+            <div key={a.constituent_id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border px-3 py-1.5 text-sm">
               <span className="font-mono">{a.constituent_id}</span>
               <span>{showNames ? a.display_name : <Hidden />}</span>
               <span className="text-muted-foreground">ZIP {a.zip}</span>
-              <Button size="xs" variant="outline" className="ml-auto" disabled={!!decision} onClick={() => onDecide('approved', a.constituent_id, note)}>
+              <Button size="xs" variant="outline" className="ml-auto h-9 px-3 sm:h-6 sm:px-2" disabled={!!decision} onClick={() => onDecide('approved', a.constituent_id, note)}>
                 Use this donor
               </Button>
             </div>
@@ -172,22 +202,23 @@ export function CheckDetail({
             {decision.constituent_id && <> as <span className="font-mono">{decision.constituent_id}</span></>}
             {decision.note && <> · “{decision.note}”</>}
           </span>
-          <Button size="sm" variant="ghost" className="ml-auto" onClick={onUndo}>
-            <Undo2Icon /> Undo <kbd className="text-xs text-muted-foreground">U</kbd>
+          <Button size="sm" variant="ghost" className="ml-auto h-10 sm:h-7" onClick={onUndo}>
+            <Undo2Icon /> Undo {shortcuts && <kbd className="text-xs text-muted-foreground">U</kbd>}
           </Button>
         </div>
       ) : (
         <div className="space-y-2">
           <Textarea placeholder="Note for the record (optional)" value={note} onChange={(e) => setNote(e.target.value)} rows={2} />
-          <div className="flex flex-wrap gap-2">
-            <Button disabled={!c.match} onClick={() => onDecide('approved', c.match?.constituent_id ?? null, note)}>
-              <CheckIcon /> Approve {c.match?.constituent_id} <kbd className="text-xs opacity-60">A</kbd>
+          {/* Pinned to the bottom of the screen so the actions are always in reach on a phone. */}
+          <div className="sticky bottom-0 -mx-3 flex gap-2 border-t bg-background/95 px-3 py-2 backdrop-blur sm:-mx-4 sm:px-4 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+            <Button className="h-11 flex-1 lg:h-8 lg:flex-none" disabled={!c.match} onClick={() => onDecide('approved', c.match?.constituent_id ?? null, note)}>
+              <CheckIcon /> Approve {c.match?.constituent_id} {shortcuts && <kbd className="text-xs opacity-60">A</kbd>}
             </Button>
-            <Button variant="outline" onClick={() => onDecide('new_donor', null, note)}>
-              <UserPlusIcon /> New donor <kbd className="text-xs text-muted-foreground">N</kbd>
+            <Button variant="outline" className="h-11 lg:h-8" onClick={() => onDecide('new_donor', null, note)}>
+              <UserPlusIcon /> New donor {shortcuts && <kbd className="text-xs text-muted-foreground">N</kbd>}
             </Button>
-            <Button variant="ghost" onClick={() => onDecide('skipped', null, note)}>
-              <SkipForwardIcon /> Skip <kbd className="text-xs text-muted-foreground">S</kbd>
+            <Button variant="ghost" className="h-11 lg:h-8" onClick={() => onDecide('skipped', null, note)}>
+              <SkipForwardIcon /> Skip {shortcuts && <kbd className="text-xs text-muted-foreground">S</kbd>}
             </Button>
           </div>
         </div>
