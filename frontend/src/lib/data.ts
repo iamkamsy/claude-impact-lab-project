@@ -3,18 +3,20 @@ import type { Check, ChecksReview, Decision } from './types'
 
 type Loaded = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: ChecksReview }
 
-export function useChecks(): Loaded {
+/** The review data, plus reload() to fetch it again (after a scan is saved and matched). */
+export function useChecks(): [Loaded, () => void] {
   const [state, setState] = useState<Loaded>({ status: 'loading' })
+  const [version, setVersion] = useState(0)
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/checks_review.json`)
+    fetch(`${import.meta.env.BASE_URL}data/checks_review.json`, { cache: 'no-store' })
       .then((r) => {
         if (!r.ok) throw new Error(`Couldn't load checks_review.json (${r.status}). Run tools/make_mock_data.py first.`)
         return r.json() as Promise<ChecksReview>
       })
       .then((data) => setState({ status: 'ready', data }))
       .catch((e: Error) => setState({ status: 'error', message: e.message }))
-  }, [])
-  return state
+  }, [version])
+  return [state, useCallback(() => setVersion((v) => v + 1), [])]
 }
 
 const STORE_KEY = 'mcfb-check-decisions-v1'

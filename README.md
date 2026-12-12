@@ -62,6 +62,24 @@ Options: `--lanes ready,check,person`, `--limit 5` for a quick test, `--model` (
 
 Claude Code sends a file's contents to the model when it reads it. `.claude/settings.json` runs `tools/hooks/guard_raw_files.py` before every read, search, edit or shell command, and blocks any that touch `p2_constituents.csv`, `p4b_check_scans.csv` or `checks_review.json` (it holds the names shown on staff screens). Running `tools/make_mock_data.py` or `tools/ask_claude.py` is allowed, because they read those files locally. Try it: ask Claude Code to open the donor file and watch it refuse.
 
+## Scanning checks with a phone
+
+**Scan checks** (top right, or `/#scan`):
+
+1. Pick the deposit batch, or **+ Add a new batch** (name defaults to the next `B<n>`, date to today).
+2. Photograph the check and its reply slip (or tick "No reply slip"). **Read with Claude** fills in every field.
+3. Fix anything highlighted, tick that you checked the amount, and **Save**. The check gets the next `SCAN-xxxx` number, the matcher runs, and it lands in its lane on the review screen with its photos.
+
+The review screen shows the check and slip photos for every check (the sample checks use `dummy-checks/images/`).
+
+- **Where scans go:** `scans/` at the repo root, gitignored because real scans hold names and check images. `scans.json` is the record, `scanned_checks.csv` has the `p4b_check_scans.csv` columns, `images/` holds the photos, and `review/checks_review.json` is what the review screen shows once anything is scanned. The committed sample file is never rewritten. Delete `scans/` to start over.
+- **Settings** (shell or `.env`): `ANTHROPIC_API_KEY` (or `ant auth login`); `MCFB_DATA_DIR`, the folder with the donor file (default `../impact-labs-december-2026/data`); `MCFB_SCANS_ONLY=1` to leave out the 120 sample checks and start from an empty list, numbered from `SCAN-0001`; `CLAUDE_MODEL` (default `claude-opus-5-5`). Restart `npm run dev` after changing them.
+- The key stays in the dev server process (`frontend/server/`), never in the browser.
+- On a phone: run `npm run dev -- --host`, then open the Network URL Vite prints, on the same Wi-Fi. The photo button opens the back camera.
+- To try it without a camera, choose images from `dummy-checks/images/`.
+
+This assumes, as agreed at the Impact Lab, that check images may go to Claude.
+
 ## Accessibility
 
 The **Settings** button (top right) holds the accessibility options. They're saved in the browser:
@@ -102,7 +120,7 @@ python tools/score_against_answer_key.py ../impact-labs-december-2026/data/answe
 - **Faked:** every donor and check is invented sample data from the Impact Lab. The check images in `dummy-checks/` are drawn from those fields for camera testing, never real checks.
 - **Real:** the matching rules, the name masking (every word that appears in a donor name or the payer line is replaced with `[NAME]`), the review flow and the CSV export.
 - **Built, tested against a local stand-in for the API:** the Claude call (`tools/ask_claude.py`). Run it with a real key to fill the `claude` field; the committed JSON still has it empty.
-- **Not built yet:** camera scanning (in progress).
+- **Real:** camera scanning (`/#scan`), tested end to end with the live API on dummy checks.
 - **Known limit:** a name in a handwritten note that is in neither the donor file nor the payer line would not be masked.
 
 ## Rules we built inside

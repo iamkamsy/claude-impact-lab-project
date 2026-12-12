@@ -6,6 +6,8 @@ the same JSON shape (see frontend/src/lib/types.ts) will work.
 
 Usage:
     python tools/make_mock_data.py <path to impact-labs repo>/data frontend/public/data
+        [--scans scans/scanned_checks.csv]   also match checks scanned in the app
+        [--only-scans]                       leave out the sample checks
 
 Standard library only. Never reads data/answer-keys/.
 """
@@ -397,8 +399,19 @@ CONFIDENCE = {"ready": "high", "check": "medium", "person": "low"}
 NAME_NEAR = 0.5  # similar enough to list as a near miss for a person to consider
 DEFAULT_APPEAL = "UNSOL"  # no appeal code on the slip: record as unsolicited / general
 
+def scanned_checks():
+    """The sample checks, plus any scanned in the app (--scans FILE). --only-scans leaves out the sample."""
+    out = [] if "--only-scans" in sys.argv else rows("p4b_check_scans.csv")
+    if "--scans" in sys.argv:
+        extra = Path(sys.argv[sys.argv.index("--scans") + 1])
+        if extra.exists():
+            with open(extra, newline="", encoding="utf-8-sig") as fh:
+                out += list(csv.DictReader(fh))
+    return out
+
+
 checks = []
-for s in rows("p4b_check_scans.csv"):
+for s in scanned_checks():
     reasons = []
     method, cid = "none", None
     bc = s["reply_slip_barcode"].strip("*")

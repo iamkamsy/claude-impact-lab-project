@@ -19,3 +19,6 @@ graphify-out/
 
 # Audit log of what was sent to Claude (local)
 tools/out/
+
+# Checks scanned in the app: real donor names and check images, never committed
+/scans/
