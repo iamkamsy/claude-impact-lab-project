@@ -12,10 +12,10 @@ function apiRoutes(): Plugin {
   return {
     name: 'api-routes',
     configResolved(config) {
-      const prefixes = ['ANTHROPIC_', 'CLAUDE_', 'SUPABASE_', 'MCFB_']
+      const prefixes = ['ANTHROPIC_', 'CLAUDE_', 'SUPABASE_']
       const fileEnv = { ...loadEnv(config.mode, path.resolve(config.root, '..'), prefixes), ...loadEnv(config.mode, config.root, prefixes) }
       for (const [k, v] of Object.entries(fileEnv)) process.env[k] ??= v
-      const missing = ['ANTHROPIC_API_KEY', 'SUPABASE_URL', 'SUPABASE_SECRET_KEY', 'MCFB_PASSCODE'].filter((k) => !process.env[k])
+      const missing = ['ANTHROPIC_API_KEY', 'SUPABASE_URL', 'SUPABASE_SECRET_KEY'].filter((k) => !process.env[k])
       if (missing.length) config.logger.warn(`  api: not set yet: ${missing.join(', ')} (see README, "How to try it")`)
     },
     configureServer(server) {

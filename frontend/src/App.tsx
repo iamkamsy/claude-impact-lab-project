@@ -1,4 +1,4 @@
-import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CameraIcon, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, FlaskConicalIcon, InfoIcon, ListChecksIcon, RotateCcwIcon, XIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { CheckDetail } from '@/components/checks/CheckDetail'
@@ -6,7 +6,6 @@ import { CheckList } from '@/components/checks/CheckList'
 import { ScanPage } from '@/components/scan/ScanPage'
 import { SettingsSheet } from '@/components/SettingsSheet'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Toaster } from '@/components/ui/sonner'
@@ -53,7 +52,6 @@ export default function App() {
   // On phones, toasts at the bottom would cover the action bar.
   const wide = useMediaQuery('(min-width: 640px)')
   const scanning = useHash() === '#scan'
-  if (loaded.status === 'locked') return <SignIn onDone={reload} />
   return (
     <>
       {scanning && <ScanPage batches={loaded.status === 'ready' ? loaded.data.batches : []} onSaved={reload} />}
@@ -63,40 +61,6 @@ export default function App() {
       {!scanning && loaded.status === 'ready' && <Review data={loaded.data} />}
       <Toaster position={wide ? 'bottom-right' : 'top-center'} theme={isDark ? 'dark' : 'light'} />
     </>
-  )
-}
-
-/** The staff passcode, asked once; the server then keeps the browser signed in for 30 days. */
-function SignIn({ onDone }: { onDone: () => void }) {
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
-  async function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const passcode = new FormData(e.currentTarget).get('passcode')
-    setBusy(true)
-    setError('')
-    try {
-      const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ passcode }) })
-      if (r.ok) return onDone()
-      setError((await r.json().catch(() => null))?.error ?? `Server error ${r.status}`)
-    } catch {
-      setError("Couldn't reach the server. Check the connection and try again.")
-    } finally {
-      setBusy(false)
-    }
-  }
-  return (
-    <main className="mx-auto flex h-svh max-w-sm flex-col justify-center gap-4 p-6">
-      <h1 className="text-lg font-semibold">Mailed checks review</h1>
-      <form onSubmit={submit} className="flex flex-col gap-3">
-        <Label htmlFor="passcode">Staff passcode</Label>
-        <input id="passcode" name="passcode" type="password" autoComplete="current-password" required autoFocus
-          aria-invalid={!!error} aria-describedby={error ? 'passcode-error' : undefined}
-          className="h-10 w-full rounded-lg border border-input bg-transparent px-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm dark:bg-input/30" />
-        {error && <p id="passcode-error" role="alert" className="text-sm text-destructive">{error}</p>}
-        <Button type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</Button>
-      </form>
-    </main>
   )
 }
 

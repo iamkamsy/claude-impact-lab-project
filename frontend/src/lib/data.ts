@@ -3,21 +3,20 @@ import type { Check, ChecksReview, Confidence, Decision, Lane } from './types'
 import { claudeAnswer } from './askClaude'
 import { buildXlsx } from './xlsx'
 
-type Loaded = { status: 'loading' } | { status: 'locked' } | { status: 'error'; message: string } | { status: 'ready'; data: ChecksReview }
+type Loaded = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: ChecksReview }
 
-/** The review data, plus reload() to fetch it again (after a scan is saved, or after signing in). */
+/** The review data, plus reload() to fetch it again after a scan is saved. */
 export function useChecks(): [Loaded, () => void] {
   const [state, setState] = useState<Loaded>({ status: 'loading' })
   const [version, setVersion] = useState(0)
   useEffect(() => {
     fetch('/api/review', { cache: 'no-store' })
       .then(async (r) => {
-        if (r.status === 401) return null
         const body = await r.json().catch(() => ({ error: `Server error ${r.status}` }))
         if (!r.ok) throw new Error(`Couldn't load the checks: ${body.error ?? r.status}`)
         return body as ChecksReview
       })
-      .then((data) => setState(data ? { status: 'ready', data } : { status: 'locked' }))
+      .then((data) => setState({ status: 'ready', data }))
       .catch((e: Error) => setState({ status: 'error', message: e.message }))
   }, [version])
   return [state, useCallback(() => setVersion((v) => v + 1), [])]
