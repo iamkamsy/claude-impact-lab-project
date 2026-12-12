@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { Check, ChecksReview, Confidence, Decision, Lane } from './types'
+import { claudeAnswer } from './askClaude'
 import { buildXlsx } from './xlsx'
 
 type Loaded = { status: 'loading' } | { status: 'error'; message: string } | { status: 'ready'; data: ChecksReview }
@@ -99,7 +100,7 @@ function approvedTable(checks: Check[], decisions: Record<string, Decision>) {
       const d = decisions[c.scan_id]
       return [
         c.scan_id, c.batch, c.deposit_date, c.check_number, c.check_date, c.amount_to_record?.toFixed(2), 'Check', c.appeal_code,
-        d.constituent_id, c.method, matchConfidence(c), c.claude?.confidence ?? '', d.constituent_id !== c.match?.constituent_id ? 'yes' : 'no',
+        d.constituent_id, c.method, matchConfidence(c), claudeAnswer(c)?.confidence ?? '', d.constituent_id !== c.match?.constituent_id ? 'yes' : 'no',
         c.notes.map((n) => n.label).join('; '), d.note, d.decided_at,
       ]
     })
