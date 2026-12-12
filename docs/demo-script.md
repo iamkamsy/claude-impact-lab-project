@@ -5,7 +5,7 @@ For whoever records the video and fills in the form. Uses the organizers' shape 
 ## Before recording
 
 - Open the app (hosted link or `npm run dev`). In Settings, choose **Reset to defaults**, and clear old decisions with a fresh browser profile or a private window.
-- Pick batch **B1**. Leave **Show names off** (it proves the point).
+- Pick batch **B1**. Names show by default. At the "What Claude sees" step, point out that the names on screen are **not** in what Claude sees.
 - Keep the answer-key table from the README ready to show, or just say the number.
 
 ## Script
