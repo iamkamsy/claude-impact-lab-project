@@ -36,6 +36,32 @@ Open the URL Vite prints. Keys: `J`/`K` move through the list, `A` approve, `N` 
 
 `frontend/src/lib/types.ts` is the contract. Anything that writes `frontend/public/data/checks_review.json` in that shape works. `tools/make_mock_data.py` is the reference implementation, standard library only. Fill `claude` on each check with `{confidence, reason, note_actions, model}` once Claude is asked, and the screen shows it.
 
+## Asking Claude, with no names leaving the computer
+
+`tools/ask_claude.py` fills the `claude` field on each check (`{confidence, reason, note_actions, model}`) so the review screen shows Claude's read. Three layers run before anything is sent:
+
+1. **Allowlist:** a packet may carry only the fields in `ClaudePacket` (see `types.ts`). An extra field, such as a name, blocks the send.
+2. **Name scan:** every word in the packet is checked against every word in every donor name and printed payer name. One hit blocks that check; it is listed and left for a person.
+3. **Audit log:** each packet sent is fingerprinted into `tools/out/claude_sent_log.jsonl`, chained to the line before it. `--verify-log` shows if any line was edited later.
+
+```bash
+# See exactly what would be sent. No key, no network.
+python tools/ask_claude.py --donors ../impact-labs-december-2026/data/p2_constituents.csv --dry-run
+
+# Ask Claude for the "check quickly" and "needs a person" lanes (key from the environment only)
+export ANTHROPIC_API_KEY=...
+python tools/ask_claude.py --donors ../impact-labs-december-2026/data/p2_constituents.csv
+
+# Confirm the audit log is intact
+python tools/ask_claude.py --verify-log
+```
+
+Options: `--lanes ready,check,person`, `--limit 5` for a quick test, `--model` (default `claude-sonnet-5-5`, or set `CLAUDE_MODEL`). Standard library only.
+
+### A guard for Claude Code itself
+
+Claude Code sends a file's contents to the model when it reads it. `.claude/settings.json` runs `tools/hooks/guard_raw_files.py` before every read, search, edit or shell command, and blocks any that touch `p2_constituents.csv`, `p4b_check_scans.csv` or `checks_review.json` (it holds the names shown on staff screens). Running `tools/make_mock_data.py` or `tools/ask_claude.py` is allowed, because they read those files locally. Try it: ask Claude Code to open the donor file and watch it refuse.
+
 ## Accessibility
 
 The **Settings** button (top right) holds the accessibility options. They're saved in the browser:
@@ -75,7 +101,8 @@ python tools/score_against_answer_key.py ../impact-labs-december-2026/data/answe
 
 - **Faked:** every donor and check is invented sample data from the Impact Lab. The check images in `dummy-checks/` are drawn from those fields for camera testing, never real checks.
 - **Real:** the matching rules, the name masking (every word that appears in a donor name or the payer line is replaced with `[NAME]`), the review flow and the CSV export.
-- **Not built yet:** the Claude call itself (the `claude` field is null in the mock), and camera scanning (in progress).
+- **Built, tested against a local stand-in for the API:** the Claude call (`tools/ask_claude.py`). Run it with a real key to fill the `claude` field; the committed JSON still has it empty.
+- **Not built yet:** camera scanning (in progress).
 - **Known limit:** a name in a handwritten note that is in neither the donor file nor the payer line would not be masked.
 
 ## Rules we built inside
