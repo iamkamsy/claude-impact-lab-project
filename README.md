@@ -13,6 +13,7 @@ www.linkedin.com/in/adairrivera
 www.linkedin.com/in/dannyarzu
 www.linkedin.com/in/kamsy-ihejika/
 www.linkedin.com/in/asamassekou
+www.linkedin.com/in/qianasellers
 
 **Camera scanning** runs locally (see *How to try it*): that version starts empty, and we scan the printed dummy checks live.
 
