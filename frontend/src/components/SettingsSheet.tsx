@@ -61,7 +61,7 @@ export function SettingsSheet({ speech }: { speech: ReturnType<typeof useSpeech>
           <SettingsIcon /> <span className="hidden sm:inline">Settings</span>
         </Button>
       </SheetTrigger>
-      <SheetContent className="overflow-y-auto">
+      <SheetContent className="overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-sm">
         <SheetHeader>
           <SheetTitle>Settings and accessibility</SheetTitle>
           <SheetDescription>Saved in this browser. Changes apply right away.</SheetDescription>

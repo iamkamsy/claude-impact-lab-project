@@ -41,7 +41,7 @@ export function CheckList({
         <TableRow>
           <TableHead>Scan</TableHead>
           <TableHead className="text-right">Amount</TableHead>
-          <TableHead>Appeal</TableHead>
+          <TableHead className="hidden sm:table-cell">Appeal</TableHead>
           <TableHead>Donor ID</TableHead>
           <TableHead>Confidence</TableHead>
           <TableHead className="w-6"><span className="sr-only">Decision</span></TableHead>
@@ -66,7 +66,7 @@ export function CheckList({
                   tabIndex={isSelected ? 0 : -1}
                   aria-current={isSelected ? 'true' : undefined}
                   aria-label={`${c.scan_id}, ${money(c.amount_to_record)}, ${conf ?? ''} confidence${d ? `, ${DECISION_WORD[d.kind]}` : ''}`}
-                  className="rounded px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-8 items-center rounded px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={(e) => { e.stopPropagation(); onSelect(c.scan_id) }}
                   onKeyDown={(e) => {
                     if (e.key === 'ArrowDown') { e.preventDefault(); move(i, 1) }
@@ -79,7 +79,7 @@ export function CheckList({
                 </button>
               </TableCell>
               <TableCell className="text-right tabular-nums">{money(c.amount_to_record)}</TableCell>
-              <TableCell className="font-mono text-xs">{c.appeal_code ?? '—'}</TableCell>
+              <TableCell className="hidden font-mono text-xs sm:table-cell">{c.appeal_code ?? '—'}</TableCell>
               <TableCell className="font-mono text-xs">
                 {d?.constituent_id ?? c.match?.constituent_id ?? <span className="text-muted-foreground">no match</span>}
               </TableCell>

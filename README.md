@@ -44,6 +44,8 @@ The **Settings** button (top right) holds the accessibility options. They're sav
 - **Text size** (Normal, Large, Larger), **high contrast**, **dark mode** and **reduce motion**. The defaults follow the computer's own contrast and motion settings.
 - **Single-key shortcuts can be turned off** (WCAG 2.1.4), for speech-input users or anyone who presses keys by accident.
 
+**Phones and tablets:** under 1024px wide, the list and an open check each take the full screen. An open check has Back, Previous and Next at the top, and Approve, New donor and Skip pinned at the bottom as 44px tap targets. Nothing scrolls sideways at 390px wide, and shortcut hints are hidden on touch screens.
+
 It works with a keyboard alone: there's a skip link, the check list is one Tab stop with arrow keys to move, focus moves to the next check after each decision, and decisions are announced to screen readers. Color is never the only signal: every chip and badge also has an icon or words. Scanned with axe-core against WCAG 2.2 AA: **0 violations** in light, dark, and high contrast with large text.
 
 ## How well it matches
