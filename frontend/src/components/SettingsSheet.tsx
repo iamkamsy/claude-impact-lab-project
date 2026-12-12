@@ -57,7 +57,7 @@ export function SettingsSheet({ speech }: { speech: ReturnType<typeof useSpeech>
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant="outline" aria-label="Settings and accessibility">
+        <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" aria-label="Settings and accessibility">
           <SettingsIcon /> <span className="hidden sm:inline">Settings</span>
         </Button>
       </SheetTrigger>

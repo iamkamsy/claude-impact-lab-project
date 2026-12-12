@@ -72,7 +72,7 @@ function toCsv(header: string[], rows: unknown[][]) {
 
 export function approvedCsv(checks: Check[], decisions: Record<string, Decision>) {
   const header = [
-    'scan_id', 'deposit_batch', 'deposit_date', 'check_number', 'check_date', 'amount', 'appeal_code',
+    'scan_id', 'deposit_batch', 'deposit_date', 'check_number', 'check_date', 'amount', 'payment_method', 'appeal_code',
     'constituent_id', 'match_method', 'confidence', 'changed_from_proposed', 'follow_ups', 'reviewer_note', 'approved_at',
   ]
   const rows = checks
@@ -80,7 +80,7 @@ export function approvedCsv(checks: Check[], decisions: Record<string, Decision>
     .map((c) => {
       const d = decisions[c.scan_id]
       return [
-        c.scan_id, c.batch, c.deposit_date, c.check_number, c.check_date, c.amount_to_record?.toFixed(2), c.appeal_code,
+        c.scan_id, c.batch, c.deposit_date, c.check_number, c.check_date, c.amount_to_record?.toFixed(2), 'Check', c.appeal_code,
         d.constituent_id, c.method, c.claude?.confidence ?? c.confidence, d.constituent_id !== c.match?.constituent_id ? 'yes' : 'no',
         c.notes.map((n) => n.label).join('; '), d.note, d.decided_at,
       ]
@@ -89,11 +89,11 @@ export function approvedCsv(checks: Check[], decisions: Record<string, Decision>
 }
 
 export function newDonorCsv(checks: Check[], decisions: Record<string, Decision>) {
-  const header = ['scan_id', 'deposit_batch', 'deposit_date', 'check_number', 'check_date', 'amount', 'appeal_code', 'payer_zip', 'follow_ups', 'reviewer_note']
+  const header = ['scan_id', 'deposit_batch', 'deposit_date', 'check_number', 'check_date', 'amount', 'payment_method', 'appeal_code', 'payer_zip', 'follow_ups', 'reviewer_note']
   const rows = checks
     .filter((c) => decisions[c.scan_id]?.kind === 'new_donor')
     .map((c) => [
-      c.scan_id, c.batch, c.deposit_date, c.check_number, c.check_date, c.amount_to_record?.toFixed(2), c.appeal_code, c.payer_zip,
+      c.scan_id, c.batch, c.deposit_date, c.check_number, c.check_date, c.amount_to_record?.toFixed(2), 'Check', c.appeal_code, c.payer_zip,
       c.notes.map((n) => n.label).join('; '), decisions[c.scan_id].note,
     ])
   return { csv: toCsv(header, rows), count: rows.length }

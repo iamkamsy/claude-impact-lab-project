@@ -6,6 +6,9 @@ import { checkReaderPlugin } from './server/readCheck.ts'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative paths, so the built site works from any host or subfolder (Netlify, GitHub Pages, a shared drive).
+  base: './',
+  // checkReaderPlugin: Claude reading, saving scans and check photos. Dev server only; a static build has no scanning.
   plugins: [react(), tailwindcss(), checkReaderPlugin()],
   resolve: {
     alias: {

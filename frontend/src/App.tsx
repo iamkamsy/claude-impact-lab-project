@@ -68,7 +68,9 @@ function Review({ data }: { data: ChecksReview }) {
   const [batch, setBatch] = useState<string>(data.batches[0]?.id ?? 'all')
   const [tab, setTab] = useState<Tab>('ready')
   const [selectedId, setSelectedId] = useState<string | null>(null)
-  const [showNames, setShowNames] = useState(() => localStorage.getItem('mcfb-show-names') === '1')
+  // Names show by default on the staff screen; they never leave this computer or reach Claude.
+  // New key (v2) so browsers that saved the old hidden-by-default value start with names shown.
+  const [showNames, setShowNames] = useState(() => localStorage.getItem('mcfb-show-names-v2') !== '0')
   const [confirmBulk, setConfirmBulk] = useState(false)
   // Phones and small tablets show the list or one check, not both (lg and up shows both).
   const [mobileDetail, setMobileDetail] = useState(false)
@@ -79,7 +81,7 @@ function Review({ data }: { data: ChecksReview }) {
   // After a decision the action buttons disappear; move focus to the next check's heading.
   const focusDetailRef = useRef(false)
 
-  useEffect(() => localStorage.setItem('mcfb-show-names', showNames ? '1' : '0'), [showNames])
+  useEffect(() => localStorage.setItem('mcfb-show-names-v2', showNames ? '1' : '0'), [showNames])
 
   const inBatch = useMemo(() => data.checks.filter((c) => batch === 'all' || c.batch === batch), [data, batch])
   const lanes = useMemo(() => {
@@ -174,17 +176,17 @@ function Review({ data }: { data: ChecksReview }) {
       <div aria-live="polite" role="status" className="sr-only">{announcement}</div>
       <header>
       {data.is_mock && (
-        <div className="flex items-center gap-2 bg-amber-100 px-4 py-1 text-xs text-amber-950 dark:bg-amber-950 dark:text-amber-100">
+        <div className="flex items-center gap-2 bg-amber-100 px-3 py-0.5 text-[11px] sm:px-4 sm:py-1 sm:text-xs text-amber-950 dark:bg-amber-950 dark:text-amber-100">
           <FlaskConicalIcon className="size-3.5 shrink-0" />
           <span className="sm:hidden">Sample data: invented donors and checks.</span>
           <span className="hidden sm:inline">Sample data. Every donor and check here is invented. Nothing is written to Raiser's Edge.</span>
         </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-2 border-b px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
-        <div className="mr-auto min-w-0">
-          <h1 className="text-base font-semibold sm:text-lg">Mailed checks review</h1>
-          <p className="hidden text-xs text-muted-foreground sm:block">Montgomery County Food Bank · Development · match each check to a donor ID, then approve</p>
+      <div className="flex flex-wrap items-center gap-1.5 border-b px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+        <div className="mr-auto min-w-0 flex-1">
+          <h1 className="truncate text-base font-semibold sm:text-lg">Mailed checks review</h1>
+          <p className="hidden truncate text-xs text-muted-foreground sm:block" title="Montgomery County Food Bank · Development · match each check to a donor ID, then approve">Montgomery County Food Bank · Development · match each check to a donor ID, then approve</p>
         </div>
         <div className={cn('order-last w-full sm:order-none sm:w-auto', mobileDetail && 'hidden lg:block')}>
           <Select value={batch} onValueChange={(v) => { setBatch(v); setSelectedId(null); setConfirmBulk(false); setMobileDetail(false) }}>
@@ -197,17 +199,17 @@ function Review({ data }: { data: ChecksReview }) {
             </SelectContent>
           </Select>
         </div>
-        <Button asChild variant="outline" className="size-10 sm:h-8 sm:w-auto" aria-label="Scan checks">
+        <Button asChild variant="outline" className="size-9 sm:h-8 sm:w-auto" aria-label="Scan checks">
           <a href="#scan"><CameraIcon /> <span className="hidden sm:inline">Scan checks</span></a>
         </Button>
-        <Button variant="outline" className="size-10 sm:h-8 sm:w-auto" onClick={() => setShowNames((v) => !v)} title="Names never leave this computer"
+        <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={() => setShowNames((v) => !v)} title="Names never leave this computer"
           aria-pressed={showNames} aria-label={showNames ? 'Hide names' : 'Show names'}>
           {showNames ? <EyeOffIcon /> : <EyeIcon />} <span className="hidden sm:inline">{showNames ? 'Hide names' : 'Show names'}</span>
         </Button>
-        <Button variant="outline" className="size-10 sm:h-8 sm:w-auto" onClick={exportNew} aria-label="Download new donors CSV">
+        <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={exportNew} aria-label="Download new donors CSV">
           <DownloadIcon /> <span className="hidden sm:inline">New donors CSV</span>
         </Button>
-        <Button className="size-10 sm:h-8 sm:w-auto" onClick={exportApproved} aria-label="Download approved CSV">
+        <Button className="size-9 sm:h-8 sm:w-auto" onClick={exportApproved} aria-label="Download approved CSV">
           <DownloadIcon /> <span className="hidden sm:inline">Approved CSV</span>
         </Button>
         <SettingsSheet speech={speech} />
@@ -229,12 +231,12 @@ function Review({ data }: { data: ChecksReview }) {
         )}
       </div>
 
-      <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 sm:px-4', mobileDetail && 'hidden lg:flex')}>
-        <div className="-mx-3 max-w-[calc(100%+1.5rem)] overflow-x-auto px-3 sm:mx-0 sm:max-w-full sm:px-0">
+      <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-1.5 sm:px-4 sm:py-2', mobileDetail && 'hidden lg:flex')}>
+        <div className="w-full sm:w-auto">
           <Tabs value={tab} onValueChange={(v) => { setTab(v as Tab); setSelectedId(null); setConfirmBulk(false); setMobileDetail(false) }}>
-            <TabsList className="w-max">
+            <TabsList className="w-full sm:w-max">
               {TABS.map((t) => (
-                <TabsTrigger key={t.id} value={t.id} title={t.hint} aria-controls="lane-panel" className="px-2 sm:px-1.5">
+                <TabsTrigger key={t.id} value={t.id} title={t.hint} aria-controls="lane-panel" className="px-1 text-[13px] sm:px-1.5 sm:text-sm">
                   <span className="sm:hidden">{t.short}</span><span className="hidden sm:inline">{t.label}</span>
                   <span className="rounded bg-background/60 px-1 text-xs tabular-nums">{lanes[t.id].length}</span>
                 </TabsTrigger>
@@ -242,7 +244,7 @@ function Review({ data }: { data: ChecksReview }) {
             </TabsList>
           </Tabs>
         </div>
-        <span className="text-xs text-muted-foreground">{TABS.find((t) => t.id === tab)?.hint}</span>
+        <span className="hidden text-xs text-muted-foreground sm:inline">{TABS.find((t) => t.id === tab)?.hint}</span>
         {tab === 'ready' && bulk.length > 0 && (
           <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:ml-auto sm:w-auto">
             {confirmBulk ? (
@@ -257,7 +259,7 @@ function Review({ data }: { data: ChecksReview }) {
                 <Button size="sm" variant="ghost" className="h-9 sm:h-7" onClick={() => setConfirmBulk(false)}>Cancel</Button>
               </>
             ) : (
-              <Button size="sm" variant="outline" className="h-9 sm:h-7" onClick={() => setConfirmBulk(true)}>
+              <Button size="sm" variant="outline" className="h-8 sm:h-7" onClick={() => setConfirmBulk(true)}>
                 <ListChecksIcon /> Approve all {bulk.length} ready
               </Button>
             )}

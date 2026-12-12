@@ -38,7 +38,7 @@ export function CheckList({
   return (
     <Table>
       <TableHeader>
-        <TableRow>
+        <TableRow className="[&>th]:h-8 sm:[&>th]:h-10">
           <TableHead>Scan</TableHead>
           <TableHead className="text-right">Amount</TableHead>
           <TableHead className="hidden sm:table-cell">Appeal</TableHead>
@@ -58,7 +58,7 @@ export function CheckList({
               id={`row-${c.scan_id}`}
               data-state={isSelected ? 'selected' : undefined}
               onClick={() => onSelect(c.scan_id)}
-              className={cn('cursor-pointer', isSelected && 'bg-muted shadow-[inset_3px_0_0_var(--foreground)]')}
+              className={cn('cursor-pointer [&>td]:py-1 sm:[&>td]:py-2', isSelected && 'bg-muted shadow-[inset_3px_0_0_var(--foreground)]')}
             >
               <TableCell className="font-mono text-xs">
                 <button
