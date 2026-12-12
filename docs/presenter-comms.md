@@ -14,25 +14,34 @@ The **Development Coordinator** who enters holiday checks into Raiser's Edge by 
 
 ## Demo video script (about 90 seconds, 2 minutes at most)
 
-Two ways to run it. Pick one and rehearse it once.
+Built from the Vercel app, https://claude-impact-lab-project.vercel.app/. It **starts empty** ("No checks yet"), so the video shows checks being scanned in, then reviewed. The screen labels below come from the app's source code on `main`, not from clicking through the site, so rehearse once.
 
-- **A. Hosted demo (most reliable for recording):** https://donor-check-matchmaker.lovable.app opens the review screen with the 120 sample checks already loaded.
-- **B. Local scan demo:** run `npm run dev` per the README, then scan dummy checks from `dummy-checks/images/`. It is more impressive, but **Read with Claude** takes a few seconds per check, so scan only 2 or 3 on camera and trim the waiting.
+### Before recording
+- **Pre-scan three dummy checks** so each lane has something to show. Use `SCAN-0002` (Ready to enter: barcode), `SCAN-0007` (Check quickly: name match) and `SCAN-0005` (Needs a person: several donors share the name). The images are in `dummy-checks/images/` in the repo.
+- **Do one scan live on camera**, since **Read with Claude** takes a few seconds. Cut or speed up the wait in editing.
+- The donor file must already be loaded into Supabase, or nothing will match (see the README).
+- The Vercel demo is open to anyone with the link, so use sample data only. To start over from `SCAN-0001`, the README says to empty the table and bucket.
+- Close the "How it works" strip only after the opening shot. It tells the story in three steps.
+- Names show on the staff screen (invented). At the "What Claude sees" step, say those names are **not** what Claude sees.
+
+### Script
 
 | Time | Say | Show |
 |---|---|---|
-| 0:00–0:10 | "We're _[team name]_. We took Problem 4, Track B: mailed checks for the Montgomery County Food Bank." | App open |
-| 0:10–0:30 | "In December the Development Coordinator gets dozens of checks a day, and one mailing brought 85. Each is matched to a donor by hand and typed into Raiser's Edge. The food bank wants AI to help, but its rule is that **donor names can't go into Claude**. So today, it can't." | Stay on the app, or a stack of printed dummy checks |
-| 0:30–0:50 | "We match on the coordinator's own computer. Where there's a barcode or a printed donor ID and everything agrees, the check is ready to enter, and a person approves it." | **Ready to enter** → open one, point at the green evidence chips → **Approve**. For option B, scan one check first. |
-| 0:50–1:05 | "The hard ones go to a person, with the reason in plain words and the likely donors one click away." | **Needs a person** → open a check → point at "Why a person should look" and **Use this donor** |
-| 1:05–1:20 | "And this is everything Claude sees: donor IDs, yes/no facts, and notes with names replaced. A guard blocks the send if any name slips through." | Expand **What Claude sees for this check** |
-| 1:20–1:30 | "On the answer key, every check we rated high or medium was right: 84 of 84. The coordinator downloads donor IDs only, ready for Raiser's Edge. Next: a pilot on one real deposit." | **Approved CSV** → open the file briefly |
+| 0:00–0:10 | "We're _[team name]_. We took Problem 4, Track B: mailed checks for the Montgomery County Food Bank." | The Vercel app on the empty screen: "No checks yet", with the "How it works" strip showing |
+| 0:10–0:30 | "In December the Development Coordinator gets dozens of checks a day, and one mailing brought 85. Each is matched to a donor by hand and typed into Raiser's Edge. The food bank wants AI to help, but its rule is that **donor names can't go into Claude**. So today, it can't." | Stay on the empty screen, or hold up a printed dummy check |
+| 0:30–0:50 | "So the coordinator photographs a check and its reply slip. Claude reads the photo, and the coordinator confirms what it read." | **Scan checks** → pick or add the deposit batch (B1) → photograph a dummy check and slip → **Read with Claude** → **Confirm what Claude read** (point at any "Claude wasn't sure" field) → **Save** |
+| 0:50–1:05 | "The check lands in a lane. We match it on the coordinator's own computer. Here there's a barcode and everything agrees, so it's ready to enter, and a person approves it." | **Back to review** → **Ready to enter** → open the check, point at the evidence (barcode, ZIP, amount, appeal) → **Approve** |
+| 1:05–1:15 | "The harder ones go to a person, with the reason in plain words and the likely donors one click away." | **Needs a person** → open a check → **Use this donor** |
+| 1:15–1:25 | "And this is everything Claude sees when it double-checks the match: donor IDs, yes/no facts, and notes with names replaced. A guard blocks the send if any name slips through." | Expand **What Claude sees for this check** |
+| 1:25–1:40 | "On the answer key, every check we rated high or medium was right: 84 of 84. The coordinator downloads donor IDs only, ready for Raiser's Edge. Next: a pilot on one real deposit." | **Approved CSV** → open the file briefly |
 
-Before recording:
-- Click **Start over** to clear old decisions, and reset Settings to defaults.
-- Check every number you say against the README's "How well it matches" table (84 of 84 in Ready and Check quickly, 105 of 120 overall).
-- Say what is real and what is faked. Everything is invented sample data.
-- Not tested by the author of this file: I have not run the live app to confirm button names and order. Rehearse once.
+If the video runs past 2 minutes, cut the "Needs a person" row (1:05–1:15) first.
+
+### Check before you say it
+- The numbers (84 of 84 in Ready and Check quickly, 105 of 120 overall) come from the README's "How well it matches" table, which scores the 120 sample checks. Say "on the sample checks", since only a few are scanned in the demo.
+- Say what is real and what is faked: invented donors and checks, and printed dummy checks, not real mail.
+- If a field is read wrong during the live scan, that is fine to show. It is the "Claude wasn't sure" and "confirm" step working as designed.
 
 ## Wording for flags (draft, to test with food bank staff)
 
