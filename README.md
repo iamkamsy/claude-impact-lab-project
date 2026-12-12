@@ -2,7 +2,9 @@
 
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
-**Demo:** runs locally (see *How to try it*) and starts empty; we scan the printed dummy checks live. Every donor and check is invented.
+**Live demo:** https://donor-check-matchmaker.lovable.app · the review screen with the 120 sample checks already loaded. Every donor and check is invented.
+
+**Camera scanning** runs locally (see *How to try it*): that version starts empty, and we scan the printed dummy checks live.
 
 ## In one line
 
@@ -159,7 +161,7 @@ Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-dec
 ## Rules we built inside
 
 - A person approves every match. Bulk approval asks for confirmation first.
-- Exports carry donor IDs, never names. Names appear only on the staff member's screen (shown by default, with a "Hide names" toggle), never in exports or anything sent to Claude.
+- Exports carry donor IDs, never names. Names appear only on the staff member's screen, never in exports or anything sent to Claude.
 - No bank numbers anywhere. Check images appear only in the scanning flow, kept in the git-ignored `scans/` folder.
 - No API keys in the repo. Use an environment variable or a git-ignored `.env`.
 - The Impact Lab answer keys are not in this repo.

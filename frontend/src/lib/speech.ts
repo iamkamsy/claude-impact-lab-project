@@ -68,7 +68,7 @@ const dollars = (n: number | null) =>
   n == null ? 'amount unknown' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 
 /** What "Read this check" says. Names are spoken only when the user has chosen to show them. */
-export function checkSummary(c: Check, showNames: boolean) {
+export function checkSummary(c: Check) {
   const parts: string[] = []
   parts.push(`Check ${spell(c.scan_id.replace('SCAN-', ''))}, ${dollars(c.amount_to_record)}.`)
   if (c.amount_numeric != null && c.amount_written != null && c.amount_numeric !== c.amount_written) {
@@ -77,7 +77,7 @@ export function checkSummary(c: Check, showNames: boolean) {
   if (c.appeal_name) parts.push(`Appeal: ${c.appeal_name}.`)
   const conf = matchConfidence(c)
   if (c.match) {
-    const who = showNames ? `${c.match.display_name}, donor ID ${spell(c.match.constituent_id)}` : `donor ID ${spell(c.match.constituent_id)}`
+    const who = `${c.match.display_name}, donor ID ${spell(c.match.constituent_id)}`
     parts.push(`Proposed donor: ${who}, matched ${METHOD_SPOKEN[c.method]}.`)
   } else {
     parts.push('No close match in the donor file. This may be a first-time donor.')
