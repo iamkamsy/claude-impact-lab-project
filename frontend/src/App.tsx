@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { CameraIcon, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, FlaskConicalIcon, InfoIcon, ListChecksIcon, RotateCcwIcon, XIcon } from 'lucide-react'
+import { CameraIcon, ChevronDownIcon, ChevronLeftIcon, ChevronUpIcon, DownloadIcon, ListChecksIcon, RotateCcwIcon } from 'lucide-react'
+import { DropdownMenu } from 'radix-ui'
 import { toast } from 'sonner'
 import { CheckDetail } from '@/components/checks/CheckDetail'
 import { CheckList } from '@/components/checks/CheckList'
@@ -67,9 +68,6 @@ export default function App() {
 function Review({ data }: { data: ChecksReview }) {
   const { decisions, decide, undo, clearAll } = useDecisions()
   const [confirmReset, setConfirmReset] = useState(false)
-  // A short "how it works" for first-time visitors; dismissed for good once closed.
-  const [showIntro, setShowIntro] = useState(() => localStorage.getItem('mcfb-intro-dismissed') !== '1')
-  const closeIntro = () => { setShowIntro(false); localStorage.setItem('mcfb-intro-dismissed', '1') }
   const [batch, setBatch] = useState<string>(data.batches[0]?.id ?? 'all')
   const [tab, setTab] = useState<Tab>('ready')
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -189,18 +187,10 @@ function Review({ data }: { data: ChecksReview }) {
       </a>
       <div aria-live="polite" role="status" className="sr-only">{announcement}</div>
       <header>
-      {data.is_mock && (
-        <div className="flex items-center gap-2 bg-amber-100 px-3 py-0.5 text-[11px] sm:px-4 sm:py-1 sm:text-xs text-amber-950 dark:bg-amber-950 dark:text-amber-100">
-          <FlaskConicalIcon className="size-3.5 shrink-0" />
-          <span className="sm:hidden">Sample data: invented donors and checks.</span>
-          <span className="hidden sm:inline">Sample data. Every donor and check here is invented. Nothing is written to Raiser's Edge.</span>
-        </div>
-      )}
-
       <div className="flex flex-wrap items-center gap-1.5 border-b px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
-        <div className="mr-auto min-w-0 flex-1">
-          <h1 className="truncate text-base font-semibold sm:text-lg">Mailed checks review</h1>
-          <p className="hidden truncate text-xs text-muted-foreground sm:block" title="Montgomery County Food Bank · Development · match each check to a donor ID, then approve">Montgomery County Food Bank · Development · match each check to a donor ID, then approve</p>
+        <div className="mr-auto flex shrink-0 items-center gap-2 sm:gap-3">
+          <img src="/mcfb-logo.png" alt="Montgomery County Food Bank" className="h-8 w-auto shrink-0 rounded dark:bg-white dark:p-0.5 sm:h-9" />
+          <h1 className="shrink-0 text-base font-semibold text-green-700 sm:text-lg dark:text-green-400">ReviewMe</h1>
         </div>
         <div className={cn('order-last w-full sm:order-none sm:w-auto', mobileDetail && 'hidden lg:block')}>
           <Select value={batch} onValueChange={(v) => { setBatch(v); setSelectedId(null); setConfirmBulk(false); setMobileDetail(false) }}>
@@ -219,28 +209,24 @@ function Review({ data }: { data: ChecksReview }) {
         <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={exportNew} aria-label="Download new donors CSV">
           <DownloadIcon /> <span className="hidden sm:inline">New donors CSV</span>
         </Button>
-        <Button className="size-9 sm:h-8 sm:w-auto" onClick={exportApproved} aria-label="Download approved CSV">
-          <DownloadIcon /> <span className="hidden sm:inline">Approved CSV</span>
-        </Button>
-        <Button variant="outline" className="size-9 sm:h-8 sm:w-auto" onClick={exportExcel} aria-label="Download Excel workbook">
-          <DownloadIcon /> <span className="hidden sm:inline">Excel</span>
-        </Button>
+        <DropdownMenu.Root>
+          <DropdownMenu.Trigger asChild>
+            <Button className="size-9 sm:h-8 sm:w-auto" aria-label="Download approved checks">
+              <DownloadIcon /> <span className="hidden sm:inline">Approved</span> <ChevronDownIcon className="hidden sm:inline" />
+            </Button>
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content align="end" sideOffset={4} className="z-50 min-w-36 rounded-md border bg-popover p-1 text-sm text-popover-foreground shadow-md">
+              <DropdownMenu.Item className="cursor-default rounded-sm px-2 py-1.5 outline-none data-highlighted:bg-accent" onSelect={exportApproved}>CSV file</DropdownMenu.Item>
+              <DropdownMenu.Item className="cursor-default rounded-sm px-2 py-1.5 outline-none data-highlighted:bg-accent" onSelect={exportExcel}>Excel workbook</DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
         <SettingsSheet speech={speech} />
       </div>
       </header>
 
       <main className="flex min-h-0 flex-1 flex-col">
-      {showIntro && (
-        <section aria-label="How it works" className={cn('relative border-b bg-violet-50/70 px-3 py-2 pr-11 text-xs sm:px-4 sm:py-3 sm:text-sm dark:bg-violet-950/30', mobileDetail && 'hidden lg:block')}>
-          <ol className="grid gap-0.5 sm:grid-cols-3 sm:gap-4">
-            <li><span className="font-semibold">1. Matched on this computer.</span> <span className="hidden text-muted-foreground sm:inline">Reply-slip barcode, printed donor ID, or name and ZIP against the donor file.</span></li>
-            <li><span className="font-semibold">2. Claude double-checks, with no names.</span> <span className="hidden text-muted-foreground sm:inline">It sees donor IDs and yes/no facts only, and can only make a check more cautious.</span></li>
-            <li><span className="font-semibold">3. You decide.</span> <span className="hidden text-muted-foreground sm:inline">Approve, pick another donor or mark a new donor. Exports carry donor IDs, never names.</span></li>
-          </ol>
-          <Button variant="ghost" size="icon" className="absolute top-1 right-1 size-9 sm:top-2 sm:right-2" aria-label="Close how it works" onClick={closeIntro}><XIcon /></Button>
-        </section>
-      )}
-
       <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-1 border-b bg-muted/40 px-3 py-1.5 text-xs sm:gap-x-6 sm:px-4 sm:py-2 sm:text-sm', mobileDetail && 'hidden lg:flex')}>
         <span className="hidden sm:inline">
           <span className="font-medium">{batch === 'all' ? 'All batches' : `Batch ${batch}`}</span>
@@ -257,11 +243,6 @@ function Review({ data }: { data: ChecksReview }) {
         <span className="ml-auto flex items-center gap-3">
           {settings.shortcuts && (
             <span className="hide-on-touch hidden text-xs text-muted-foreground 2xl:inline">Keys: J/K move · A approve · N new donor · S skip · R read aloud · U undo</span>
-          )}
-          {!showIntro && (
-            <button type="button" className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setShowIntro(true)}>
-              <InfoIcon className="size-3.5" /> How it works
-            </button>
           )}
           {decidedCount > 0 && (confirmReset ? (
             <span className="flex items-center gap-1.5 text-xs">
