@@ -126,7 +126,7 @@ export function SettingsSheet({ speech }: { speech: ReturnType<typeof useSpeech>
           </Section>
 
           <Separator />
-          <Button variant="ghost" size="sm" onClick={reset}>Reset to defaults</Button>
+          <Button size="sm" onClick={reset}>Reset to defaults</Button>
         </div>
       </SheetContent>
     </Sheet>
