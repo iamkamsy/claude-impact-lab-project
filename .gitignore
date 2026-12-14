@@ -30,3 +30,10 @@ tools/out/
 
 # Vercel CLI link and build output
 .vercel/
+
+.claude/
+.codex/
+assests/
+AGENTS.md
+CLAUDE.md
+
