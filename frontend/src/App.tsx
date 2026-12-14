@@ -190,7 +190,7 @@ function Review({ data }: { data: ChecksReview }) {
       <div className="flex flex-wrap items-center gap-1.5 border-b px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
         <div className="mr-auto flex shrink-0 items-center gap-2 sm:gap-3">
           <img src="/mcfb-logo.png" alt="Montgomery County Food Bank" className="h-8 w-auto shrink-0 rounded dark:bg-white dark:p-0.5 sm:h-9" />
-          <h1 className="shrink-0 text-base font-semibold text-green-700 sm:text-lg dark:text-green-400">ReviewMe</h1>
+          <h1 className="shrink-0 text-[32px] leading-none font-bold text-green-700 sm:text-[36px] dark:text-green-400">ReviewMe</h1>
         </div>
         <div className={cn('order-last w-full sm:order-none sm:w-auto', mobileDetail && 'hidden lg:block')}>
           <Select value={batch} onValueChange={(v) => { setBatch(v); setSelectedId(null); setConfirmBulk(false); setMobileDetail(false) }}>
@@ -254,9 +254,9 @@ function Review({ data }: { data: ChecksReview }) {
               <Button size="sm" variant="ghost" className="h-7" onClick={() => setConfirmReset(false)}>Cancel</Button>
             </span>
           ) : (
-            <button type="button" className="inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-2 hover:underline" onClick={() => setConfirmReset(true)}>
+            <Button size="sm" className="h-7" onClick={() => setConfirmReset(true)}>
               <RotateCcwIcon className="size-3.5" /> Start over
-            </button>
+            </Button>
           ))}
         </span>
       </div>
@@ -274,7 +274,6 @@ function Review({ data }: { data: ChecksReview }) {
             </TabsList>
           </Tabs>
         </div>
-        <span className="hidden text-xs text-muted-foreground sm:inline">{TABS.find((t) => t.id === tab)?.hint}</span>
         {tab === 'ready' && bulk.length > 0 && (
           <div className="flex w-full flex-wrap items-center justify-end gap-2 sm:ml-auto sm:w-auto">
             {confirmBulk ? (
