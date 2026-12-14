@@ -4,7 +4,16 @@
 
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
-**Earlier prototype:** https://donor-check-matchmaker.lovable.app shows a first version of the review screen with the 120 sample checks loaded (built from `docs/lovable-prompt.md`). It is not this repo's app, which starts empty and fills from scans.
+**Live demo:** [https://claude-impact-lab-project.vercel.app](https://claude-impact-lab-project.vercel.app/) · scan dummy checks and review them; it opens on the checks scanned so far. Every donor and check is invented.
+
+**Demo video (63 s):** [watch on Google Drive](https://drive.google.com/file/d/1ODgzDGPouFQhfs6WAE-jVIbW_R4ddOO0/view?usp=drive_link) (copy in the repo: [docs/demo/mcfb_camera_demo.mp4](docs/demo/mcfb_camera_demo.mp4)) · one dummy check photographed on a phone, read by Claude, matched to the right donor and approved. Subtitles and narration are next to it. Recorded on the local app with invented sample data; the voice is generated.
+
+**LinkedIn:**
+[www.linkedin.com/in/adairrivera](https://www.linkedin.com/in/adairrivera)
+[www.linkedin.com/in/dannyarzu](https://www.linkedin.com/in/dannyarzu)
+[www.linkedin.com/in/kamsy-ihejika/](https://www.linkedin.com/in/kamsy-ihejika/)
+[www.linkedin.com/in/asamassekou](https://www.linkedin.com/in/asamassekou)
+[www.linkedin.com/in/qianasellers](https://www.linkedin.com/in/qianasellers)
 
 ## In one line
 
