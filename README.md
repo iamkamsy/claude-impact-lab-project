@@ -1,16 +1,14 @@
-# Mailed checks review: Montgomery County Food Bank
+# ReviewMe: mailed check review for the Montgomery County Food Bank
 
-![Mailed checks review for the Montgomery County Food Bank: match each mailed check to a donor ID, with Claude double-checking without seeing donor names](docs/banner.png)
+![ReviewMe for the Montgomery County Food Bank: match each mailed check to a donor ID](docs/banner.png)
 
 Houston Claude Code Impact Lab, December 12, 2026. **Problem 4, Track B: mailed checks.**
 
-**Live demo:** https://donor-check-matchmaker.lovable.app · the review screen with the 120 sample checks already loaded. Every donor and check is invented.
-
-**Camera scanning** runs locally (see *How to try it*): that version starts empty, and we scan the printed dummy checks live.
+**Earlier prototype:** https://donor-check-matchmaker.lovable.app shows a first version of the review screen with the 120 sample checks loaded (built from `docs/lovable-prompt.md`). It is not this repo's app, which starts empty and fills from scans.
 
 ## In one line
 
-Match each mailed check to a donor ID on the staff member's own computer, let Claude double-check it **without ever seeing a donor's name**, and hand staff a reviewed list they approve before anything is entered into Raiser's Edge.
+Photograph each mailed check, let Claude read it, match it to a donor ID against the donor file, and hand staff a reviewed list they approve before anything is entered into Raiser's Edge.
 
 ## Who it's for
 
@@ -20,14 +18,13 @@ The **Development Coordinator** who matches holiday checks to donors and types t
 
 ## What it does
 
-In the holiday season the mail brings dozens of checks a day, and one mailing brought 85. Today each one is matched to a donor by hand. The brief named the blocker: under the food bank's data rules, **donor names can't go into Claude, so AI couldn't help with this step**. This tool works inside that rule.
+In the holiday season the mail brings dozens of checks a day, and one mailing brought 85. Today each one is matched to a donor by hand.
 
-- **In:** two exports, the scanned check fields (`p4b_check_scans.csv`) and the donor file (`p2_constituents.csv`).
-- **Matching, on this computer:** first the reply-slip barcode, then a donor ID printed on the slip, then the payer's name and ZIP code. Each match is checked against the donor's past gift amounts and the appeal.
+- **Scan:** photograph the check front, the back, and the reply slip if one came back. Claude reads the fields; a person confirms them.
+- **Matching (server code, not AI):** first the reply-slip barcode, then a donor ID printed on the slip, then the payer's name and ZIP code. Each match is checked against the donor's past gift amounts and the appeal. The donor file lives in Supabase, loaded from the Impact Lab's invented sample export.
 - **Lanes:** each check lands in *Ready to enter*, *Check quickly* or *Needs a person*, with the evidence and a plain reason.
-- **Claude's second opinion:** Claude sees only donor IDs, yes/no facts and notes with any name replaced by `[NAME]`. It can move a check to a stricter lane, never a looser one.
-- **Review screen:** staff approve, pick another donor, or mark a new donor. A **"What Claude sees"** panel shows the exact data sent. Follow-ups such as monthly-giving interest, "less mail please", a new address, a tribute card or a restricted gift are listed with each check.
-- **Out:** a CSV of approved checks, with **donor IDs only, no names**, to key in or import into Raiser's Edge, plus a CSV of checks that need a new donor record. The **Excel** button downloads the same two lists as one workbook (two sheets) to save in OneDrive or SharePoint. Nothing writes into Raiser's Edge.
+- **Review screen:** staff approve, pick another donor, or mark a new donor. Follow-ups such as monthly-giving interest, "less mail please", a new address, a tribute card or a restricted gift are listed with each check.
+- **Out:** the **Approved** menu downloads the approved checks as a CSV file or an Excel workbook, with **donor IDs only, no names**, to key in or import into Raiser's Edge. **New donors CSV** lists checks that need a new donor record. The Excel workbook holds both lists as two sheets. Nothing writes into Raiser's Edge.
 
 ## How to try it
 
@@ -49,60 +46,57 @@ npm install
 npm run dev
 ```
 
-**Hosting** uses a Vercel project with Root Directory `frontend` and the same three environment variables. The server functions live in `frontend/api/` and the database schema is `supabase/schema.sql`. Anyone who can reach the demo can use it, so only load sample data.
+**Hosting** uses a Vercel project with Root Directory `frontend` and the same three environment variables. The server functions live in `frontend/api/` and the database schema is `supabase/schema.sql`. The API has no login: anyone who can reach the demo can use it, so only load sample data.
 
 Keys: `J`/`K` move, `A` approve, `N` new donor, `S` skip, `R` read aloud, `U` undo. They can be turned off in Settings. On a phone, tap a check, then use the buttons.
 
-**A 2-minute path:** **Scan checks** → add batch B1 → photograph a dummy check and its slip → **Read with Claude** → confirm → **Save** → **Back to review** → open the check in its lane → approve → **Approved CSV**.
+**A 2-minute path:** **Scan checks** → **+ Add a new batch** → photograph a dummy check and its slip → **Read with Claude** → confirm → **Save** → **Back to review** → open the check in its lane → approve → **Approved** → **CSV file**.
 
 ## Scanning checks with a phone
 
 **Scan checks** (top right, or `/#scan`):
 
 1. Pick the deposit batch, or **+ Add a new batch** (name defaults to the next `B<n>`, date to today).
-2. Photograph the check and its reply slip (or tick "No reply slip"). **Read with Claude** fills in every field.
-3. Fix anything highlighted, tick that you checked the amount, and **Save**. The check gets the next `SCAN-xxxx` number, the matcher runs, and it lands in its lane on the review screen with its photos.
+2. Photograph the check front and back, and its reply slip (or tick "No reply slip came with this check"). **Read with Claude** fills in every field.
+3. Fix anything highlighted, tick that you checked the amount against the paper check, and **Save**. The check gets the next `SCAN-xxxx` number, the matcher runs, and it lands in its lane on the review screen with its photos.
 
-The review screen shows the check and slip photos for every check.
-
-- **Where scans go.** The Supabase `scans` table stores the `p4b_check_scans.csv` fields, and the private `check-images` bucket holds photos. The app API reads both with the server's Supabase key. Matching runs each time the review screen loads (`frontend/server/match.ts`), so a new donor export applies at once. To start over from `SCAN-0001`, empty the table and bucket and run `truncate scans restart identity` in the SQL editor.
+- **Where scans go.** The Supabase `scans` table stores the `p4b_check_scans.csv` fields, and the private `check-images` bucket holds the photos. The app API reads both with the server's Supabase key. Matching runs each time the review screen loads (`frontend/server/match.ts`), so a new donor export applies at once. To start over from `SCAN-0001`, empty the table and bucket and run `truncate scans restart identity` in the SQL editor.
 - **Settings** include the three variables above and `CLAUDE_MODEL` (default `claude-opus-5-5`). Set them in Vercel or in `.env` for local development. Restart `npm run dev` after changing them.
 - The keys stay on the server (`frontend/api/`, `frontend/server/`), never in the browser.
 - On a phone: open the Vercel address, or run `npm run dev -- --host` and open the Network URL Vite prints, on the same Wi-Fi. The photo button opens the back camera.
 - To try it without a camera, choose images from `dummy-checks/images/`.
 
-This assumes, as agreed at the Impact Lab, that check images may go to Claude.
+The full check photos go to Claude, as agreed at the Impact Lab: that includes the printed name, address and bank numbers on the check. See `docs/technical-overview.md` for what that means and how it could be reduced.
 
-**Start over** (right end of the totals line) clears every decision, for a fresh demo. The totals line reconciles for Accounting: approved + new donors + left adds up to the batch total. A skipped check stays in its tab until someone decides.
+**Start over** (right end of the totals line, once something is decided) clears every decision, for a fresh demo. The totals line reconciles for Accounting: approved + new donors + left adds up to the batch total. A skipped check stays in its tab until someone decides.
 
 ## What's real and what's faked
 
 - **Faked:** every donor and check is invented Impact Lab sample data. The checks we scan are the printed images in `dummy-checks/`, drawn from the Impact Lab's sample check fields. No check data is committed: the app starts empty.
-- **Real:** the matching rules, the name masking, the privacy guards, the review flow and the CSV export. It's all tested end to end in a headless browser.
-- **Real Claude output:** `claude-opus-5-5` reviewed **all 120 sample checks** through `tools/claude_review.py` (the results in *How well it matches*). `tools/run_all.py` now runs the same review over scanned checks and logs exactly what was sent to `scans/sent_to_claude.json`, with no names.
-- **Camera scanning** (`/#scan`) is built and tested end to end with the live API on the dummy checks. It sends check photos to Claude, on the assumption agreed at the Impact Lab (see *Scanning checks with a phone*). The CSV columns haven't been checked against Raiser's Edge's import format yet.
-- **Known limit:** a name written in a note that appears in neither the donor file nor the payer line would not be masked. The name scan before sending catches names from the donor file, not every name in the world.
+- **Real:** Claude reading the photos, the matching rules, the review flow and the CSV and Excel exports, running on Vercel and Supabase.
+- **Real Claude output, offline:** `claude-opus-5-5` reviewed **all 120 sample checks** through `tools/claude_review.py` (the results in *How well it matches*). That second-opinion review runs only through the offline tools; the hosted app doesn't call it.
+- The export columns haven't been checked against Raiser's Edge's import format yet.
 
 ## How it works
 
-1. **Local matching** (`tools/make_mock_data.py`, standard library only) reads the two exports on the staff member's computer. It proposes a donor ID with evidence chips (barcode, ZIP code, amount, appeal) and picks a lane:
+1. **Read** (`frontend/server/readCheck.ts`): Claude gets the photos and returns the check fields as structured output, plus the fields it was unsure of and anything a person should check (for example a blank endorsement).
+2. **Save** (`frontend/api/scans.ts`): the confirmed fields go into the `scans` table and the photos into the `check-images` bucket. If a photo upload fails, nothing is saved.
+3. **Match** (`frontend/server/match.ts`): proposes a donor ID with evidence chips (barcode, ZIP code, amount, appeal) and picks a lane:
    - A name match needs the **same words**, ignoring titles and initials.
    - A different ZIP code, or two donors with the same name, goes to a person.
    - A name that's only *spelled* similarly is listed as a near miss, never proposed.
-2. **No-names packets:** for each check it builds a small packet holding candidate donor IDs, name similarity scores, yes/no facts, and slip and memo notes with every donor-name word replaced by `[NAME]`.
-3. **Claude review** (`tools/claude_review.py`, called by `tools/run_all.py`). It sends packets in batches of 20 and gets structured answers back. Three layers run before anything leaves the computer:
+4. **Review screen** (`frontend/`, React): a person makes every decision. Decisions are kept in the browser. The exports hold donor IDs only.
+5. **Offline second opinion** (`tools/run_all.py` → `tools/make_mock_data.py`, `tools/claude_review.py`): builds a no-names packet per check (candidate donor IDs, name similarity scores, yes/no facts, and notes with every donor-name word replaced by `[NAME]`) and asks Claude about it in batches of 20. Three layers run before anything leaves the computer:
    - **Allowlist:** a packet may carry only known fields. An extra field such as `display_name` stops the send.
    - **Name scan:** every word is checked against every donor name and printed payer name. **One hit and nothing is sent.**
-   - **Audit:** each packet sent goes into a tamper-evident (hash-chained) log, and the readable packets are saved to `scans/sent_to_claude.json`.
+   - **Local log:** each packet sent is fingerprinted into a hash-chained file, `tools/out/claude_sent_log.jsonl`, and the readable packets are saved to `scans/sent_to_claude.json`.
 
-   Claude returns a confidence, a one-sentence reason and suggested follow-up actions. The allowlist and the log live in `tools/ask_claude.py`, a standalone standard-library version of the same step, and `claude_review.py` imports them. One pipeline, one set of guards.
-4. **Review screen** (`frontend/`, React): a person makes every decision. The export holds donor IDs only.
-   - **Ask Claude** (for a check with no Claude review yet, such as a new scan): the browser first checks the packet for any word from the names on that check (payer, proposed donor, look-alikes) and blocks it if one appears. Then it sends only the packet to the team's AWS Lambda (`backend/lambda_handler.py`). The Lambda accepts only the allowed fields in their fixed formats, logs a hash of the packet to a tamper-evident table (`backend/schema.sql`), then asks Claude. Claude's answer is advice: it doesn't move the check, and the screen warns when Claude is less sure than the tab. The answer is kept in the browser and included in the export's `claude_confidence` column.
-5. **A guard on Claude Code itself:** `.claude/settings.json` stops Claude Code from opening the files that hold names, so even the developers' AI assistant works from the no-names packets.
+   Claude can move a check to a stricter lane, never a looser one. The allowlist and the log live in `tools/ask_claude.py`, and `claude_review.py` imports them.
+6. **A guard on Claude Code itself:** `.claude/settings.json` stops Claude Code from opening the files that hold names, so the developers' AI assistant works from the no-names packets.
 
 ## How well it matches
 
-Scored against the Impact Lab's answer key for all 120 sample checks, after the matcher and Claude's review:
+Scored with the offline pipeline (matcher plus Claude's second opinion) against the Impact Lab's answer key for all 120 sample checks:
 
 | Confidence | Lane | Checks | Handled right |
 |---|---|---|---|
@@ -116,31 +110,34 @@ Scored against the Impact Lab's answer key for all 120 sample checks, after the 
 - The amount and appeal were right on all 120.
 - The first version scored 91/120 because it matched first-time donors to lookalikes. The fix was the general "same words" rule above, not a fit to the answer key.
 
-Claude's lane choices vary a little between runs (a fresh-clone run gave Check quickly 51 and Needs a person 38). The 105 right and 0 wrong outside *Needs a person* held on every run.
+Claude's lane choices vary a little between runs (a fresh-clone run gave Check quickly 51 and Needs a person 38). The 105 right and 0 wrong outside *Needs a person* held on every run. The hosted app uses the same matcher without the Claude step, so it hasn't been scored on its own.
 
 Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-december-2026/data <out folder>`, then `python3 tools/score.py ../impact-labs-december-2026/data <out folder>`. Scanned checks get their own SCAN numbers, so they can't be scored this way. The answer key isn't in this repo.
 
 ## Accessibility and phones
 
-- **Settings** (top right): read aloud with **on-device voices only**, so check details never go to an online speech service. There are also text size, high contrast, dark mode and reduce motion, and single-key shortcuts can be turned off (WCAG 2.1.4).
+- **Settings** (top right): read aloud with **on-device voices only**, so check details never go to an online speech service. There are also text size, high contrast, light/dark/system theme and reduce motion, and single-key shortcuts can be turned off (WCAG 2.1.4).
 - **Keyboard only:** a skip link, arrow keys through the list, focus that follows each decision, and decisions announced to screen readers.
 - **Phones and tablets:** the list and an open check each take the full screen, with Approve, New donor and Skip pinned at the bottom as large tap targets.
-- **axe-core, WCAG 2.2 AA: 0 violations** on desktop (light, dark, high contrast with large text), phone and tablet.
+- **axe-core, WCAG 2.2 AA:** 0 violations on desktop (light, dark, high contrast with large text), phone and tablet, measured before the ReviewMe header changes.
 
 ## What the food bank would need to use this
 
-- **An agreed list of what data the tool may see.** The brief requires one for any real version. This design needs donor IDs and giving history on the staff computer, and sends Claude only the no-names packet shown in the app.
-- **Two exports:** the donor file from Raiser's Edge (ID, name, ZIP code, gift history) refreshed before each mail season, and the scanned check fields from whatever scanner the bank uses. **No check images and no bank numbers.**
+- **An agreed list of what data the tool may see.** The brief requires one for any real version. Today the full check photos go to Claude; see `docs/technical-overview.md` for a design that sends less.
+- **The donor file from Raiser's Edge** (ID, name, ZIP code, gift history), refreshed before each mail season and loaded with `tools/load_donors.py`.
+- **A login in front of the app** before any real data goes in.
 - **A named owner** in Development, and someone in Accounting to reconcile batch totals.
-- **The Raiser's Edge gift import format,** so the approved CSV's columns match it exactly. Today it's meant to be keyed in, or mapped once in RE's import tool.
-- **A Claude API key under the food bank's own account,** kept in an environment variable or a git-ignored `.env` file. The screen also works without it, using rule-based reasons only.
+- **The Raiser's Edge gift import format,** so the approved export's columns match it exactly. Today it's meant to be keyed in, or mapped once in RE's import tool.
+- **A Claude API key under the food bank's own account,** kept in Vercel's environment variables or a git-ignored `.env` file.
 
 ## What we'd build next
 
 1. **Pilot on one real deposit batch** with the food bank's agreed data list. Measure the minutes saved and the matches staff overrode (`changed_from_proposed` in the export).
 2. **Scanning on real mail:** the camera flow is built for dummy checks. Next is a real deposit batch, Claude's review of every scanned check without a button press, and editing or removing a saved scan.
-3. **A Raiser's Edge import template** generated straight from the approved CSV.
-4. **A hosted version** so staff don't need Python. The AWS Lambda in `backend/` (allowlist, field formats, audit log) already answers the Ask Claude button. Before it runs for real: put a login or a rate limit in front of it (its address is public), cap its concurrency, add a budget alert and rotate the key after today. The donor-name scan stays on the staff computer.
+3. **A Raiser's Edge import template** generated straight from the approved export.
+4. **Decisions saved in Supabase** instead of the browser, so staff can share a batch.
+
+The full list, with the privacy and security items, is in `docs/technical-overview.md`.
 
 ## Team
 
@@ -154,19 +151,21 @@ Re-run on the sample checks: `python3 tools/make_mock_data.py ../impact-labs-dec
 
 ## For developers
 
+- **Technical deep dive:** `docs/technical-overview.md`.
 - **Data contract:** `frontend/src/lib/types.ts`. `GET /api/review` serves it (an empty list before the first scan). `frontend/server/match.ts` is a port of the checks half of `tools/make_mock_data.py`; `node tools/check_matcher.mjs ../impact-labs-december-2026/data` fails if the two ever disagree.
-- **`tools/ask_claude.py`** (standalone version of the Claude step, not used by `run_all.py`):
+- **`tools/ask_claude.py`** (standalone version of the offline Claude step, not used by `run_all.py`):
   - `--dry-run` prints exactly what would be sent, with no key and no network.
-  - `--verify-log` checks the hash-chained audit log.
+  - `--verify-log` checks the hash-chained local log.
   - `--lanes` and `--limit` narrow the run.
   - `--model` sets the model, default `claude-sonnet-5-5`.
 - **The Claude Code privacy hook** runs `tools/hooks/guard_raw_files.py` with whichever of `python3`, `python` or `py` works, including on Windows. If no Python is found, it blocks the tool call rather than letting it through.
-- **Claude's second-opinion review** (`tools/run_all.py`, `tools/claude_review.py`) still works on local files only. It isn't wired into the hosted app yet, so hosted checks show no "Claude's read".
+- **Claude's second-opinion review** (`tools/run_all.py`, `tools/claude_review.py`) works on local files only (the `scans/` folder). It isn't wired into the hosted app, so hosted checks show no "Claude's read".
 
 ## Rules we built inside
 
 - A person approves every match. Bulk approval asks for confirmation first.
-- Exports carry donor IDs, never names. Names appear only on the staff member's screen, never in exports or anything sent to Claude.
-- No bank numbers anywhere. Check images appear only in the scanning flow, kept in the git-ignored `scans/` folder.
+- Exports carry donor IDs, never names.
+- The offline Claude review sends only no-names packets. The scan step is different: it sends the full check photos to Claude.
+- Check photos, which show bank numbers, are stored only in the private Supabase `check-images` bucket and served through the app API.
 - No API keys in the repo. Use an environment variable or a git-ignored `.env`.
 - The Impact Lab answer keys are not in this repo.
